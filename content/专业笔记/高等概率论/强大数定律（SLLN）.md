@@ -559,7 +559,7 @@ $$
 >   =
 >   \left\{\sum_{k=r}^{\infty}X_k\text{ 收敛}\right\}.
 >   $$
->   由 [[度量空间|Cauchy 判别准则]]，该事件可写成
+>   由 Cauchy 判别准则，该事件可写成
 >   $$
 >   \bigcap_{j=1}^{\infty}\bigcup_{N=r}^{\infty}
 >   \bigcap_{q>p\ge N}
