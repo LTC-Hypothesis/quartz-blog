@@ -43,7 +43,6 @@ $$
 \mathbb E\left(\frac{S_n}{n}\right)
 =\frac1n\sum_{i=1}^n\mathbb E X_i=\mu.
 $$
-这一点不需要独立性或不相关性。
 
 **第二步：计算方差。**
 
