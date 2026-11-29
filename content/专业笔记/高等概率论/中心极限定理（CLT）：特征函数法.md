@@ -249,7 +249,7 @@ $$
 >$$
 >则称 $\mu_n$ 弱收敛到 $\mu$（weak convergence），记为 $\mu_n\Rightarrow\mu$。
 >
->对于随机变量的分布 $\mu_n=\mathcal{L}(\xi_n)$、$\mu=\mathcal{L}(\xi)$，即
+>对于随机变量$\xi_n,\xi,\xi_n\Longrightarrow\xi$，即
 >$$
 >\mathbb{E}g(\xi_n)\longrightarrow\mathbb{E}g(\xi),
 >\qquad\forall g\in C_b(\mathbb{R}).
@@ -342,7 +342,7 @@ $$
 
 **Proof**
 
-“$\Rightarrow$”：用上面的表示定理，在同一个新概率空间构造 $\eta_n\stackrel d=\xi_n$、$\eta\stackrel d=\xi$，且 $\eta_n\to\eta$ a.s.。
+“$\Rightarrow$”：用[[#^skorokhod-representation|Baby Skorokhod嵌入定理]]，在同一个新概率空间构造 $\eta_n\stackrel d=\xi_n$、$\eta\stackrel d=\xi$，且 $\eta_n\to\eta$ a.s.。
 
 若 $g\in C_b(\mathbb{R})$，则连续性给出 $g(\eta_n)\to g(\eta)$ a.s.，有界性给出共同控制函数 $\|g\|_\infty$。由[[积分与期望#^9122df|DCT]]，
 $$
