@@ -10,6 +10,8 @@ We start this section from random time.
 > [!def] Stopping time and optional times
 > Let us consider a measurable space $(\Omega,\mathcal{F})$ equipped with a filtration $\{\mathcal{F}_t\}$. A random time $T$ is a **stopping time** of the filtration, if the event $\{T\le t\}\in \mathcal{F}_t$. A random time $T$ is an **optional time** of the filtration, if $\{T<t\}\in \mathcal{F}_t$.
 
+^d73dbf
+
 > [!proposition] Properties of stopping time
 > 1. Every random time equal to a nonnegative constant is a stopping time
 > 2. Every stopping time is optional

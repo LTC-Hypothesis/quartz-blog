@@ -3,6 +3,8 @@
 > [!question] 3.1.1.
 > Generalize the proof of Lemma 3.1.1 to conclude that if $\max_{1 \leq j \leq n} |c_{j,n}| \to 0$, $\sum_{j=1}^n c_{j,n} \to \lambda$, and $\sup_n \sum_{j=1}^n |c_{j,n}| < \infty$ then $\prod_{j=1}^n (1 + c_{j,n}) \to e^\lambda$.
 
+^170660
+
 > [!done] 
 >
 > <span style="color:#ef5350;">评分：18/20。对数化及最大项控制平方和的思路正确；下述两处估计各扣 1 分。</span>
