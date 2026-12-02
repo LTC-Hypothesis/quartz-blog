@@ -153,7 +153,7 @@ $$
 **QED**
 
 >[!example] 
->若$\mathbb{P}(X_n>t)\to\mathbb{P}(X>t)\text{ as }n\to\infty,\forall t>0$，$\mathbb{E}[X_n^2]\le1$，证明：$\lim_{n\to\infty}\mathbb{E}X_n=\mathbb{E}X$。
+>若$X_n,X\ge0$，$\mathbb{P}(X_n>t)\to\mathbb{P}(X>t)\text{ as }n\to\infty,\forall t>0$，$\mathbb{E}[X_n^2]\le1$，证明：$\lim_{n\to\infty}\mathbb{E}X_n=\mathbb{E}X$。
 
 **Proof**
 
