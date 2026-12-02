@@ -157,6 +157,14 @@ $$
 
 **Proof**
 
+由Chebyshev不等式，成立
+$$
+\mathbb{P}(X_n>t)\le\frac{\mathbb{E}X_n^2}{t^2}\le\frac{1}{t^2}
+$$
+取函数$g(t)=\frac{1}{t^2}\wedge1$，可知$\mathbb{P}(X_n>t)\le g(t)$，由Fatou引理得到，对任意的$M>0$，
+$$
+\int_{0}^{M}\mathbb{P}(X>t){d}t\le\liminf_{n\to\infty}\int_{0}^{M}\mathbb{P}(X_n>t){d}t\le2
+$$
 
 
 **QED**
