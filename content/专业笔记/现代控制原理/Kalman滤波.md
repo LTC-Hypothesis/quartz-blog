@@ -10,7 +10,7 @@
 >$$
 >\widehat{X}_{k+1|k}=\Phi_{k+1,k}\widehat{X}_k\tag{1}
 >$$
->在得到观测值$Y_{k+1}$之后，用预报值和观测值的差$Y_{k+1}-\widehat{X}_{k+1|k}=Y_{k+1}-C_{k+1}\Phi_{k+1,k}\widehat{X}_{k}$进行**修正**得到估计值，
+>在得到观测值$Y_{k+1}$之后，用预报值和观测值的差$Y_{k+1}-C_{k+1}\widehat{X}_{k+1|k}=Y_{k+1}-C_{k+1}\Phi_{k+1,k}\widehat{X}_{k}$进行**修正**得到估计值，
 >$$
 >\widehat{X}_{k+1}=\Phi_{k+1,k}\widehat{X}_k+K_{k+1}(Y_{k+1}-C_{k+1}\Phi_{k+1,k}\widehat{X}_{k})\tag{2}
 >$$
