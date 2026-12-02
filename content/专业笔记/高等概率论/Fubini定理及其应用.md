@@ -165,7 +165,10 @@ $$
 $$
 \int_{0}^{M}\mathbb{P}(X>t){d}t\le\liminf_{n\to\infty}\int_{0}^{M}\mathbb{P}(X_n>t){d}t\le2
 $$
-
+于是有$\int_{0}^{\infty}\mathbb{P}(X>t){d}t<\infty$，用控制收敛定理，
+$$
+\lim_{n\to\infty}\mathbb{E}X_n=\lim_{n\to\infty}\int_{0}^{\infty}\mathbb{P}(X_n>t){d}t=\int_{0}^{\infty}\mathbb{P}(X>t){d}t=\mathbb{E}X
+$$
 
 **QED**
 
