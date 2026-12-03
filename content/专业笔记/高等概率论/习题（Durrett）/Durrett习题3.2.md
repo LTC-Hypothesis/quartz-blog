@@ -268,6 +268,8 @@
 > [!question] 3.2.12.
 > Show that if $X_n \to X$ in probability then $X_n \Rightarrow X$ and that, conversely, if $X_n \Rightarrow c$, where $c$ is a constant then $X_n \to c$ in probability.
 
+^5dde35
+
 > [!done]
 > 
 
