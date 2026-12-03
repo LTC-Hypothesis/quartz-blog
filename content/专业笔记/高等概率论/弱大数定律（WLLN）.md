@@ -174,6 +174,9 @@ $$
 
 **QED**
 
+>[!warning] 
+>关于应用概率方法、构造随机变量来求解和证明一些极限、逼近问题，感兴趣可以参考视频【含参数积分的概率表示||用概率语言重塑问题】 https://www.bilibili.com/video/BV1jmJ469EGr/?share_source=copy_web&vd_source=d16926c559f4826145bfaf12598919e2
+
 >[!def] 三角阵及行和
 >三角阵是如下形式的随机变量族：
 >$$
