@@ -277,37 +277,19 @@ $$
 
 **第二步：各阶段的等待时间相互独立**
 
-仅说“使用了不同时间段的抽样”还不充分，因为时间段的端点是随机的。需要说明给定过去后，下一段等待时间的分布不变。
-
-固定 $k\ge2$，考虑截至 $\tau_{k-1}^n$ 的任意可能抽样记录
-$$
-\xi_1=a_1,\ldots,\xi_t=a_t,\qquad \tau_{k-1}^n=t.
-$$
-这段记录确定了一个大小恰为 $k-1$ 的已收集集合 $D$。由于后续抽样独立于前 $t$ 次抽样，
+实际上只需要说明对固定的$k$，$X_{n,k}$和$X_{n,1},\cdots,X_{n,k-1}$独立即可。记忆抽中奖券集合为$D$，对于$t,r\in\mathbb{N}$，设$X_{n,k}=r,\tau^{n}_{k-1}=t$，记$\sigma(\xi_1,\cdots,\xi_t)$表示以抽中奖券的信息。考虑对任意的$A\in\sigma(\xi_1,\cdots,\xi_t)$，
 $$
 \begin{aligned}
-&\mathbb P\bigl(
-\xi_{t+1},\ldots,\xi_{t+r-1}\in D,\ \xi_{t+r}\notin D
-\mid\text{上述记录}\bigr)\\
-&\qquad=\left(\frac{k-1}{n}\right)^{r-1}\frac{n-k+1}{n}.
+\mathbb{P}\left\{X_{n,k}=r\right\}=&\mathbb{P}\left(\xi_{t+1}\in D,\cdots,\xi_{t+r-1}\in D,\xi_{t+r}\notin D|A\right)\\
+\overset{每次独立抽取}{=}&\mathbb{P}\left(\xi_{t+1}\in D,\cdots,\xi_{t+r-1}\in D,\xi_{t+r}\notin D\right)\\
+=&(1-p_{n,k})^{r-1}p_{n,k}
 \end{aligned}
 $$
-右端只依赖 $n,k,r$，不依赖具体记录、$t$ 或集合 $D$ 的内容。
-
-对所有与某个过去事件 $H$ 相容的有限记录求和，就得到
+现在取$H=\left\{X_{n,1}=r_1,\cdots,X_{n,k-1}=r_{k-1}\right\}$，显然$H\in\sigma(\xi_1,\cdots,\xi_t)$，因此满足
 $$
-\mathbb P(H\cap\{X_{n,k}=r\})
-=\mathbb P(H)(1-p_{n,k})^{r-1}p_{n,k}.
+\mathbb{P}(H\cap\{X_{n,k}=r\})=\mathbb{P}(H)\mathbb{P}\{X_{n,k}=r\}
 $$
-特别地，可取
-$$
-H=\{X_{n,1}=r_1,\ldots,X_{n,k-1}=r_{k-1}\}.
-$$
-故 $X_{n,k}$ 独立于此前全部等待时间。逐步使用这个乘积公式，得到整行
-$$
-X_{n,1},\ldots,X_{n,n}
-$$
-相互独立。由于这些变量取可数个值，逐点联合概率分解就足以证明独立性。
+遍历每个$1\le k\le n$，都成立上述等式，因此满足$X_{n,k}$和前面$k-1$项等待时间独立，从而等待时间相互独立。
 
 **第三步：计算几何分布的矩。**
 
