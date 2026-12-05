@@ -709,13 +709,9 @@ $$
 >\mathbb{P}(X\le m(X))\ge\frac12,\qquad
 >\mathbb{P}(X\ge m(X))\ge\frac12.
 >$$
->中位数可以不唯一，这里任选一个。定义不要求矩存在；若分布有原子，两边不必都等于 $1/2$。
+>中位数可以不唯一，这里任选一个。
 >
->当 $\mathbb{E}|X|<\infty$ 时，中位数也可由
->$$
->\operatorname*{arg\,min}_{a\in\mathbb{R}}\mathbb{E}|X-a|
->$$
->刻画：此集合恰好是所有中位数组成的集合。
+>当 $\mathbb{E}|X|<\infty$ 时，中位数也可由$\operatorname*{arg\,min}_{a\in\mathbb{R}}\mathbb{E}|X-a|$刻画。
 
 ^median
 
