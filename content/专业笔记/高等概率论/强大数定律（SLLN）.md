@@ -546,7 +546,6 @@ $$
 >$$
 >为这列随机变量的尾 $\sigma$-代数，$A\in\mathscr{T}$ 称为尾事件。
 >
->尾事件可以仅由任意远以后的变量判断。对于坐标序列，改变有限多个坐标不影响其是否发生；严格验证时，仍需说明事件属于每个 $\mathscr{F}'_n$。这个定义本身不要求独立性。
 
 ^tail-sigma
 
@@ -839,7 +838,7 @@ U_k=\sup_{m\ge k}|S_m-S_k|.
 $$
 $W_k$ 是非负的扩展实值随机变量，且 $W_k\downarrow$。由三角不等式，$W_k\le2U_k$。
 
-先对有限区间使用[[#^kolmogorov-maximal|Kolmogorov 极大不等式]]0。对 $N>k$，
+先对有限区间使用[[#^kolmogorov-maximal|Kolmogorov 极大不等式]]。对 $N>k$，
 $$
 \mathbb{P}\left(\max_{k\le m\le N}|S_m-S_k|>\varepsilon\right)
 \le\frac1{\varepsilon^2}
