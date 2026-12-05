@@ -431,9 +431,9 @@ $$
 
 **第二步：证明闭合指标相互独立。**
 
-令 $\mathscr H_{n,k-1}=\sigma(X_{n,})$ 表示决定第 $k$ 个箭头之前已经知道的全部生成历史。此时 $n-k+1$ 个合法选择中，恰好只有选择 $s$ 会闭合循环，所以
+令 $\mathscr H_{n,k-1}=\sigma(X_{n,1},\cdots,X_{n,k-1})$ 表示决定第 $k$ 个箭头之前已经知道的全部生成历史。此时 $n-k+1$ 个合法选择中，恰好只有选择 $s$ 会闭合循环，所以对任意的$A\in \mathscr{H}_{n,k-1}$
 $$
-\mathbb P(X_{n,k}=1\mid\mathscr H_{n,k-1})
+\mathbb P(X_{n,k}=1\mid A)
 =\frac1{n-k+1}.
 \tag{W2}
 $$

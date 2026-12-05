@@ -107,7 +107,7 @@ $$
 >则
 >$$
 >\mathbb{P}(A_n,\text{ i.o.})
->=\mathbb{P}\left(\bigcap_{M=1}^\infty\bigcup_{n=M}^\infty A_n\right)=1.
+>=\mathbb{P}\left(\bigcap_{m=1}^\infty\bigcup_{n=m}^\infty A_n\right)=1.
 >$$
 
 ^bc-second
@@ -327,7 +327,7 @@ $$
 
 **Proof**
 
-必要性已由[[#^slln-infinite-moment|一阶绝对矩无限时的结论]]给出。先证明充分性，取手稿中的截断
+必要性已由[[#^slln-infinite-moment|一阶绝对矩无限时的结论]]给出。先证明充分性，取截断
 $$
 Y_k=X_k\mathbb{1}_{\{|X_k|\le k\}},\qquad
 T_n=\sum_{k=1}^{n}Y_k.
