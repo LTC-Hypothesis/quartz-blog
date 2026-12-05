@@ -419,11 +419,11 @@ $$
 
 **第一种证明：几何子列与单调性（Etemadi's argument）**
 
-先设 $X_n\ge0$，从而 $Y_n\ge0,T_n$ 单调递增。取 $\alpha>1$，沿用手稿记号
+先设 $X_n\ge0$，从而 $Y_n\ge0,T_n$ 单调递增。取 $\alpha>1$，记
 $$
 k(n)=\lfloor\alpha^n\rfloor,\qquad W_n=T_{k(n)}.
 $$
-这里 $W_n$ 仅表示这条子列，与前面破纪录计数中的同名记号无关。序列 $k(n)$ 最终严格递增，有限个重复指标不影响极限。
+序列 $k(n)$ 最终严格递增，有限个重复指标不影响极限。
 
 对 $\delta>0$，由 Chebyshev 不等式及 $Y_m$ 之间的独立性，
 $$
@@ -438,7 +438,7 @@ $$
 \operatorname{Var}(Y_m)\sum_{\{n:k(n)\ge m\}}\frac1{k(n)^2}.
 \end{aligned}
 $$
-最后一步仍是对非负项换序。
+最后一步是对非负项换序。
 
 由于 $\lfloor\alpha^n\rfloor\ge\alpha^n/2$，并且 $k(n)\ge m$ 蕴含 $\alpha^n\ge m$，
 $$
@@ -511,7 +511,7 @@ $$
 $$
 充分性得证。
 
-必要性也可按手稿最后的恒等式来理解。若 $S_n/n$ 收敛到有限值，则
+必要性也可这样理解。若 $S_n/n$ 收敛到有限值，则
 $$
 \frac{X_n}{n}
 =\frac{S_n}{n}
