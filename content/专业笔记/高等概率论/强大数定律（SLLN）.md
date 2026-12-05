@@ -836,7 +836,7 @@ W_k=\sup_{m,n\ge k}|S_m-S_n|,
 \qquad
 U_k=\sup_{m\ge k}|S_m-S_k|.
 $$
-$W_k$ 是非负的扩展实值随机变量，且 $W_k\downarrow$。由三角不等式，$W_k\le2U_k$。
+$W_k$ 是非负的实值随机变量，且 $W_k\downarrow$。由三角不等式，$W_k\le2U_k$。
 
 先对有限区间使用[[#^kolmogorov-maximal|Kolmogorov 极大不等式]]。对 $N>k$，
 $$
@@ -858,7 +858,7 @@ $$
 \sum_{j=k+1}^{\infty}\operatorname{Var}(X_j)
 \to0.
 $$
-这里直接由 $W_k\le2U_k$ 即可，不需要额外的系数 $2$。指标 $k$ 固定后先令 $N\to\infty$，再令 $k\to\infty$。
+指标 $k$ 固定后先令 $N\to\infty$，再令 $k\to\infty$。
 
 还需把依概率趋于 $0$ 变成 a.s. 趋于 $0$。由于 $W_k$ 单调不增，对每个 $r\ge1$，
 $$
