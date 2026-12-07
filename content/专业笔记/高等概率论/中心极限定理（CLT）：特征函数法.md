@@ -685,7 +685,7 @@ n|r_n(t)|
 $$
 最后一步由[[积分与期望#^9122df|DCT]]：被积函数逐点趋于 $0$，且由可积函数 $t^2X_1^2$ 控制。于是
 $$
-\varphi(t/\sqrt n)=1-\frac{t^2}{2n}+o(n^{-1}).
+\varphi(t/\sqrt n)=1-\frac{t^2}{2n}+o\left(\frac{1}{n}\right).
 $$
 为严谨地处理复数的 $n$ 次幂，仍用前面的幂差估计。对充分大的 $n$，$0\le1-t^2/(2n)\le1$，而 $|\varphi(t/\sqrt n)|\le1$，所以
 $$
