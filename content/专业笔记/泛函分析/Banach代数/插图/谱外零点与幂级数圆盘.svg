@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="611" height="248" viewBox="0 0 611 248" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">谱外零点与幂级数圆盘</title>
+  <desc id="fig-desc">以零为中心，半径为 s 的闭圆盘位于解析圆盘 |z| 小于 R 内。谱在内圆盘中，f(z)−μ 的两个示例零点也在该圆盘中，但都落在谱外。</desc>
+  <rect x="1" y="1" width="609" height="246" rx="12" fill="#fcfdfc" stroke="#d8e3e1" stroke-width="1.5" />
+  <ellipse cx="147" cy="121" rx="99" ry="99" fill="none" stroke="#6c8185" stroke-width="1.7" stroke-dasharray="6 5" />
+  <ellipse cx="147" cy="121" rx="72" ry="72" fill="none" stroke="#945627" stroke-width="1.9" />
+  <ellipse cx="143" cy="101" rx="30" ry="12" fill="#c7e4e1" stroke="#17616c" stroke-width="1.8" />
+  <ellipse cx="126" cy="142" rx="12" ry="8" fill="#c7e4e1" stroke="#17616c" stroke-width="1.8" />
+  <circle cx="147" cy="121" r="2.7" fill="#6c8185" stroke="none" stroke-width="1" />
+  <text x="154" y="137" text-anchor="start" font-size="15" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#6c8185">0</text>
+  <line x1="178.7" y1="136.7" x2="187.3" y2="145.3" stroke="#945627" stroke-width="2" stroke-linecap="round" />
+  <line x1="178.7" y1="145.3" x2="187.3" y2="136.7" stroke="#945627" stroke-width="2" stroke-linecap="round" />
+  <text x="189" y="133" text-anchor="start" font-size="18" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">z₁</text>
+  <line x1="99.7" y1="91.7" x2="108.3" y2="100.3" stroke="#945627" stroke-width="2" stroke-linecap="round" />
+  <line x1="99.7" y1="100.3" x2="108.3" y2="91.7" stroke="#945627" stroke-width="2" stroke-linecap="round" />
+  <text x="110" y="88" text-anchor="start" font-size="18" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">z₂</text>
+  <line x1="281" y1="20" x2="281" y2="223" stroke="#d3dfdd" stroke-width="1" stroke-linecap="round" />
+  <rect x="311" y="49" width="23" height="14" rx="3" fill="#c7e4e1" stroke="#17616c" stroke-width="1.8" />
+  <text x="348" y="63" text-anchor="start" font-size="19" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43">谱 σ(x)</text>
+  <line x1="317.7" y1="95.7" x2="326.3" y2="104.3" stroke="#945627" stroke-width="2" stroke-linecap="round" />
+  <line x1="317.7" y1="104.3" x2="326.3" y2="95.7" stroke="#945627" stroke-width="2" stroke-linecap="round" />
+  <text x="348" y="106" text-anchor="start" font-size="18" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43">f(z) − μ 的零点</text>
+  <line x1="309" y1="142" x2="335" y2="142" stroke="#945627" stroke-width="2" stroke-linecap="round" />
+  <text x="348" y="148" text-anchor="start" font-size="19" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627">|z| = s</text>
+  <line x1="309" y1="182" x2="335" y2="182" stroke="#6c8185" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5 4" />
+  <text x="348" y="188" text-anchor="start" font-size="19" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#6c8185">|z| = R</text>
+  <text x="349" y="222" text-anchor="start" font-size="17" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#203d43">r(x) &lt; s &lt; R</text>
+</svg>

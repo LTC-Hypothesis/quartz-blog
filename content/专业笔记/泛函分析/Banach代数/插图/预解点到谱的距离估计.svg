@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="622" height="236" viewBox="0 0 622 236" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">预解点到谱的距离估计</title>
+  <desc id="fig-desc">z 位于谱的右侧。以 z 为圆心的虚线开圆盘，其半径是预解式范数的倒数，整个圆盘落在预解集内。水平标尺给出 z 到最近谱点 λ₀ 的距离。</desc>
+  <rect x="1" y="1" width="620" height="234" rx="12" fill="#fcfdfc" stroke="#d8e3e1" stroke-width="1.5" />
+  <ellipse cx="137" cy="104" rx="64" ry="48" fill="#c7e4e1" stroke="#17616c" stroke-width="2.3" />
+  <text x="135" y="111" text-anchor="middle" font-size="23" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#17616c" font-style="italic">σ(x)</text>
+  <ellipse cx="391" cy="104" rx="57" ry="57" fill="#ecf1f4" stroke="#6c8185" stroke-width="1.9" stroke-dasharray="5 4" />
+  <line x1="201" y1="104" x2="391" y2="104" stroke="#6c8185" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="4 5" />
+  <circle cx="201" cy="104" r="3.5" fill="#17616c" stroke="none" stroke-width="1" />
+  <text x="206" y="93" text-anchor="start" font-size="18" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#17616c" font-style="italic">λ₀</text>
+  <circle cx="391" cy="104" r="3.5" fill="#203d43" stroke="none" stroke-width="1" />
+  <text x="384" y="123" text-anchor="end" font-size="20" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#203d43" font-style="italic">z</text>
+  <circle cx="409" cy="81" r="3.1" fill="#945627" stroke="none" stroke-width="1" />
+  <text x="417" y="78" text-anchor="start" font-size="19" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">w</text>
+  <line x1="391" y1="104" x2="445.21022142882373" y2="121.613968679372" stroke="#945627" stroke-width="1.9" stroke-linecap="round" />
+  <circle cx="445.21022142882373" cy="121.613968679372" r="2.3" fill="#945627" stroke="none" stroke-width="1" />
+  <text x="462" y="124" text-anchor="start" font-size="20" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627">1/‖Rₓ(z)‖</text>
+  <text x="492" y="52" text-anchor="middle" font-size="23" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#6c8185" font-style="italic">ρ(x)</text>
+  <line x1="201" y1="117" x2="201" y2="184" stroke="#d3dfdd" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 5" />
+  <line x1="201" y1="177" x2="201" y2="187" stroke="#6c8185" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="391" y1="117" x2="391" y2="184" stroke="#d3dfdd" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 5" />
+  <line x1="391" y1="177" x2="391" y2="187" stroke="#6c8185" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="201" y1="182" x2="391" y2="182" stroke="#6c8185" stroke-width="1.4" stroke-linecap="round" />
+  <text x="296.0" y="210" text-anchor="middle" font-size="20" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#203d43">dist(z, σ(x))</text>
+</svg>

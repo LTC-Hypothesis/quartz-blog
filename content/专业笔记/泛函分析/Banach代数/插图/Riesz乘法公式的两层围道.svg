@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="243" viewBox="0 0 740 243" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">Riesz乘法公式的两层围道</title>
+  <desc id="fig-desc">左图沿外围道 Λ 积分，内围道 Γ 上的点 z 被包围。右图沿内围道 Γ 积分，外围道 Λ 上的点 w 落在外面。两个积分的值依次为 2πi g(z) 与 0。</desc>
+  <rect x="1" y="1" width="738" height="241" rx="12" fill="#fcfdfc" stroke="#d8e3e1" stroke-width="1.5" />
+  <line x1="370" y1="15" x2="370" y2="222" stroke="#d3dfdd" stroke-width="1" stroke-linecap="round" />
+  <text x="184" y="32" text-anchor="middle" font-size="19" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43" font-weight="600">沿 Λ 对 w 积分</text>
+  <ellipse cx="184" cy="124" rx="116" ry="66" fill="#edf5f3" stroke="#945627" stroke-width="2.6" />
+  <polygon points="142.75,62.23 153.71,55.53 155.38,64.57" fill="#945627" />
+  <ellipse cx="184" cy="124" rx="69" ry="40" fill="none" stroke="#6c8185" stroke-width="1.6" stroke-dasharray="5 4" />
+  <ellipse cx="182" cy="125" rx="28" ry="15" fill="#c7e4e1" stroke="#17616c" stroke-width="1.8" />
+  <text x="182" y="130" text-anchor="middle" font-size="14" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#17616c">σ(x)</text>
+  <circle cx="238.3727419988638" cy="99.37354098697367" r="3.6" fill="#945627" stroke="none" stroke-width="1" />
+  <circle cx="292.2953294736754" cy="147.65228466998983" r="3.6" fill="#203d43" stroke="none" stroke-width="1" />
+  <text x="244.3727419988638" y="94.37354098697367" text-anchor="start" font-size="18" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">z</text>
+  <text x="299.2953294736754" y="154.65228466998983" text-anchor="start" font-size="18" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#203d43" font-style="italic">w</text>
+  <text x="70" y="96" text-anchor="end" font-size="17" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">Λ</text>
+  <text x="104" y="157" text-anchor="middle" font-size="17" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#6c8185" font-style="italic">Γ</text>
+  <text x="184" y="218" text-anchor="middle" font-size="16" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43">z 在 Λ 内，积分为 2πi g(z)</text>
+  <text x="555" y="32" text-anchor="middle" font-size="19" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43" font-weight="600">沿 Γ 对 z 积分</text>
+  <ellipse cx="555" cy="124" rx="116" ry="66" fill="none" stroke="#6c8185" stroke-width="1.6" stroke-dasharray="5 4" />
+  <ellipse cx="555" cy="124" rx="69" ry="40" fill="#edf5f3" stroke="#945627" stroke-width="2.6" />
+  <polygon points="528.27,86.98 539.21,80.23 540.92,89.28" fill="#945627" />
+  <ellipse cx="553" cy="125" rx="28" ry="15" fill="#c7e4e1" stroke="#17616c" stroke-width="1.8" />
+  <text x="553" y="130" text-anchor="middle" font-size="14" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#17616c">σ(x)</text>
+  <circle cx="609.3727419988638" cy="99.37354098697367" r="3.6" fill="#203d43" stroke="none" stroke-width="1" />
+  <circle cx="663.2953294736755" cy="147.65228466998983" r="3.6" fill="#945627" stroke="none" stroke-width="1" />
+  <text x="615.3727419988638" y="94.37354098697367" text-anchor="start" font-size="18" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#203d43" font-style="italic">z</text>
+  <text x="670.2953294736755" y="154.65228466998983" text-anchor="start" font-size="18" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">w</text>
+  <text x="441" y="96" text-anchor="end" font-size="17" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#6c8185" font-style="italic">Λ</text>
+  <text x="475" y="157" text-anchor="middle" font-size="17" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">Γ</text>
+  <text x="555" y="218" text-anchor="middle" font-size="16" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43">w 在 Γ 外，积分为 0</text>
+</svg>

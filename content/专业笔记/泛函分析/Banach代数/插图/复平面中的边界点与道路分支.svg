@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="235" viewBox="0 0 740 235" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">复平面中的边界点与道路分支</title>
+  <desc id="fig-desc">左图在集合 E 的内点处画出完全包含于 E 的小圆盘，边界点处的同心圆盘均穿过边界。右图展示同一连通分支中的道路可以绕过孔，另一分支与之分开。</desc>
+  <rect x="1" y="1" width="738" height="233" rx="12" fill="#fcfdfc" stroke="#d8e3e1" stroke-width="1.5" />
+  <line x1="366" y1="14" x2="366" y2="216" stroke="#d3dfdd" stroke-width="1" stroke-linecap="round" />
+  <text x="182" y="32" text-anchor="middle" font-size="19" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43" font-weight="600">内点与边界点</text>
+  <text x="553" y="32" text-anchor="middle" font-size="19" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43" font-weight="600">开集中的道路与分支</text>
+  <ellipse cx="166" cy="121" rx="92" ry="55" fill="#c7e4e1" stroke="#17616c" stroke-width="2.1" />
+  <text x="141" y="101" text-anchor="middle" font-size="18" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#17616c" font-style="italic">E</text>
+  <ellipse cx="135" cy="134" rx="18" ry="18" fill="none" stroke="#945627" stroke-width="1.5" stroke-dasharray="4 3" />
+  <circle cx="135" cy="134" r="3" fill="#945627" stroke="none" stroke-width="1" />
+  <text x="139" y="133" text-anchor="start" font-size="15" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">a</text>
+  <ellipse cx="258" cy="121" rx="12" ry="12" fill="none" stroke="#945627" stroke-width="1.6" stroke-dasharray="4 3" />
+  <ellipse cx="258" cy="121" rx="26" ry="26" fill="none" stroke="#945627" stroke-width="1.6" stroke-dasharray="4 3" />
+  <line x1="258" y1="121" x2="288" y2="105" stroke="#945627" stroke-width="1.1" stroke-linecap="round" />
+  <circle cx="258" cy="121" r="3.2" fill="#945627" stroke="none" stroke-width="1" />
+  <text x="292" y="107" text-anchor="start" font-size="17" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">b</text>
+  <text x="182" y="214" text-anchor="middle" font-size="15" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43">a 的一个小邻域在 E 内，b 是边界点</text>
+  <ellipse cx="495" cy="123" rx="77" ry="54" fill="#edf5f3" stroke="#17616c" stroke-width="1.9" stroke-dasharray="5 4" />
+  <ellipse cx="496" cy="130" rx="21" ry="15" fill="#fcfdfc" stroke="#17616c" stroke-width="1.6" stroke-dasharray="5 4" />
+  <ellipse cx="663" cy="132" rx="28" ry="34" fill="#edf5f3" stroke="#17616c" stroke-width="1.9" stroke-dasharray="5 4" />
+  <path d="M 445 139 C 455 91 479 87 497 91 C 518 92 533 104 545 139" fill="none" stroke="#945627" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="506.35,92.65 496.31,94.87 497.40,87.59" fill="#945627" />
+  <circle cx="445" cy="139" r="3.3" fill="#945627" stroke="none" stroke-width="1" />
+  <circle cx="545" cy="139" r="3.3" fill="#945627" stroke="none" stroke-width="1" />
+  <text x="450" y="156" text-anchor="middle" font-size="17" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">z</text>
+  <text x="539" y="156" text-anchor="middle" font-size="17" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">w</text>
+  <text x="520" y="117" text-anchor="middle" font-size="17" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">γ</text>
+  <text x="663" y="138" text-anchor="middle" font-size="19" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#17616c" font-style="italic">D′</text>
+  <text x="553" y="214" text-anchor="middle" font-size="15" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43">γ 在同一分支内连接 z 与 w</text>
+</svg>

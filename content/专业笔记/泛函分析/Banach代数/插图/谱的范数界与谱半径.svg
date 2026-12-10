@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="604" height="250" viewBox="0 0 604 250" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">谱的范数界与谱半径</title>
+  <desc id="fig-desc">以原点为中心，两条圆周的半径分别为谱半径和元素的范数。谱是深色区域，内圆与谱在 λ₀ 处相接，范数给出的外圆可以更大。</desc>
+  <rect x="1" y="1" width="602" height="248" rx="12" fill="#fcfdfc" stroke="#d8e3e1" stroke-width="1.5" />
+  <line x1="23" y1="123" x2="274" y2="123" stroke="#6c8185" stroke-width="1.2" stroke-linecap="round" />
+  <line x1="150" y1="234" x2="150" y2="10" stroke="#6c8185" stroke-width="1.2" stroke-linecap="round" />
+  <polygon points="275.85,123.00 267.45,126.22 267.45,119.78" fill="#6c8185" />
+  <polygon points="150.00,8.15 153.22,16.55 146.78,16.55" fill="#6c8185" />
+  <ellipse cx="150" cy="123" rx="99" ry="99" fill="none" stroke="#6c8185" stroke-width="1.8" stroke-dasharray="6 5" />
+  <ellipse cx="150" cy="123" rx="69" ry="69" fill="none" stroke="#945627" stroke-width="2" />
+  <ellipse cx="185.61802003856988" cy="100.74339090220539" rx="27" ry="27" fill="#c7e4e1" stroke="#17616c" stroke-width="2.1" />
+  <ellipse cx="123" cy="142" rx="12" ry="8" fill="#c7e4e1" stroke="#17616c" stroke-width="1.9" />
+  <line x1="150" y1="123" x2="208.5153186347934" y2="86.43557076790887" stroke="#945627" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="208.5153186347934" cy="86.43557076790887" r="3.5" fill="#945627" stroke="none" stroke-width="1" />
+  <text x="217.5153186347934" y="79.43557076790887" text-anchor="start" font-size="18" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">λ₀</text>
+  <circle cx="150" cy="123" r="2.5" fill="#6c8185" stroke="none" stroke-width="1" />
+  <text x="143" y="117" text-anchor="end" font-size="15" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#6c8185">0</text>
+  <line x1="298" y1="25" x2="298" y2="222" stroke="#d3dfdd" stroke-width="1.2" stroke-linecap="round" />
+  <rect x="322" y="53" width="23" height="14" rx="3" fill="#c7e4e1" stroke="#17616c" stroke-width="1.8" />
+  <text x="363" y="67" text-anchor="start" font-size="19" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43">谱 σ(x)</text>
+  <line x1="322" y1="108" x2="348" y2="108" stroke="#945627" stroke-width="2" stroke-linecap="round" />
+  <text x="363" y="114" text-anchor="start" font-size="20" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627">|λ| = r(x)</text>
+  <line x1="322" y1="148" x2="348" y2="148" stroke="#6c8185" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 4" />
+  <text x="363" y="154" text-anchor="start" font-size="20" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#6c8185">|λ| = ‖x‖</text>
+  <text x="321" y="203" text-anchor="start" font-size="16" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43">最远的谱点满足</text>
+  <text x="458" y="204" text-anchor="start" font-size="18" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627">|λ₀| = r(x)</text>
+</svg>

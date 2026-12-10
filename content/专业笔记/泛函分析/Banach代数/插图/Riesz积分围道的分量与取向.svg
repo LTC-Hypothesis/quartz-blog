@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="243" viewBox="0 0 740 243" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">Riesz积分围道的分量与取向</title>
+  <desc id="fig-desc">左图用两条逆时针的闭曲线分别围住谱的两个部分。右图的积分区域有一个孔，其外边界逆时针，内边界顺时针。沿箭头走时积分区域始终在左手边。</desc>
+  <rect x="1" y="1" width="738" height="241" rx="12" fill="#fcfdfc" stroke="#d8e3e1" stroke-width="1.5" />
+  <line x1="365" y1="16" x2="365" y2="221" stroke="#d3dfdd" stroke-width="1" stroke-linecap="round" />
+  <text x="180" y="32" text-anchor="middle" font-size="18" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43" font-weight="600">分别围住谱的两个部分</text>
+  <text x="553" y="32" text-anchor="middle" font-size="18" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43" font-weight="600">积分区域有孔时</text>
+  <ellipse cx="99" cy="132" rx="61" ry="45" fill="#edf5f3" stroke="#945627" stroke-width="2.3" />
+  <ellipse cx="98" cy="133" rx="31.11" ry="21.15" fill="#c7e4e1" stroke="#17616c" stroke-width="2" />
+  <polygon points="79.31,89.17 91.48,81.96 93.18,91.94" fill="#945627" />
+  <text x="103" y="139" text-anchor="middle" font-size="19" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#17616c" font-style="italic">σ₁</text>
+  <text x="158" y="83" text-anchor="middle" font-size="18" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">Γ₁</text>
+  <ellipse cx="254" cy="122" rx="68" ry="45" fill="#edf5f3" stroke="#945627" stroke-width="2.3" />
+  <ellipse cx="253" cy="123" rx="34.68" ry="21.15" fill="#c7e4e1" stroke="#17616c" stroke-width="2" />
+  <polygon points="232.72,79.07 245.01,72.07 246.54,82.08" fill="#945627" />
+  <text x="258" y="129" text-anchor="middle" font-size="19" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#17616c" font-style="italic">σ₂</text>
+  <text x="320" y="73" text-anchor="middle" font-size="18" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#945627" font-style="italic">Γ₂</text>
+  <text x="182" y="216" text-anchor="middle" font-size="15" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43">两条外边界都取逆时针方向</text>
+  <ellipse cx="553" cy="120" rx="112" ry="65" fill="#edf5f3" stroke="#945627" stroke-width="2.3" />
+  <ellipse cx="553" cy="120" rx="87" ry="48" fill="#c7e4e1" stroke="#17616c" stroke-width="1.8" />
+  <ellipse cx="553" cy="120" rx="59" ry="32" fill="#edf5f3" stroke="#17616c" stroke-width="1.6" />
+  <ellipse cx="553" cy="120" rx="38" ry="19" fill="#fcfdfc" stroke="#945627" stroke-width="2.2" />
+  <polygon points="518.03,58.14 530.30,51.12 531.85,61.12" fill="#945627" />
+  <polygon points="559.28,101.10 548.40,105.05 548.55,96.77" fill="#945627" />
+  <text x="625" y="125" text-anchor="middle" font-size="17" font-family="Cambria,'DejaVu Serif',Georgia,serif" fill="#17616c" font-style="italic">σ</text>
+  <text x="553" y="126" text-anchor="middle" font-size="14" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#6c8185">孔</text>
+  <text x="553" y="216" text-anchor="middle" font-size="15" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#203d43">外边界逆时针，内边界顺时针</text>
+</svg>
