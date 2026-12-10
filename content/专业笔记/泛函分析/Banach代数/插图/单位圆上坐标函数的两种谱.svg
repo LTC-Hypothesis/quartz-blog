@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="249" viewBox="0 0 600 249" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">单位圆上坐标函数的两种谱</title>
+  <desc id="fig-desc">标出的 λ₀ 位于单位圆内部。左图的谱只有圆周，右图的谱包含这个内点。实轴正方向上的圆周点为 1。</desc>
+  <rect x="1" y="1" width="598" height="247" rx="12" fill="#fcfdfc" stroke="#d8e3e1" stroke-width="1.5" />
+  <line x1="300" y1="16" x2="300" y2="231" stroke="#c8d4d2" stroke-width="1" />
+  <text x="154" y="31" text-anchor="middle" fill="#203d43" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20" font-weight="600">在 A 中</text>
+  <line x1="63" y1="126" x2="242" y2="126" stroke="#75878b" stroke-width="1.3" />
+  <line x1="154" y1="204" x2="154" y2="48" stroke="#75878b" stroke-width="1.3" />
+  <path d="M237 123 l7 3 -7 3 Z" fill="#75878b" />
+  <path d="M151 53 l3 -7 3 7 Z" fill="#75878b" />
+  <circle cx="154" cy="126" r="65" fill="none" stroke="#17616c" stroke-width="3.5" />
+  <circle cx="180" cy="103" r="3.6" fill="#8e5025" stroke="none" stroke-width="1" />
+  <text x="189" y="98" text-anchor="start" fill="#8e5025" font-family="Cambria,'DejaVu Serif',Georgia,serif" font-size="18" font-style="italic">λ₀</text>
+  <text x="148" y="143" text-anchor="end" fill="#75878b" font-family="Cambria,'DejaVu Serif',Georgia,serif" font-size="15">0</text>
+  <text x="223" y="144" text-anchor="start" fill="#75878b" font-family="Cambria,'DejaVu Serif',Georgia,serif" font-size="15">1</text>
+  <text x="154" y="229" text-anchor="middle" fill="#17616c" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19">单位圆周</text>
+  <text x="446" y="31" text-anchor="middle" fill="#203d43" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20" font-weight="600">在 B 中</text>
+  <circle cx="446" cy="126" r="65" fill="#c7e4e1" stroke="none" stroke-width="1" />
+  <line x1="355" y1="126" x2="534" y2="126" stroke="#75878b" stroke-width="1.3" />
+  <line x1="446" y1="204" x2="446" y2="48" stroke="#75878b" stroke-width="1.3" />
+  <path d="M529 123 l7 3 -7 3 Z" fill="#75878b" />
+  <path d="M443 53 l3 -7 3 7 Z" fill="#75878b" />
+  <circle cx="446" cy="126" r="65" fill="none" stroke="#17616c" stroke-width="3.5" />
+  <circle cx="472" cy="103" r="3.6" fill="#8e5025" stroke="none" stroke-width="1" />
+  <text x="481" y="98" text-anchor="start" fill="#8e5025" font-family="Cambria,'DejaVu Serif',Georgia,serif" font-size="18" font-style="italic">λ₀</text>
+  <text x="440" y="143" text-anchor="end" fill="#75878b" font-family="Cambria,'DejaVu Serif',Georgia,serif" font-size="15">0</text>
+  <text x="515" y="144" text-anchor="start" fill="#75878b" font-family="Cambria,'DejaVu Serif',Georgia,serif" font-size="15">1</text>
+  <text x="446" y="229" text-anchor="middle" fill="#17616c" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19">闭单位圆盘</text>
+</svg>
