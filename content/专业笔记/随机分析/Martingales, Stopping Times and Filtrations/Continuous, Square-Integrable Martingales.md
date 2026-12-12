@@ -34,9 +34,9 @@ Fix probability space $(\Omega,\mathcal{F},\mathbb{P})$ and a filtration $\{\mat
 > 2. We calculate
 >    $$
 >    \begin{align}
-> \mathbb{E}\left[(X_t-X_s)(Y_t-Y_s)|\mathcal{F}_s\right]&=\mathbb{E}[X_tY_t-X_sY_s|\mathcal{F}_s]\\
-> &=\mathbb{E}[\langle X,Y\rangle_t-\langle X,Y\rangle_s|\mathcal{F}_s]
-> \end{align}
+>    \mathbb{E}\left[(X_t-X_s)(Y_t-Y_s)|\mathcal{F}_s\right]&=\mathbb{E}[X_tY_t-X_sY_s|\mathcal{F}_s]\\
+>    &=\mathbb{E}[\langle X,Y\rangle_t-\langle X,Y\rangle_s|\mathcal{F}_s]
+>    \end{align}
 >    $$
 >    The orthogonality of $X_t,Y_t\in\mathcal{M}_2$ is equivalent of "$X,Y$ are martingale" or "the cross variation of $X,Y$ are codnitional uncorrelated".
 > 3. The uniqueness argument also shows that is, up to indistinguishability.
@@ -56,10 +56,16 @@ We check each item.
 1. We use the property of uniqueness. Since $(\alpha X+\beta Y)Z-\langle \alpha X+\beta YZ\rangle_t$ is a martingale, and $(\alpha X+\beta Y)Z=\alpha XZ+\beta YZ$. For $XZ$ and $YZ$, $\alpha XZ-\alpha\langle X,Z\rangle$ and $\beta YZ-\beta\langle Y,Z\rangle$ are martingales, then $(\alpha XZ+\beta YZ)-(\alpha\langle X,Z\rangle+\beta\langle Y,Z\rangle)$ is a martingale. By uniqueness, we obtain $\langle \alpha X+\beta Y,Z\rangle_t=\alpha\langle X,Z\rangle_t+\beta\langle Y,Z\rangle_t$.
 2. Since $XY-\langle X,Y\rangle_t$ is a martingale, $YX-\langle Y,X\rangle_t=XY-\langle Y,X\rangle_t$. By uniqueness, $\langle X,Y\rangle_t=\langle Y,X\rangle_t$.
 3. We can use the [[Hilbert空间简介#^970a9c|CBS]]. In fact, cross variation satisfies item1 and item2, it becomes a semi-inner product and it holds CBS. Hence, we obtain $$|\langle X,Y\rangle_t|^2\le |\langle X,X\rangle_t||\langle Y,Y\rangle_t|^2=\langle X\rangle_t\langle Y\rangle_t$$
-4. Consider $0\le s<t$ and $\lambda\in\mathbb{R}$, we have $$\begin{align}
-0&\le \langle X+\lambda Y\rangle_t-\langle X+\lambda Y\rangle_s\\
-&=(\langle X\rangle_t-\langle X\rangle_s)+(\langle X,Y\rangle_t-\langle X,Y\rangle_s)\lambda+(\langle Y\rangle_t-\langle Y\rangle_s)\lambda^2
-\end{align}$$Therefore, $\langle X,Y\rangle_t-\langle X,Y\rangle_s\le \sqrt{(\langle X\rangle_t-\langle X\rangle_s)(\langle Y\rangle_t-\langle Y\rangle_s)}\le\frac{1}{2}[\langle X\rangle_t-\langle X\rangle_s+\langle Y\rangle_t-\langle Y\rangle_s]$
+4. Consider $0\le s<t$ and $\lambda\in\mathbb{R}$, we have
+
+   $$
+   \begin{align}
+   0&\le \langle X+\lambda Y\rangle_t-\langle X+\lambda Y\rangle_s\\
+   &=(\langle X\rangle_t-\langle X\rangle_s)+(\langle X,Y\rangle_t-\langle X,Y\rangle_s)\lambda+(\langle Y\rangle_t-\langle Y\rangle_s)\lambda^2
+   \end{align}
+   $$
+
+   Therefore, $\langle X,Y\rangle_t-\langle X,Y\rangle_s\le \sqrt{(\langle X\rangle_t-\langle X\rangle_s)(\langle Y\rangle_t-\langle Y\rangle_s)}\le\frac{1}{2}[\langle X\rangle_t-\langle X\rangle_s+\langle Y\rangle_t-\langle Y\rangle_s]$
 
 **QED**
 
@@ -176,15 +182,15 @@ $$
 By [[Continuous, Square-Integrable Martingales#^ec029d|lemma]] and $m_t(X,\|\Pi\|)$, $\mathbb{E}[V^{(2)}_t(\Pi)-\langle X\rangle_t]^2\to0$ as $\|\Pi\|\to0$. Hence, $L^2$ convergence implies converge in probability.
 **Case2**: Now we suppose $X$ is not necessarily bounded. To transform to the case1, we consider the technique of localization. We define the stopping time 
 $$
-T_n=\inf\{t\ge0:|X_t|\ge n \mbox{ or } \langle X\rangle_t\ge n\}
+T_n=\inf\{t\ge0:|X_t|\ge n \text{ or } \langle X\rangle_t\ge n\}
 $$
 Let $X^{(n)}_t=X_{t\wedge T_n}$ is a bounded martingale refer to [[Continuous-Time Martingales#^c29c8c|Exercise of Martingale]] and so is $X^{2}_{t\wedge T_n}-\langle X\rangle_{t\wedge T_n}$. By uniqueness of [[The Doob-Meyer Decomposition#^5cc05f|Doob-Meyer decomposition]], $\langle X^{(n)}\rangle_t=\langle X\rangle_{t\wedge T_n}$. By case1, 
 $$
-\mathbb{E}\left[(V^{(2)}_{X^{(n)}_t}(\Pi))^2-\langle X\rangle_{t\wedge T_n}\right]^2\to0,\mbox{as }\|\Pi\|\to0 
+\mathbb{E}\left[(V^{(2)}_{X^{(n)}_t}(\Pi))^2-\langle X\rangle_{t\wedge T_n}\right]^2\to0,\text{as }\|\Pi\|\to0 
 $$
 Since $T_n\uparrow\infty$, for fixed $t\ge0$, $\mathbb{P}[T_n<t]\to0$ as $n\to\infty$. Hence, we obtain
 $$
-\mathbb{E}\left[(V^{(2)}_{t}(\Pi))^2-\langle X\rangle_{t}\right]^2\to0,\mbox{as }\|\Pi\|\to0,n\to\infty
+\mathbb{E}\left[(V^{(2)}_{t}(\Pi))^2-\langle X\rangle_{t}\right]^2\to0,\text{as }\|\Pi\|\to0,n\to\infty
 $$
 **QED**
 
@@ -230,7 +236,7 @@ V^{(q)}_t&=\sum_{k=1}^{m}|X_{t_k}-X_{t_{k-1}}|^q=\sum_{k=1}^{m}|X_{t_k}-X_{t_{k-
 $$
 Since $V^{(p)}_t\xrightarrow{\mathbb{P}}L_t$ and $L_t>0$, $V^{(p)}_t$ has lower bounded in probability. For $\sup_{1\le k\le m}|X_{t_k}-X_{t_{k-1}}|^{p-q}\to0$ as $\|\Pi\|\to0$, it is proved by case1. Hence, 
 $$
-V^{(q)}_t\ge \frac{V^{(p)}_t}{\sup_{1\le k\le m}|X_{t_k}-X_{t_{k-1}}|^{p-q}}\to\infty \mbox{ as $\|\Pi\|\to0$ in probability}
+V^{(q)}_t\ge \frac{V^{(p)}_t}{\sup_{1\le k\le m}|X_{t_k}-X_{t_{k-1}}|^{p-q}}\to\infty \text{ as $\|\Pi\|\to0$ in probability}
 $$
 **QED**
 
@@ -255,7 +261,7 @@ Cross variation can also be describe by limit of partition.
 > [!proposition]
 > For $X,Y\in\mathcal{M}^c_2$ and partition $\Pi=\{t_0,t_1,\cdots,t_m\}$ of $[0,t]$. We have 
 > $$
-> \lim_{\|\Pi\|\to0}\sum_{k=1}^{m}(X_{t_k}-X_{t_{k-1}})(Y_{t_k}-Y_{t_{k-1}})=\langle X,Y\rangle,\mbox{in probability}
+> \lim_{\|\Pi\|\to0}\sum_{k=1}^{m}(X_{t_k}-X_{t_{k-1}})(Y_{t_k}-Y_{t_{k-1}})=\langle X,Y\rangle,\text{in probability}
 > $$
 
 **Proof**
@@ -265,7 +271,7 @@ $$
 &\sum_{k=1}^{m}(X_{t_k}-X_{t_{k-1}})(Y_{t_k}-Y_{t_{k-1}})\\
 =&\frac{1}{4}\sum_{k=1}^{n}\left[(X_{t_k}-X_{t_{k-1}}+Y_{t_k}-Y_{t_{k-1}})^2-(X_{t_k}-X_{t_{k-1}}-Y_{t_k}+Y_{t_{k-1}})^2\right]\\
 =&\frac{1}{4}\sum_{k=1}^{n}\left[(X_{t_k}+Y_{t_k}-(X_{t_{k-1}}+Y_{t_{k-1}}))^2-(X_{t_k}-Y_{t_k}-(X_{t_{k-1}}-Y_{t_{k-1}}))^2\right]\\
-&\to\frac{1}{4}[\langle X+Y\rangle-\langle X-Y\rangle]=\langle X,Y\rangle\mbox{ as $\|\Pi\|\to0$ in probability}
+&\to\frac{1}{4}[\langle X+Y\rangle-\langle X-Y\rangle]=\langle X,Y\rangle\text{ as $\|\Pi\|\to0$ in probability}
 \end{align}
 $$
 **QED**
@@ -353,7 +359,7 @@ By Borel-Cantelli lemma, $X^{(n_k)}_t\xrightarrow{a.s.}X_t\Longrightarrow X^{(n_
 > Suppose $X_t$ is a local martingale of class $DL$, $T_n\uparrow\infty ,a.s.$ is a sequence of stopping time. We have $X_{T_n\wedge t}$ is a martingale for $0\le t<\infty$. Note that $T_n\wedge t\le t$, then $T_n\wedge t$ is bounded in probability, such as take $a=t+1$ for any $0\le t<\infty$. Therefore $T_n\wedge t\in\mathscr{S}_a$. Since $X_t$ is class $DL$, $X_{T_n\wedge t}$ is u.i. By [[Continuous-Time Martingales#^3e0f1e|convergence of martingale]] and $X_{T_n\wedge t}$ is a martingale, for $0\le s<t<\infty$, we obtain
 > $$
 > \begin{align}
-> \mathbb{E}[X_{T_n\wedge t}|\mathcal{F}_s]=X_{T_n\wedge s}\Longrightarrow\mathbb{E}[X_t|\mathcal{F}_s]=X_s\mbox{ as $T_n\uparrow\infty$ }
+> \mathbb{E}[X_{T_n\wedge t}|\mathcal{F}_s]=X_{T_n\wedge s}\Longrightarrow\mathbb{E}[X_t|\mathcal{F}_s]=X_s\text{ as $T_n\uparrow\infty$ }
 > \end{align}
 > $$
 

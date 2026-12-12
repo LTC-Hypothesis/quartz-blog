@@ -29,7 +29,7 @@
 > [!def]
 > We denote the equivalent class
 > $$
-> \mathscr{L}=\left\{X_t:X_t \mbox{ is measurable, $\mathcal{F}_t$-adapted process},[X]_T<\infty\right\}
+> \mathscr{L}=\left\{X_t:X_t \text{ is measurable, $\mathcal{F}_t$-adapted process},[X]_T<\infty\right\}
 > $$
 > we define the metric 
 > $$
@@ -37,7 +37,7 @@
 > $$
 > and 
 > $$
-> \mathscr{L}^*=\left\{X_t:X_t\mbox{ is progressively measurable},[X]_T<\infty\right\}
+> \mathscr{L}^*=\left\{X_t:X_t\text{ is progressively measurable},[X]_T<\infty\right\}
 > $$
 
 > [!def]
@@ -60,7 +60,7 @@ $$
 $$
 implies $X^{(n)}\to X_t,\mu_M-a.s.$ for $(t,\omega)$. Since $X_t\in\mathscr{H}_T$, $X_{t}$ is $\mathcal{B}[0,T]\otimes\mathcal{F}$-measurable, but may not be progressively measurable. We should take a representation element which is progressively measurable in equivalent class. 
 $$
-A\triangleq\left\{(t,\omega):\lim_{n\to\infty}X^{(n)}_t\mbox{ exists}\right\}
+A\triangleq\left\{(t,\omega):\lim_{n\to\infty}X^{(n)}_t\text{ exists}\right\}
 $$
 We define the modification
 $$
@@ -79,7 +79,7 @@ $Y_t$ satisfies the progressively measurable and is equivalent to $X$. Since eac
 > $$
 > and we denote
 > $$
-> \mathscr{L}_0=\{\mbox{All simple processe}\}
+> \mathscr{L}_0=\{\text{All simple processe}\}
 > $$
 > Note that $\mathscr{L}_0\subseteq\mathscr{L}^*\subseteq\mathscr{H}_T$.
 
@@ -132,7 +132,7 @@ Recall [[Stopping Times#^ee15ca|the Exercise]], the property of progressively me
 $$
 A=\{(t,\omega)\in[0,T]\times\Omega:\lim_{m\to\infty}\tilde{X}^{(m)}_t(\omega)=X_T(\omega)\}^c
 $$
-$A$ is $\mathcal{B}[0,T]\otimes\mathcal{F}_T$-measurable. For each $\omega\in\Omega$, let $A_\omega=\{t\in[0,T]:(t,\omega)\in A\}\in\mathcal{B}[0,T]$. By the fundamental theorem of calculus, $\tilde{X}^{(m)}_t=F'_{u_m\wedge T}(\omega),a.s.$ under Lebesgue measure. Then $\symrm{Leb}(A_\omega)=0$. By BCT, 
+$A$ is $\mathcal{B}[0,T]\otimes\mathcal{F}_T$-measurable. For each $\omega\in\Omega$, let $A_\omega=\{t\in[0,T]:(t,\omega)\in A\}\in\mathcal{B}[0,T]$. By the fundamental theorem of calculus, $\tilde{X}^{(m)}_t=F'_{u_m\wedge T}(\omega),a.s.$ under Lebesgue measure. Then $\mathrm{Leb}(A_\omega)=0$. By BCT, 
 $$
 \lim_{m\to\infty}\mathbb{E}\int_{0}^{T}|\tilde{X}^{(m)}_t-X_t|^2{d}t=0
 $$
@@ -172,7 +172,7 @@ X^{(n)}_t(\omega)=X_t\mathbb{1}_{\{|X_t(\omega)|\le n\}}
 $$
 Then we get a sequence bounded process in $\mathscr{L}$. By DCT, we have 
 $$
-[X^{(n)}-X]_T=\mathbb{E}\int_0^T|X_t(\omega)|\mathbb{1}_{\{|X_t|>n\}}{d}\langle M\rangle_t\to0\mbox{ as }n\to\infty
+[X^{(n)}-X]_T=\mathbb{E}\int_0^T|X_t(\omega)|\mathbb{1}_{\{|X_t|>n\}}{d}\langle M\rangle_t\to0\text{ as }n\to\infty
 $$
 for every $T>0$. Then $[X^{(n)}-X]\to0$. Since each $X^{(n)}$ can be approximated by bounded, simple process, so is $X$. (逼近的逼近还是逼近)
 **QED**
@@ -203,25 +203,41 @@ I_t(X)=\sum_{n=0}^{\infty}\xi_n(M_{t\wedge t_{n+1}}-M_{t\wedge t_n})
 $$
 > [!proposition] Properties of $I_t(X)$
 > For $X,Y\in\mathscr{L}_0$, $0\le s< t<\infty$,
-> 1. $$I_0(X)=0\tag{SP1}$$
-> 2. $$\mathbb{E}[I_t(X)|\mathcal{F}_s]=I_s(X)\tag{SP2}$$
-> 3. $$\mathbb{E}[(I_t(X)-I_s(X))^2|\mathcal{F}_s]=\mathbb{E}\left[\int_{s}^{t}X^2_u{d}\langle M\rangle_u|\mathcal{F}_s\right]\tag{SP3}$$
-> 4. $$\|I(X)\|=[X]\tag{SP4}$$
-> 5. $$\mathbb{E}[I_t(X)]^2=\mathbb{E}\int_{0}^{t}X^2_s{d}\langle M\rangle_s\tag{SP5}$$
-> 6. $$I_t(\alpha X+\beta Y)=\alpha I_t(X)+\beta I_t(Y)\tag{SP6}$$
+> 1. $$
+>    I_0(X)=0\tag{SP1}
+>    $$
+> 2. $$
+>    \mathbb{E}[I_t(X)|\mathcal{F}_s]=I_s(X)\tag{SP2}
+>    $$
+> 3. $$
+>    \mathbb{E}[(I_t(X)-I_s(X))^2|\mathcal{F}_s]=\mathbb{E}\left[\int_{s}^{t}X^2_u{d}\langle M\rangle_u|\mathcal{F}_s\right]\tag{SP3}
+>    $$
+> 4. $$
+>    \|I(X)\|=[X]\tag{SP4}
+>    $$
+> 5. $$
+>    \mathbb{E}[I_t(X)]^2=\mathbb{E}\int_{0}^{t}X^2_s{d}\langle M\rangle_s\tag{SP5}
+>    $$
+> 6. $$
+>    I_t(\alpha X+\beta Y)=\alpha I_t(X)+\beta I_t(Y)\tag{SP6}
+>    $$
 
 ^4e8395
 
 **Proof**
 1. Obviously.
 2. It can be checked by definition. $$\mathbb{E}\left[\sum_{n=0}^{\infty}\xi_n(M_{t\wedge t_{n+1}}-M_{t\wedge t_{n}})|\mathcal{F}_s\right]=\sum_{n=0}^{\infty}\xi_n(M_{s\wedge t_n}-M_{s\wedge t_{n+1}})$$ this can be verified for each of the three cases $s\le t_n,t_n<s\le t_{n+1},s>t_{n+1}$. Thus, $I_t(X)$ is a continuous martingale.
-3. For $0\le s<t<\infty$, $n,m$ are chosen so that $t_{m-1}\le s<t_m$ and $t_n<t<t_{n+1}$, we compute $$\begin{align}
-&\mathbb{E}[(I_t(X)-I_s(X))^2|\mathcal{F}_s]\\
-=&\mathbb{E}\left[\left(\xi_{m-1}(M_{t_m}-M_s)+\sum_{k=m}^{n-1}\xi_k(M_{t_{k+1}}-M_{k})+\xi_n(M_{t}-M_{t_n})\right)^2|\mathcal{F}_s\right]\\
-=&\mathbb{E}\left[\xi_{m-1}^2(M_{t_m}-M_s)^2+\sum_{k=m}^{n-1}\xi_k^2(M_{t_{k+1}}-M_{k})^2+\xi_n^2(M_{t}-M_{t_n})^2|\mathcal{F}_s\right]\\
-=&\mathbb{E}\left[\xi_{m-1}^2(\langle M\rangle_{t_m}-\langle M\rangle_s)+\sum_{k=m}^{n-1}\xi_k^2(\langle M\rangle_{t_{k+1}}-\langle M\rangle_{k})+\xi_n^2(\langle M\rangle_{t}-\langle M\rangle_{t_n})|\mathcal{F}_s\right]\\
-=&\mathbb{E}\left[\int_{0}^{t}X^2_u{d}\langle M\rangle_u|\mathcal{F}_s\right]
-\end{align}$$
+3. For $0\le s<t<\infty$, $n,m$ are chosen so that $t_{m-1}\le s<t_m$ and $t_n<t<t_{n+1}$, we compute
+
+   $$
+   \begin{align}
+   &\mathbb{E}[(I_t(X)-I_s(X))^2|\mathcal{F}_s]\\
+   =&\mathbb{E}\left[\left(\xi_{m-1}(M_{t_m}-M_s)+\sum_{k=m}^{n-1}\xi_k(M_{t_{k+1}}-M_{k})+\xi_n(M_{t}-M_{t_n})\right)^2|\mathcal{F}_s\right]\\
+   =&\mathbb{E}\left[\xi_{m-1}^2(M_{t_m}-M_s)^2+\sum_{k=m}^{n-1}\xi_k^2(M_{t_{k+1}}-M_{k})^2+\xi_n^2(M_{t}-M_{t_n})^2|\mathcal{F}_s\right]\\
+   =&\mathbb{E}\left[\xi_{m-1}^2(\langle M\rangle_{t_m}-\langle M\rangle_s)+\sum_{k=m}^{n-1}\xi_k^2(\langle M\rangle_{t_{k+1}}-\langle M\rangle_{k})+\xi_n^2(\langle M\rangle_{t}-\langle M\rangle_{t_n})|\mathcal{F}_s\right]\\
+   =&\mathbb{E}\left[\int_{0}^{t}X^2_u{d}\langle M\rangle_u|\mathcal{F}_s\right]
+   \end{align}
+   $$
 4. 
 5. By 3. we obtain $I_t(X)$ is square-integrable: $I_t(X)\in\mathcal{M}_2^c$ with quadratic variation $$\langle I(X)\rangle_t=\int_{0}^{t}X_u^2{d}\langle M\rangle_u$$
 6. Obviously
@@ -230,7 +246,7 @@ $$
 > [!note] Construction of stochastic integral for $X\in\mathscr{L}^*$
 > For $X\in\mathscr{L}^*$, by [[Construction of the Stochastic Integral#^c16127|density theorem]], there exists $\{X^{(n)}\}\subseteq\mathscr{L}_0$ s.t $[X^{(n)}-X]\to0$ as $n\to\infty$. Then 
 > $$
-> \|I(X^{(n)})-I(X^{(m)})\|=\|I(X^{(n)}-X^{(m)})\|=[X^{(n)}-X^{(m)}]\to0,\mbox{ as }n,m\to\infty
+> \|I(X^{(n)})-I(X^{(m)})\|=\|I(X^{(n)}-X^{(m)})\|=[X^{(n)}-X^{(m)}]\to0,\text{ as }n,m\to\infty
 > $$
 > It implies $\{I(X^{(n)})\}$ is a Cauchy sequence in $\mathcal{M}^c_2$. Since $\mathcal{M}^c_2$ is [[Continuous, Square-Integrable Martingales#^8acb93|a closed subspace and comlete]], then there exists $I(X)$ in $\mathcal{M}^c_2$ s.t. $\|I(X^{(n)})-I(X)\|\to0$ as $n\to\infty$. 
 
@@ -440,11 +456,11 @@ For any $N\in\mathcal{M}^c_2$, we have $\langle M-\tilde{M},N\rangle_{t\wedge T}
 > [!def]
 > Let $M\in\mathcal{M}^{c,loc}$ with $M_0=0$ and $\mathcal{F}_t$ satisfies usual condition. We denote by 
 > $$
-> \mathscr{P}=\left\{X_t:X_t\mbox{ is measurable, adapted and }\mathbb{P}\left[\int_{0}^{T}X_t^2{d}\langle M\rangle_t<\infty\right]=1\right\}
+> \mathscr{P}=\left\{X_t:X_t\text{ is measurable, adapted and }\mathbb{P}\left[\int_{0}^{T}X_t^2{d}\langle M\rangle_t<\infty\right]=1\right\}
 > $$
 > and
 > $$
-> \mathscr{P}^*=\left\{X_t:X_t\mbox{ is progressively measurable and }\mathbb{P}\left[\int_{0}^{T}X_t^2{d}\langle M\rangle_t<\infty\right]=1\right\}
+> \mathscr{P}^*=\left\{X_t:X_t\text{ is progressively measurable and }\mathbb{P}\left[\int_{0}^{T}X_t^2{d}\langle M\rangle_t<\infty\right]=1\right\}
 > $$ 
 
 > [!warning]
@@ -462,7 +478,7 @@ For any $N\in\mathcal{M}^c_2$, we have $\langle M-\tilde{M},N\rangle_{t\wedge T}
 > $$
 > Then $M^{(n)}_t\in\mathcal{M}^c_2,X^{(n)}_t\in\mathscr{L}^*(M^{(n)})$ and thus $I^{M^{(n)}}_t(X^{(n)})$ is defined. By [[#^159d5e|proposition]], for $1\le n\le m$, $I^{M^{(n)}}_t(X^{(n)})=I^{M^{(m)}}_t(X^{(m)}),0\le t\le T_n$. Hence, we define the stochastic integral as 
 > $$
-> I_t(X)\triangleq I^{M^{(n)}}_t(X^{(n)}),\mbox{ on }\{0\le t\le T_n\}
+> I_t(X)\triangleq I^{M^{(n)}}_t(X^{(n)}),\text{ on }\{0\le t\le T_n\}
 > $$
 > This definition is consistent, is independent of the choice of $\{S_n\}$, if and determines a continuous process, which is also a **local martingale**.
 

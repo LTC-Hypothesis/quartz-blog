@@ -281,7 +281,7 @@ $$
 $$
 \begin{aligned}
 \mathbb{P}\left\{X_{n,k}=r\right\}=&\mathbb{P}\left(\xi_{t+1}\in D,\cdots,\xi_{t+r-1}\in D,\xi_{t+r}\notin D|A\right)\\
-\overset{每次独立抽取}{=}&\mathbb{P}\left(\xi_{t+1}\in D,\cdots,\xi_{t+r-1}\in D,\xi_{t+r}\notin D\right)\\
+\overset{\text{每次独立抽取}}{=}&\mathbb{P}\left(\xi_{t+1}\in D,\cdots,\xi_{t+r-1}\in D,\xi_{t+r}\notin D\right)\\
 =&(1-p_{n,k})^{r-1}p_{n,k}
 \end{aligned}
 $$

@@ -129,7 +129,8 @@ $$
 \end{align}
 $$
 Above all, we have 
-$$\mathbb{E}\|X^{(k+1)}\|^2\le C(K,T)(1+\mathbb{E}\|\xi\|^2)e^{Ct}
+$$
+\mathbb{E}\|X^{(k+1)}\|^2\le C(K,T)(1+\mathbb{E}\|\xi\|^2)e^{Ct}
 $$
 Now we return the main proof. We have $X^{(k+1)}-X^{(k)}\triangleq A_t+M_t$ where 
 $$
@@ -201,7 +202,7 @@ $$
 \begin{align}
 \mathbb{E}\left\|\int_{0}^{t}\sigma(s,X_s^{(k)})-\sigma(s,X_s){d}W_s\right\|^2&=\mathbb{E}\int_{0}^{t}\left\|\sigma(s,X_s^{(k)})-\sigma(s,X_s)\right\|^2{d}s\\
 &\le K^2\mathbb{E}\int_{0}^{t}\left\|X^{(k)}_s-X_s\right\|^2{d}s\\
-&\le K^2T\mathbb{E}\left[\sup_{0\le t\le T}\left\|X_t^{(k)}-X_t\right\|^2\right]\to0\mbox{ as }k\to0
+&\le K^2T\mathbb{E}\left[\sup_{0\le t\le T}\left\|X_t^{(k)}-X_t\right\|^2\right]\to0\text{ as }k\to0
 \end{align}
 $$
 Note that we have 
@@ -492,7 +493,7 @@ $$
 Now we prove the claim. 
 For fixed $\omega\in\Omega,t\ge0,k\in\mathbb{N}_+$, we choose $\varepsilon<e^{-L_kt}$. We define the stopping time 
 $$
-\tau_{k}(\omega)=t\wedge\inf\left\{0\le s\le t:|Y_s|\ge k-1\mbox{ or }W_s\ge k-1\right\}
+\tau_{k}(\omega)=t\wedge\inf\left\{0\le s\le t:|Y_s|\ge k-1\text{ or }W_s\ge k-1\right\}
 $$
 and 
 $$

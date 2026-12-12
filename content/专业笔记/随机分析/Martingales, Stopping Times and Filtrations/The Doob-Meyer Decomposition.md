@@ -117,10 +117,10 @@ where $\mathbb{E}\sum_{k=1}^{n-1}(M_{t_{k}}-M_{t_{k-1}})A_{t_k}=\mathbb{E}\left[
 > [!def] Class $D$ and class $DL$
 > We define the class $\mathscr{S}$:
 > $$
-> \mathscr{S}=\{T\mbox{ is stopping time of }\mathcal{F}_t:\mathbb{P}(T<\infty)=1\}
+> \mathscr{S}=\{T\text{ is stopping time of }\mathcal{F}_t:\mathbb{P}(T<\infty)=1\}
 > $$
 > $$
-> \mathscr{S}_a=\{T\mbox{ is stopping time of }\mathcal{F}_t:\mathbb{P}(T\le a)=1,0<a<\infty\}
+> \mathscr{S}_a=\{T\text{ is stopping time of }\mathcal{F}_t:\mathbb{P}(T\le a)=1,0<a<\infty\}
 > $$
 > Class $D$: if the family $\{X_T\}_{T\in\mathscr{S}}$ is uniformly integrable. 
 > Class $DL$: if the family $\{X_T\}_{T\in\mathscr{S}_a}$ is uniformly integrable.
@@ -267,11 +267,11 @@ It implies the continuity of $t\mapsto\lambda\wedge A_{s}$ for every $\lambda>0$
 > $$
 > For the first item, 
 > $$
-> \mbox{item1}\le K\mathbb{P}(|Z|>M)\le K\frac{\mathbb{E}(|Z|)}{M}
+> \text{item1}\le K\mathbb{P}(|Z|>M)\le K\frac{\mathbb{E}(|Z|)}{M}
 > $$
 > For the second item, since $\{|Z|\ge M\}$ is $\mathcal{F}_T$-measurable, 
 > $$
-> \mbox{item2}=\mathbb{E}\left(\mathbb{E}(|X_a|\mathbb{1}_{\{|X_a|> K\}}\mathbb{1}_{\{|Z|\ge M\}}|\mathcal{F}_T)\right)\le \mathbb{E}(|X_a|\mathbb{1}_{\{|X_a|> K\}})<\frac{\varepsilon}{2}
+> \text{item2}=\mathbb{E}\left(\mathbb{E}(|X_a|\mathbb{1}_{\{|X_a|> K\}}\mathbb{1}_{\{|Z|\ge M\}}|\mathcal{F}_T)\right)\le \mathbb{E}(|X_a|\mathbb{1}_{\{|X_a|> K\}})<\frac{\varepsilon}{2}
 > $$
 > Above all, we obtain $|\mathbb{E}(Z\mathbb{1}_{\{|Z|\ge M\}})|\le K\frac{\mathbb{E}(|Z|)}{M}+\frac{\varepsilon}{2}$, then $$\varlimsup_{M\to\infty}|\mathbb{E}(Z\mathbb{1}_{\{|Z|\ge M\}})|<\frac{\varepsilon}{2}$$
 > For arbitrary $\varepsilon>0$, we obtain $Z$ is u.i.

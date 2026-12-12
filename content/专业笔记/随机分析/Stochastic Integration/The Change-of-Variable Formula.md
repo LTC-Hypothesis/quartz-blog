@@ -187,31 +187,31 @@ $$
 and for F-S integral
 $$
 \begin{align}
-\sum_{i=1}^{d}\int_{0}^{t}\frac{\partial f(\textbf{X}_s)}{\partial x_i}\circ{d}X_s^{(i)}=\sum_{i=1}^{d}\left[\int_{0}^{t}\frac{\partial f(\symbf{X}_s)}{\partial x_i}{d}X_s^{(i)}+\frac{1}{2}\langle \frac{\partial f(\symbf{X}_s)}{\partial x_i},M\rangle_t\right]
+\sum_{i=1}^{d}\int_{0}^{t}\frac{\partial f(\textbf{X}_s)}{\partial x_i}\circ{d}X_s^{(i)}=\sum_{i=1}^{d}\left[\int_{0}^{t}\frac{\partial f(\mathbf{X}_s)}{\partial x_i}{d}X_s^{(i)}+\frac{1}{2}\langle \frac{\partial f(\mathbf{X}_s)}{\partial x_i},M\rangle_t\right]
 \end{align}
 $$
-Since $f\in C^3(\mathbb{R}^d)$, $\frac{\partial f}{\partial x_i}\in C^2(\mathbb{R}^d)$ and thus we can use the Itô rule for $\frac{\partial f(\symbf{X}_t)}{\partial x_i}$ again
+Since $f\in C^3(\mathbb{R}^d)$, $\frac{\partial f}{\partial x_i}\in C^2(\mathbb{R}^d)$ and thus we can use the Itô rule for $\frac{\partial f(\mathbf{X}_t)}{\partial x_i}$ again
 $$
 \begin{align}
-\frac{\partial f(\symbf{X}_t)}{\partial x_i}=&\frac{\partial f(\symbf{X}_0)}{\partial x_i}\tag{finite value}\\
-&+\sum_{j=1}^{d}\int_{0}^{t}\frac{\partial^2 f(\symbf{X}_t)}{\partial x_i\partial x_j}{d}M_s^{(i)}\tag{local martingale}\\
-&+\sum_{j=1}^{d}\int_{0}^{t}\frac{\partial^2 f(\symbf{X}_t)}{\partial x_i\partial x_j}{d}A_s^{(i)}\tag{finite variation}\\
-&+\frac{1}{2}\sum_{k=1}^{d}\sum_{j=1}^{d}\int_{0}^{t}\frac{\partial^3 f(\symbf{X}_t)}{\partial x_i\partial x_j\partial x_k}{d}\langle M^{(j)},M^{(k)}\rangle_s\tag{finite variation}
+\frac{\partial f(\mathbf{X}_t)}{\partial x_i}=&\frac{\partial f(\mathbf{X}_0)}{\partial x_i}\tag{finite value}\\
+&+\sum_{j=1}^{d}\int_{0}^{t}\frac{\partial^2 f(\mathbf{X}_t)}{\partial x_i\partial x_j}{d}M_s^{(i)}\tag{local martingale}\\
+&+\sum_{j=1}^{d}\int_{0}^{t}\frac{\partial^2 f(\mathbf{X}_t)}{\partial x_i\partial x_j}{d}A_s^{(i)}\tag{finite variation}\\
+&+\frac{1}{2}\sum_{k=1}^{d}\sum_{j=1}^{d}\int_{0}^{t}\frac{\partial^3 f(\mathbf{X}_t)}{\partial x_i\partial x_j\partial x_k}{d}\langle M^{(j)},M^{(k)}\rangle_s\tag{finite variation}
 \end{align}
 $$
 Then by [[Construction of the Stochastic Integral#^09e22b|proposition]], we have 
 $$
 \begin{align}
-\left\langle\frac{\partial f(\symbf{X}_t)}{\partial x_i},M\right\rangle_t=\sum_{j=1}^{d}\int_{0}^{t}\frac{\partial^2 f(\symbf{X}_t)}{\partial x_i\partial x_j}{d}\langle M^{(i)},M^{(j)}\rangle_s
+\left\langle\frac{\partial f(\mathbf{X}_t)}{\partial x_i},M\right\rangle_t=\sum_{j=1}^{d}\int_{0}^{t}\frac{\partial^2 f(\mathbf{X}_t)}{\partial x_i\partial x_j}{d}\langle M^{(i)},M^{(j)}\rangle_s
 \end{align}
 $$
 Above all, we obtain
 $$
 \begin{align}
-&f(\symbf{X}_0)+\sum_{i=1}^{d}\int_{0}^{t}\frac{\partial f(\symbf{X}_s)}{\partial x_i}\circ{d}X_s^{(i)}\\
-=&f(\symbf{X}_0)+\sum_{i=1}^{d}\left[\int_{0}^{t}\frac{\partial f(\symbf{X}_s)}{\partial x_i}{d}X_s^{(i)}+\frac{1}{2}\langle \frac{\partial f(\symbf{X}_s)}{\partial x_i},M\rangle_t\right]\\
-=&f(\symbf{X}_0)+\sum_{i=1}^{d}\int_{0}^{t}\frac{\partial f(\symbf{X}_s)}{\partial x_i}{d}X^{(i)}_s+\frac{1}{2}\sum_{i=1}^{d}\sum_{j=1}^{d}\int_{0}^{t}\frac{\partial^2f(\symbf{X}_s) }{\partial x_i\partial x_j}{d}\langle M^{(i)},M^{(j)}\rangle_t\\
-=&f(\symbf{X}_t)
+&f(\mathbf{X}_0)+\sum_{i=1}^{d}\int_{0}^{t}\frac{\partial f(\mathbf{X}_s)}{\partial x_i}\circ{d}X_s^{(i)}\\
+=&f(\mathbf{X}_0)+\sum_{i=1}^{d}\left[\int_{0}^{t}\frac{\partial f(\mathbf{X}_s)}{\partial x_i}{d}X_s^{(i)}+\frac{1}{2}\langle \frac{\partial f(\mathbf{X}_s)}{\partial x_i},M\rangle_t\right]\\
+=&f(\mathbf{X}_0)+\sum_{i=1}^{d}\int_{0}^{t}\frac{\partial f(\mathbf{X}_s)}{\partial x_i}{d}X^{(i)}_s+\frac{1}{2}\sum_{i=1}^{d}\sum_{j=1}^{d}\int_{0}^{t}\frac{\partial^2f(\mathbf{X}_s) }{\partial x_i\partial x_j}{d}\langle M^{(i)},M^{(j)}\rangle_t\\
+=&f(\mathbf{X}_t)
 \end{align}
 $$
 **QED**
@@ -238,63 +238,63 @@ $$
 # Martingale Characterization of Brownian Motion
 We recall the martingale property of Brownian motion in [[The Markov Property#^6066df|the Markov property]]. We have known Brownian motion has the property. By claim of Paul levy, conversely, the process with such property must be Brownian motion. 
 > [!thm] Levy
-> Let $\symbf{X}_t=(X_t^{(1)},\cdots,X_t^{(d)})$ be a continuous, adapted process in $\mathbb{R}^d$. We define the process 
+> Let $\mathbf{X}_t=(X_t^{(1)},\cdots,X_t^{(d)})$ be a continuous, adapted process in $\mathbb{R}^d$. We define the process 
 > $$
 > M^{(k)}_t=X^{(k)}_t-X^{(k)}_0
 > $$
-> is a continuous local martingale and it satisfies $\langle M^{(k)},M^{(j)}\rangle_t=\delta_{kj}t$ for $1\le k,j\le d$. Then $\symbf{X}_t$ is d-dimensional Brownian motion. 
+> is a continuous local martingale and it satisfies $\langle M^{(k)},M^{(j)}\rangle_t=\delta_{kj}t$ for $1\le k,j\le d$. Then $\mathbf{X}_t$ is d-dimensional Brownian motion. 
 
 ^b655c5
 
 **Proof**
 In order to show that one process is Brownian motion, it suffices to check the characterization of Brownian motion i.e. 
-1. $\symbf{X}_t-\symbf{X}_s\bot\mathcal{F}_s$
-2. $\symbf{X}_t-\symbf{X}_s\sim N_d(\symbf{0},(t-s)I_{d\times d})$
+1. $\mathbf{X}_t-\mathbf{X}_s\bot\mathcal{F}_s$
+2. $\mathbf{X}_t-\mathbf{X}_s\sim N_d(\mathbf{0},(t-s)I_{d\times d})$
 
 But recall the proof of strong Markov property, we can use the useful [[The Strong Markov Property and the  Reflection Principle#^4401cd|lemma]], it suffices to check the conditional charateristic function
 $$
-\mathbb{E}\left[e^{i(u,\symbf{X}_t-\symbf{X}_s)}|\mathcal{F}_s\right]=e^{{-\frac{1}{2}}\|u\|^2(t-s)},\forall u\in\mathbb{R}^d
+\mathbb{E}\left[e^{i(u,\mathbf{X}_t-\mathbf{X}_s)}|\mathcal{F}_s\right]=e^{{-\frac{1}{2}}\|u\|^2(t-s)},\forall u\in\mathbb{R}^d
 $$
 Let $f(x)=e^{i(u,x)}$, by the Itô rule, 
 $$
 \begin{align}
-e^{i(u,\symbf{X}_t)}&=e^{i(u,\symbf{X}_s)}+\sum_{j=1}^{d}\int_{s}^{t}iu_je^{i(u,\symbf{X}_v)}{d}M^{(j)}_v-\frac{1}{2}\sum_{k=1}^{d}\sum_{j=1}^{d}\int_{s}^{t}u_ku_je^{i(u,\symbf{X}_v)}{d}\langle M^{(k)},M^{(j)}\rangle_v\\
-&=e^{i(u,\symbf{X}_s)}+\sum_{j=1}^{d}\int_{s}^{t}iu_je^{i(u,\symbf{X}_v)}{d}M^{(j)}_v-\frac{1}{2}\sum_{j=1}^{d}\int_{s}^{t}u_j^2e^{i(u,\symbf{X}_v)}{d}v
+e^{i(u,\mathbf{X}_t)}&=e^{i(u,\mathbf{X}_s)}+\sum_{j=1}^{d}\int_{s}^{t}iu_je^{i(u,\mathbf{X}_v)}{d}M^{(j)}_v-\frac{1}{2}\sum_{k=1}^{d}\sum_{j=1}^{d}\int_{s}^{t}u_ku_je^{i(u,\mathbf{X}_v)}{d}\langle M^{(k)},M^{(j)}\rangle_v\\
+&=e^{i(u,\mathbf{X}_s)}+\sum_{j=1}^{d}\int_{s}^{t}iu_je^{i(u,\mathbf{X}_v)}{d}M^{(j)}_v-\frac{1}{2}\sum_{j=1}^{d}\int_{s}^{t}u_j^2e^{i(u,\mathbf{X}_v)}{d}v
 \end{align}
 $$
-Note that the local martingale $\int_{s}^{t}iu_je^{i(u,\symbf{X}_v)}{d}M^{(j)}_v\in\mathcal{M}^{c,loc}\cap\mathcal{M}^c_2$. Then we have 
+Note that the local martingale $\int_{s}^{t}iu_je^{i(u,\mathbf{X}_v)}{d}M^{(j)}_v\in\mathcal{M}^{c,loc}\cap\mathcal{M}^c_2$. Then we have 
 $$
-\mathbb{E}\left[\int_{s}^{t}iu_je^{i(u,\symbf{X}_v)}{d}M^{(j)}_v|\mathcal{F}_s\right]=0
+\mathbb{E}\left[\int_{s}^{t}iu_je^{i(u,\mathbf{X}_v)}{d}M^{(j)}_v|\mathcal{F}_s\right]=0
 $$
 For any $A\in\mathcal{F}_s$, we have
 $$
 \begin{align}
-\mathbb{E}\left[e^{i(u,\symbf{X}_t-\symbf{X}_s)}\mathbb{1}_{A}\right]&=\mathbb{E}\left[e^{i(u,\symbf{X}_t)}e^{-i(u,\symbf{X}_s)}\mathbb{1}_{A}\right]\\
-&=\mathbb{E}\left[\mathbb{1}_A+\sum_{j=1}^{d}\int_{s}^{t}iu_je^{i(u,\symbf{X}_v-\symbf{X}_s)}{d}M^{(j)}_v\mathbb{1}_A-\frac{1}{2}\sum_{j=1}^{d}\int_{s}^{t}u_j^2e^{i(u,\symbf{X}_v-\symbf{X}_s)}{d}v\mathbb{1}_A\right]\\
-&=\mathbb{P}(A)-\frac{1}{2}\|u\|^2\mathbb{E}\left[\int_{s}^{t}e^{i(u,\symbf{X}_v-\symbf{X}_s)}{d}v\mathbb{1}_A\right]
+\mathbb{E}\left[e^{i(u,\mathbf{X}_t-\mathbf{X}_s)}\mathbb{1}_{A}\right]&=\mathbb{E}\left[e^{i(u,\mathbf{X}_t)}e^{-i(u,\mathbf{X}_s)}\mathbb{1}_{A}\right]\\
+&=\mathbb{E}\left[\mathbb{1}_A+\sum_{j=1}^{d}\int_{s}^{t}iu_je^{i(u,\mathbf{X}_v-\mathbf{X}_s)}{d}M^{(j)}_v\mathbb{1}_A-\frac{1}{2}\sum_{j=1}^{d}\int_{s}^{t}u_j^2e^{i(u,\mathbf{X}_v-\mathbf{X}_s)}{d}v\mathbb{1}_A\right]\\
+&=\mathbb{P}(A)-\frac{1}{2}\|u\|^2\mathbb{E}\left[\int_{s}^{t}e^{i(u,\mathbf{X}_v-\mathbf{X}_s)}{d}v\mathbb{1}_A\right]
 \end{align}
 $$
-Let $g(t)=\mathbb{E}\left[e^{i(u,\symbf{X}_t-\symbf{X}_s)}\mathbb{1}_{A}\right]$, then we obtain a differential equation of $g$
+Let $g(t)=\mathbb{E}\left[e^{i(u,\mathbf{X}_t-\mathbf{X}_s)}\mathbb{1}_{A}\right]$, then we obtain a differential equation of $g$
 $$
 g(t)=\mathbb{P}(A)-\frac{1}{2}\|u\|^2\int_{s}^{t}g(v){d}v\Longrightarrow g(t)=\mathbb{P}(A)e^{-\frac{1}{2}\|u\|^2(t-s)}
 $$
 i.e. 
 $$
-\mathbb{E}\left[e^{i(u,\symbf{X}_t-\symbf{X}_s)}\mathbb{1}_{A}\right]=\mathbb{E}\left[e^{-\frac{1}{2}\|u\|^2(t-s)}\mathbb{1}_{A}\right]
+\mathbb{E}\left[e^{i(u,\mathbf{X}_t-\mathbf{X}_s)}\mathbb{1}_{A}\right]=\mathbb{E}\left[e^{-\frac{1}{2}\|u\|^2(t-s)}\mathbb{1}_{A}\right]
 $$
 
 **QED**
 # Bessel Processes, Questions of Recurrence
 > [!def] Bessel process(family)
-> For integer $d\ge 2$, let $\symbf{B}_t=(B_t^{(1)},\cdots,B_t^{(d)}),(\Omega,\mathcal{F}_t),\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ be d-dimensional Brownian family. We define the Bessel process 
+> For integer $d\ge 2$, let $\mathbf{B}_t=(B_t^{(1)},\cdots,B_t^{(d)}),(\Omega,\mathcal{F}_t),\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ be d-dimensional Brownian family. We define the Bessel process 
 > $$
-> R_t=\|\symbf{B}_t\|=\left(\sum_{i=1}^{d}(B_t^{(i)})^2\right)^{\frac{1}{2}}
+> R_t=\|\mathbf{B}_t\|=\left(\sum_{i=1}^{d}(B_t^{(i)})^2\right)^{\frac{1}{2}}
 > $$
 > $\mathbb{P}^0(R_0=\|x\|)=1$. The process $R_t$ with probability measure $\{\hat{\mathbb{P}}^r\}_{r\ge0}\triangleq\{\mathbb{P}^{(r,0,\cdots,0)}\}_{r\ge0}$ is called Bessel family.
 
-The definition is well-defined i.e. for $x,y\in\mathbb{R}^d$ with $\|x\|=\|y\|$. Then there exists orthogonal matrix $Q$ s.t. $y=Qx$ and process $\tilde{\symbf{B}}_t=Q\symbf{B}_t$ is d-dimensional Brownian motion starting at $y$. For any $F\in\mathcal{B}(C[0,\infty))$, 
+The definition is well-defined i.e. for $x,y\in\mathbb{R}^d$ with $\|x\|=\|y\|$. Then there exists orthogonal matrix $Q$ s.t. $y=Qx$ and process $\tilde{\mathbf{B}}_t=Q\mathbf{B}_t$ is d-dimensional Brownian motion starting at $y$. For any $F\in\mathcal{B}(C[0,\infty))$, 
 $$
-\mathbb{P}^x[R_\cdot\in F]=\mathbb{P}^x[\|\tilde{\symbf{B}}_t\|\in F]=\mathbb{P}^y[R_\cdot\in F]
+\mathbb{P}^x[R_\cdot\in F]=\mathbb{P}^x[\|\tilde{\mathbf{B}}_t\|\in F]=\mathbb{P}^y[R_\cdot\in F]
 $$
 Hence, the distribution of the process $R$ doesn't depend on the starting point.
 > [!proposition] Stochastic differential equation of Bessel process
@@ -308,7 +308,7 @@ Hence, the distribution of the process $R$ doesn't depend on the starting point.
 > $$
 
 **Proof**
-For convenience, we write $\mathbb{P}$ replacing $\hat{\mathbb{P}}^r$. Firstly, we note that $R_t=0\Longrightarrow W^{(1)}_t=0$. Recall [[The Brownian Sample Paths#^47fc7b|the properties of zero set with Brownian motion]], then $\symrm{Leb}\{R_t=0\}=0$. It implies the integral $\int_{0}^{t}\frac{d-1}{2R_s}{d}s$ is well-defined. 
+For convenience, we write $\mathbb{P}$ replacing $\hat{\mathbb{P}}^r$. Firstly, we note that $R_t=0\Longrightarrow W^{(1)}_t=0$. Recall [[The Brownian Sample Paths#^47fc7b|the properties of zero set with Brownian motion]], then $\mathrm{Leb}\{R_t=0\}=0$. It implies the integral $\int_{0}^{t}\frac{d-1}{2R_s}{d}s$ is well-defined. 
 Now we check $S_t$ is one-dimensional Brownian motion. It is easy to check $S_t^{(i)}\in\mathcal{M}_{2}^c$ and 
 $$
 \langle S^{(i)}_,S^{(j)}\rangle_t=\int_{0}^{t}\frac{B_s^{(i)}B_s^{(j)}}{R_s^2}{d}\langle B^{(i)},B^{(j)}\rangle_s=\delta_{ij}t
@@ -325,7 +325,7 @@ $$
 then
 $$
 \begin{align}
-dR_t&=df(\symbf{B}_t)\\
+dR_t&=df(\mathbf{B}_t)\\
 &=\sum_{i=1}^{d}\frac{B^{(i)}_t}{R_t}{d}B^{(i)}_t+\frac{1}{2}\sum_{i=1}^{d}\sum_{j=1}^{d}\left(\frac{\delta_{ij}}{R_t}-\frac{B^{(i)}_tB^{(j)}_t}{R_t^3}\right){d}\langle B^{(i)},B^{(j)}\rangle_t\\
 &=\sum_{i=1}^{d}\frac{B^{(i)}_t}{R_t}{d}B^{(i)}_t+\frac{d-1}{2R_t}{d}t
 \end{align}

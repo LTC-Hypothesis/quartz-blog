@@ -301,18 +301,18 @@ $$
 > 1. $\forall(\omega,s)\in\Omega\times[t,t']$[[#^bbc612|映射]]存在逆映射
 >    $$
 >    \theta=\begin{bmatrix}
-> x\\
-> y\\
-> z
-> \end{bmatrix}=\begin{bmatrix}
-> \tilde{x}\\
-> \tilde{y}+G\tilde{x}\\
-> \varphi(\omega,s,\tilde{x},\tilde{y},\tilde{z})
-> \end{bmatrix},\forall\tilde{\theta}=\begin{bmatrix}
-> \tilde{x}\\
-> \tilde{y}\\
-> \tilde{z}
-> \end{bmatrix}\in\mathbb{R}^{n+m+md}
+>    x\\
+>    y\\
+>    z
+>    \end{bmatrix}=\begin{bmatrix}
+>    \tilde{x}\\
+>    \tilde{y}+G\tilde{x}\\
+>    \varphi(\omega,s,\tilde{x},\tilde{y},\tilde{z})
+>    \end{bmatrix},\forall\tilde{\theta}=\begin{bmatrix}
+>    \tilde{x}\\
+>    \tilde{y}\\
+>    \tilde{z}
+>    \end{bmatrix}\in\mathbb{R}^{n+m+md}
 >    $$
 > 2. $\varphi$是$\mathcal{G}\otimes\mathcal{B}(\mathbb{R}^{n+m+md})/\mathcal{B}(\mathbb{R}^{md})$可测的
 > 3. 一致Lipschitz连续性：
@@ -385,10 +385,10 @@ $$
 > [!def] 假设(H2)'''
 > $m=n$，存在常数$\mu>0$使得对任意的$(\omega,s,\theta)\in\Omega\times[t,t']\times\mathbb{R}^{n+m+md}$, $\bar{x}\in\mathbb{R}^n,\bar{z}\in\mathbb{R}^{md}$
 > $$ 
-> \big\langle G(x - \bar{x}),\, x - \bar{x} \big\rangle \ge \mu \, \lvert x - \bar{x} \rvert^2 \mbox{和}\big\langle \sigma(\omega, s, x, y, z) - \sigma(\omega, s, x, y, \bar{z}),\, z - \bar{z} \big\rangle \le 0
+> \big\langle G(x - \bar{x}),\, x - \bar{x} \big\rangle \ge \mu \, \lvert x - \bar{x} \rvert^2 \text{和}\big\langle \sigma(\omega, s, x, y, z) - \sigma(\omega, s, x, y, \bar{z}),\, z - \bar{z} \big\rangle \le 0
 > $$ 
 > 或者
-> $$ \big\langle G(x - \bar{x}),\, x - \bar{x} \big\rangle \le -\mu \, \lvert x - \bar{x} \rvert^2\mbox{和}\big\langle \sigma(\omega, s, x, y, z) - \sigma(\omega, s, x, y, \bar{z}),\, z - \bar{z} \big\rangle \ge 0. $$
+> $$ \big\langle G(x - \bar{x}),\, x - \bar{x} \big\rangle \le -\mu \, \lvert x - \bar{x} \rvert^2\text{和}\big\langle \sigma(\omega, s, x, y, z) - \sigma(\omega, s, x, y, \bar{z}),\, z - \bar{z} \big\rangle \ge 0. $$
 
 > [!proposition] 推论4.6
 > 把条件(H2)换成(H2)'''，定理4.2的结论依然成立

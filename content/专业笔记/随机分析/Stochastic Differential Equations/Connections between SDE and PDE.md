@@ -131,4 +131,16 @@ We can  take $\mu\to\infty$ s.t. $(\mathscr{A}h)(x)\le -1$.
 # Exercises
 
 > [!question]
-> In the case of bounded coefficients, i.e., $$ \tag{7.19} |b_i(t,x)|+\sum_{j=1}^r \sigma_{ij}^2(t,x)\le \rho;\quad 0\le t<\infty,\ x\in\mathbb R^d,\ 1\le i\le d, $$ the polynomial growth condition (7.14) in Theorem 7.6 may be replaced by $$ \tag{7.20} \max_{0\le t\le T}|v(t,x)|\le M e^{\mu\|x\|^2};\quad x\in\mathbb R^d $$ for some $M>0$ and $0<\mu<\big(1/(18\rho T d)\big)$.
+> In the case of bounded coefficients, i.e.,
+>
+> $$
+> \tag{7.19} |b_i(t,x)|+\sum_{j=1}^r \sigma_{ij}^2(t,x)\le \rho;\quad 0\le t<\infty,\ x\in\mathbb R^d,\ 1\le i\le d,
+> $$
+>
+> the polynomial growth condition (7.14) in Theorem 7.6 may be replaced by
+>
+> $$
+> \tag{7.20} \max_{0\le t\le T}|v(t,x)|\le M e^{\mu\|x\|^2};\quad x\in\mathbb R^d
+> $$
+>
+> for some $M>0$ and $0<\mu<\big(1/(18\rho T d)\big)$.

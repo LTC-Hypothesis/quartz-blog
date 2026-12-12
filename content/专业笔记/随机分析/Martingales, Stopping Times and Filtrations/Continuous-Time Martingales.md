@@ -67,7 +67,7 @@ Hence, $\varphi(X_t)$ is a submartingale.
 > $$
 > If $I\subset[0,\infty)$ is infinite, we define:
 > $$
-> U_I(\alpha,\beta;X_t(\omega))=\sup\{U_F(\alpha,\beta;X_t(\omega)):F\subset I,F \mbox{ is finite}\}
+> U_I(\alpha,\beta;X_t(\omega))=\sup\{U_F(\alpha,\beta;X_t(\omega)):F\subset I,F \text{ is finite}\}
 > $$
 > The number of downcrossings $D_F(\alpha,\beta;X_t(\omega))$ is defined similarly.
 
@@ -99,20 +99,31 @@ Hence, $\varphi(X_t)$ is a submartingale.
 
 **Proof**
 1. We denote the event $A=\{\sup_{a\le t\le b}X_t\ge\lambda\}$. $A$ is measurable and the supremum over $[a,b]$ is the same as the supremum over $[a,b]\cap\mathbb{Q}$. Let $T=\inf\{t:X_t\ge \lambda\}$. Then $A=\{T\le t\}$. Since $X$ is a submartingale, $X^+$ is also a submartingale, then $$\mathbb{E}(X^+_t)\ge \mathbb{E}(X^+_{t\wedge T})\ge \mathbb{E}(X^+_{t\wedge T}\mathbb{1}_{\{T\le t\}})\ge \lambda\mathbb{P}(A)$$ This prove 1.
-2. We denote the event $B=\{\inf_{a\le t\le b}X_t<-\lambda\}$. $B$ is measurable and the supremum over $[a,b]$ is the same as the supremum over $[a,b]\cap\mathbb{Q}$. Let $S=\inf\{t:X_t\le -\lambda\}$. Then $B=\{S\le t\}$. Since $X$ is a submartingale, $X^+$ is also a submartingale, then $$\begin{align}
-\mathbb{E}(X_a)&\le\mathbb{E}(X_{b\wedge S})=\mathbb{E}(X_b\mathbb{1}_{\{S>b\}})+\mathbb{E}(X_S\mathbb{1}_{\{S\le b\}})\\
-&\le \mathbb{E}(X_b\mathbb{1}_{\{S>b\}})-\lambda\mathbb{P}(B)\le\mathbb{E}(X^+_b)-\lambda\mathbb{P}(B)
-\end{align}$$
-Hence, $\lambda\mathbb{P}(B)\le \mathbb{E}(X^+_b)-\mathbb{E}(X_a)$
+2. We denote the event $B=\{\inf_{a\le t\le b}X_t<-\lambda\}$. $B$ is measurable and the supremum over $[a,b]$ is the same as the supremum over $[a,b]\cap\mathbb{Q}$. Let $S=\inf\{t:X_t\le -\lambda\}$. Then $B=\{S\le t\}$. Since $X$ is a submartingale, $X^+$ is also a submartingale, then
+
+   $$
+   \begin{align}
+   \mathbb{E}(X_a)&\le\mathbb{E}(X_{b\wedge S})=\mathbb{E}(X_b\mathbb{1}_{\{S>b\}})+\mathbb{E}(X_S\mathbb{1}_{\{S\le b\}})\\
+   &\le \mathbb{E}(X_b\mathbb{1}_{\{S>b\}})-\lambda\mathbb{P}(B)\le\mathbb{E}(X^+_b)-\lambda\mathbb{P}(B)
+   \end{align}
+   $$
+
+   Hence, $\lambda\mathbb{P}(B)\le \mathbb{E}(X^+_b)-\mathbb{E}(X_a)$
 3. We prove the downcrossing case. 
-4. Let $Y=\sup_{a\le t\le b}X_t$. Since $X_t$ is a continuous submartingale, we have $$\lambda\mathbb{P}(Y\ge \lambda)+\mathbb{E}|X_b|\mathbb{1}_{\{Y<\lambda\}}\le\mathbb{E}|X_b|$$ and hence, $$\mathbb{P}(Y\ge \lambda)\le \frac{1}{\lambda}\mathbb{E}|X_b|\mathbb{1}_{\{Y\ge \lambda\}}$$ Now we calculate $\mathbb{E}(Y^p)$, $$\begin{align}
-\mathbb{E}(Y^p)&=p\int_{0}^{\infty}\lambda^{p-1}\mathbb{P}(Y\ge \lambda){d}\lambda\\
-&\le p\int_{0}^{\infty}\lambda^{p-2}\mathbb{E}|X_b|\mathbb{1}_{\{Y\ge \lambda\}}{d}\lambda\\
-&=\mathbb{E}\left(p|X_b|\int_{0}^{Y}\lambda^{p-2}{d}\lambda\right)(\mbox{By Fubini Thm})\\
-&=\frac{p}{p-1}\mathbb{E}\left(|X_b|\cdot Y^{p-1}\right)\\
-&\le\frac{p}{p-1}(\mathbb{E}|X_b|^p)^{\frac{1}{p}}(\mathbb{E}(Y^{p}))^{\frac{1}{p'}}(\mbox{By Holder,}p'=\frac{p}{p-1})
-\end{align}$$Hence, $$\Longrightarrow(\mathbb{E}(Y^p))^{\frac{1}{p}}\le\frac{p}{p-1}(\mathbb{E}|X_b|^p)^{\frac{1}{p}}\Longrightarrow(\mathbb{E}(Y^p))\le\left(\frac{p}{p-1}\right)^{p}(\mathbb{E}|X_b|^p)$$
-5. By 1. and 2., we get the boundedness on the compact interval trivially. We consider the event, $$A^{(n)}_{\alpha,\beta}=\{\omega:U_{[0,n]}(\alpha,\beta,X(\omega))=\infty\},n\ge1,\alpha<\beta$$   By 3., the probability of each event is 0. Take rational number $\alpha<\beta$ and take the union, $$A^{(n)}=\bigcup_{\alpha<\beta}A^{(n)}_{\alpha,\beta}$$ $A^{(n)}$ also has probability zero, which includes the set $$\left\{\omega:\varliminf_{s\uparrow t}X_s(\omega)<\varlimsup_{s\uparrow t}X_s,\mbox{for some }t\in[0,n]\right\}$$since if left-hand limit isn't exist, then there exists rational number $\alpha<\beta$ s.t. the path cross the interval $[\alpha,\beta]$ infinitely. Hence, for $n\ge 1$, take union and complement, $$\omega\in\left(\bigcup_{n=1}^{\infty}A^{(n)}\right)^c,\mathbb{P}\left(\bigcup_{n=1}^{\infty}A^{(n)}\right)^c=1$$
+4. Let $Y=\sup_{a\le t\le b}X_t$. Since $X_t$ is a continuous submartingale, we have $$\lambda\mathbb{P}(Y\ge \lambda)+\mathbb{E}|X_b|\mathbb{1}_{\{Y<\lambda\}}\le\mathbb{E}|X_b|$$ and hence, $$\mathbb{P}(Y\ge \lambda)\le \frac{1}{\lambda}\mathbb{E}|X_b|\mathbb{1}_{\{Y\ge \lambda\}}$$ Now we calculate $\mathbb{E}(Y^p)$,
+
+   $$
+   \begin{align}
+   \mathbb{E}(Y^p)&=p\int_{0}^{\infty}\lambda^{p-1}\mathbb{P}(Y\ge \lambda){d}\lambda\\
+   &\le p\int_{0}^{\infty}\lambda^{p-2}\mathbb{E}|X_b|\mathbb{1}_{\{Y\ge \lambda\}}{d}\lambda\\
+   &=\mathbb{E}\left(p|X_b|\int_{0}^{Y}\lambda^{p-2}{d}\lambda\right)(\text{By Fubini Thm})\\
+   &=\frac{p}{p-1}\mathbb{E}\left(|X_b|\cdot Y^{p-1}\right)\\
+   &\le\frac{p}{p-1}(\mathbb{E}|X_b|^p)^{\frac{1}{p}}(\mathbb{E}(Y^{p}))^{\frac{1}{p'}}(\text{By Holder,}p'=\frac{p}{p-1})
+   \end{align}
+   $$
+
+   Hence, $$\Longrightarrow(\mathbb{E}(Y^p))^{\frac{1}{p}}\le\frac{p}{p-1}(\mathbb{E}|X_b|^p)^{\frac{1}{p}}\Longrightarrow(\mathbb{E}(Y^p))\le\left(\frac{p}{p-1}\right)^{p}(\mathbb{E}|X_b|^p)$$
+5. By 1. and 2., we get the boundedness on the compact interval trivially. We consider the event, $$A^{(n)}_{\alpha,\beta}=\{\omega:U_{[0,n]}(\alpha,\beta,X(\omega))=\infty\},n\ge1,\alpha<\beta$$   By 3., the probability of each event is 0. Take rational number $\alpha<\beta$ and take the union, $$A^{(n)}=\bigcup_{\alpha<\beta}A^{(n)}_{\alpha,\beta}$$ $A^{(n)}$ also has probability zero, which includes the set $$\left\{\omega:\varliminf_{s\uparrow t}X_s(\omega)<\varlimsup_{s\uparrow t}X_s,\text{for some }t\in[0,n]\right\}$$since if left-hand limit isn't exist, then there exists rational number $\alpha<\beta$ s.t. the path cross the interval $[\alpha,\beta]$ infinitely. Hence, for $n\ge 1$, take union and complement, $$\omega\in\left(\bigcup_{n=1}^{\infty}A^{(n)}\right)^c,\mathbb{P}\left(\bigcup_{n=1}^{\infty}A^{(n)}\right)^c=1$$
 Indeed, it admits left-hand limits everywhere on $(0,\infty)$.
 **QED**
 
@@ -179,7 +190,7 @@ $$
 $$
 Then $A_{\alpha,\beta}$ and $A$ have probability 0. Moreover, $A$ contains the set 
 $$
-\left\{\omega:\varliminf_{s\uparrow t}X_s(\omega)<\varlimsup_{s\uparrow t}X_s,\mbox{for some }t\ge 0\right\}
+\left\{\omega:\varliminf_{s\uparrow t}X_s(\omega)<\varlimsup_{s\uparrow t}X_s,\text{for some }t\ge 0\right\}
 $$
 Then for $\omega\in\Omega\setminus A$, we have $X_{\infty}(\omega)=\lim_{t\to\infty}X_{t}(\omega)$. Moreover, by Fatou Lemma, 
 $$

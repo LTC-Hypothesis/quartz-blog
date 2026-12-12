@@ -32,7 +32,7 @@
 > where $t_i\in[0,\infty),i=1,\cdots,n$ and $A\in\mathcal{B}(\mathbb{R}^n)$. $\mathcal{C}\triangleq$the field of all cylinder sets and $\mathcal{B}(\mathbb{R}^{[0,\infty)})\triangleq\sigma(\mathcal{C})$. 
 
 > [!def] Finite-dimensional distributions and consistent
-> Let $T\triangleq\{t=(t_1,\cdots,t_n):t_j\mbox{ are distinct }, t_j>0\}$. Suppose $t\in T$, we have a **probability measure $Q_t$** on $(\mathbb{R}^n,\mathcal{B}(\mathbb{R}^n))$. Then the family $\{Q_t\}_{t\in T}$  si called a family of finite-dimensional distributions.
+> Let $T\triangleq\{t=(t_1,\cdots,t_n):t_j\text{ are distinct }, t_j>0\}$. Suppose $t\in T$, we have a **probability measure $Q_t$** on $(\mathbb{R}^n,\mathcal{B}(\mathbb{R}^n))$. Then the family $\{Q_t\}_{t\in T}$  si called a family of finite-dimensional distributions.
 > $\{Q_t\}_{t\in T}$ is said to be consistent provided that the following **two conditions** are satisfied:
 > 1. If $\tilde{t}=(t_{i_1},\cdots,t_{i_n})$ is a permutation of $t=(t_1,\cdots,t_n)$, then for $\forall A_i\in \mathcal{B}(\mathbb{R}),i=1,\cdots,n$, we have 
 >    $$

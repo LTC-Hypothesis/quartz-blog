@@ -54,7 +54,7 @@ $$
 > [!def] Local martingale on $[0,T]$
 > We denote by 
 > $$
-> \mathcal{M}^{c,loc}[0,T]=\{M_t\in\mathcal{M}^{c,loc}:0\le t\le T\}\mbox{ on }(\Omega,\mathcal{F}_T,\mathbb{P})
+> \mathcal{M}^{c,loc}[0,T]=\{M_t\in\mathcal{M}^{c,loc}:0\le t\le T\}\text{ on }(\Omega,\mathcal{F}_T,\mathbb{P})
 > $$
 > with $\mathbb{P}[M_0=0]=1$. And we define the $\tilde{M}^{c,loc}[0,T]$ similarly with probability measure $\tilde{P}_T$. 
 
@@ -224,7 +224,7 @@ Since $\mathbb{E}[Z_{t}(X)]$ is nonincreasing in $t$ and $t_n\uparrow\infty$, le
 > [!def]
 > Let 
 > $$
-> C[0,\infty)^d=\{x:[0,\infty)\to\mathbb{R}|x\mbox{ is continuous}\}
+> C[0,\infty)^d=\{x:[0,\infty)\to\mathbb{R}|x\text{ is continuous}\}
 > $$
 > For $0\le t<\infty$, $\mathcal{G}_t=\sigma(x(s),0\le s\le t)$ and $\mathcal{G}\triangleq\mathcal{G}_\infty$. 
 > $\mu:[0,\infty)\times C[0,\infty)^d\to\mathbb{R}$ is called progressively measurable functional on $C[0,\infty)^d$ if for fixed $t\in[0,\infty)$, $\mu\mid_{[0,t]\times C[0,\infty)^d}$ is $\mathcal{B}([0,t])\otimes\mathcal{G}_t/\mathcal{B}(\mathbb{R})$-measurable. 
@@ -346,10 +346,12 @@ $$
 **QED**
 > [!proposition]
 > Consider, for $\nu > 0$ and $c > 1$, the stopping time of $\{\mathscr{F}_t^W\}$: 
-> $$ R_c = \inf\left\{t \ge 0: \exp\left(\nu W_t - \frac{1}{2}\nu^2 t\right) = c\right\}. 
+> $$
+> R_c = \inf\left\{t \ge 0: \exp\left(\nu W_t - \frac{1}{2}\nu^2 t\right) = c\right\}.
 > $$ 
 > Show that 
-> $$ \mathbb{P}[R_c < \infty] = \frac{1}{c}, \quad \mathbb{E}^{(\nu)} R_c = \frac{2\log c}{\nu^2}.
+> $$
+> \mathbb{P}[R_c < \infty] = \frac{1}{c}, \quad \mathbb{E}^{(\nu)} R_c = \frac{2\log c}{\nu^2}.
 > $$
 
 **Proof**

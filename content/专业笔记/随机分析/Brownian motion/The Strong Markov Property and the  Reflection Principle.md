@@ -43,30 +43,30 @@ We have the example
 # Strong Markov Processes and Families
 
 > [!def] Strong Markov process
-> Let $d\in\mathbb{N}_+$ and $\mu$ is a probability measure on $(\mathbb{R}^d,\mathcal{B}(\mathbb{R}^d))$. ). A progressively measurable, d-dimensional process $\symbf{X}_t$ on $(\Omega,\mathcal{F},\mathbb{P}^\mu)$ is said to be a **strong Markov process** with initial distribution $\mu$ if
-> 1. $\mathbb{P}^{\mu}(\symbf{X}_0\in \Gamma)=\mu(\Gamma),\forall\Gamma\in\mathcal{B}(\mathbb{R}^d)$
+> Let $d\in\mathbb{N}_+$ and $\mu$ is a probability measure on $(\mathbb{R}^d,\mathcal{B}(\mathbb{R}^d))$. ). A progressively measurable, d-dimensional process $\mathbf{X}_t$ on $(\Omega,\mathcal{F},\mathbb{P}^\mu)$ is said to be a **strong Markov process** with initial distribution $\mu$ if
+> 1. $\mathbb{P}^{\mu}(\mathbf{X}_0\in \Gamma)=\mu(\Gamma),\forall\Gamma\in\mathcal{B}(\mathbb{R}^d)$
 > 2. For any optional time $S$ of $\mathcal{F}$, $t\ge0,\Gamma\in\mathcal{B}(\mathbb{R}^d)$
 >    $$
->    \mathbb{P}^\mu(\symbf{X}_{S+t}\in\Gamma|\mathcal{F}_{S+})=\mathbb{P}^\mu(\symbf{X}_{S+t}\in\Gamma|\symbf{X}_{S})
+>    \mathbb{P}^\mu(\mathbf{X}_{S+t}\in\Gamma|\mathcal{F}_{S+})=\mathbb{P}^\mu(\mathbf{X}_{S+t}\in\Gamma|\mathbf{X}_{S})
 >    $$
 
 > [!def] Strong Markov family
-> Let $d\in\mathbb{N}_+$ and $\mu$ is a probability measure on $(\mathbb{R}^d,\mathcal{B}(\mathbb{R}^d))$. ). A progressively measurable, d-dimensional process $\symbf{X}_t$ on $(\Omega,\mathcal{F},\mathbb{P}^\mu)$ together with $\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ on $(\Omega,\mathcal{F})$ s.t. 
+> Let $d\in\mathbb{N}_+$ and $\mu$ is a probability measure on $(\mathbb{R}^d,\mathcal{B}(\mathbb{R}^d))$. ). A progressively measurable, d-dimensional process $\mathbf{X}_t$ on $(\Omega,\mathcal{F},\mathbb{P}^\mu)$ together with $\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ on $(\Omega,\mathcal{F})$ s.t. 
 > 1. For $F\in\mathcal{F}$, the mapping $x\mapsto\mathbb{P}^x(F)$ is universally measurable
-> 2. $\mathbb{P}^x[\symbf{X}_0=x]=1.\forall x\in\mathbb{R}^d$
+> 2. $\mathbb{P}^x[\mathbf{X}_0=x]=1.\forall x\in\mathbb{R}^d$
 > 3. For $x\in\mathbb{R}^d,t\ge0,\Gamma\in\mathcal{B}(\mathbb{R}^d)$ and any optional time $S$,
 >    $$
->    \mathbb{P}^x(\symbf{X}_{S+t}\in\Gamma|\mathcal{F}_{S+})=\mathbb{P}^x(\symbf{X}_{S+t}\in\Gamma|\symbf{X}_{S})
+>    \mathbb{P}^x(\mathbf{X}_{S+t}\in\Gamma|\mathcal{F}_{S+})=\mathbb{P}^x(\mathbf{X}_{S+t}\in\Gamma|\mathbf{X}_{S})
 >    $$
 > 4. For $x\in\mathbb{R}^d,t\ge0,\Gamma\in\mathcal{B}(\mathbb{R}^d)$ and any optional time $S$,
 >    $$
->    \mathbb{P}^x(\symbf{X}_{S+t}\in\Gamma|\symbf{X}_S=y)=\mathbb{P}^y(\symbf{X}_{t}\in\Gamma)
+>    \mathbb{P}^x(\mathbf{X}_{S+t}\in\Gamma|\mathbf{X}_S=y)=\mathbb{P}^y(\mathbf{X}_{t}\in\Gamma)
 >    $$
 
 ^a2b026
 
 > [!warning]
-> 1. $\{X_{S+t}\in\Gamma\}\triangleq\{S<\infty,X_{S+t}\in\Gamma\}$ and $\mathbb{P}^x\symbf{X}^{-1}_S(\mathbb{R}^d)=\mathbb{P}^x(S<\infty)$.
+> 1. $\{X_{S+t}\in\Gamma\}\triangleq\{S<\infty,X_{S+t}\in\Gamma\}$ and $\mathbb{P}^x\mathbf{X}^{-1}_S(\mathbb{R}^d)=\mathbb{P}^x(S<\infty)$.
 > 2. $\mathbb{P}^\mu[X_{S+t}\in\Gamma|\mathcal{F}_{S+}]=\mathbb{P}^\mu[X_{S+t}\in \Gamma|X_S]=0$ on $\{S=\infty\}$
 > 3. If $S$ is a stopping time, then $X_S$ is $\mathcal{F}_S$-measurable and we can take conditional expectation with respect to $\mathcal{F}_S$. 
 > 4. Every strong Markov family is a Markov family. Likewise, every strong Markov process is a Markov process. However, not every Markov family enjoys the strong Markov property
@@ -99,7 +99,7 @@ We have the example
 For condition 1, the equivalent proof is the same as [[The Markov Property#^dd4132|the proposition]]. 
 For condition 2
 $\Longrightarrow$: Since $f$ can be approximated by simple function, by BCT and condition 1, the condition 2 holds.
-$\Longleftarrow$: If condition 2 holds, we suppose $\Gamma\subseteq\mathbb{R}^d$ is a closed set, then $f_n(x)\to\mathbb{1}_\Gamma(x)$ pointwise where $f_n=(1-n\rho(x,\Gamma))\vee0$. Each $f_n$ is bounded and continuous, so condition 1 holds for closed set. Let $\mathscr{D}=\{\Gamma\in\mathcal{B}(\mathbb{R}^d):\Gamma\mbox{ holds condition 1}\}$ be a Dynkin system, by [[Kolmogorov's Construction of Brownian Motion#^273f1e|Dynkin system theorem]], we obtain condition 1 holds for $\Gamma\in\mathcal{B}(\mathbb{R}^d)$. 
+$\Longleftarrow$: If condition 2 holds, we suppose $\Gamma\subseteq\mathbb{R}^d$ is a closed set, then $f_n(x)\to\mathbb{1}_\Gamma(x)$ pointwise where $f_n=(1-n\rho(x,\Gamma))\vee0$. Each $f_n$ is bounded and continuous, so condition 1 holds for closed set. Let $\mathscr{D}=\{\Gamma\in\mathcal{B}(\mathbb{R}^d):\Gamma\text{ holds condition 1}\}$ be a Dynkin system, by [[Kolmogorov's Construction of Brownian Motion#^273f1e|Dynkin system theorem]], we obtain condition 1 holds for $\Gamma\in\mathcal{B}(\mathbb{R}^d)$. 
 **QED**
 
 > [!warning]
@@ -114,10 +114,10 @@ $\Longleftarrow$: If condition 2 holds, we suppose $\Gamma\subseteq\mathbb{R}^d$
 > [!thm]
 > Let $X_t$ be an adapted process on a measurable space $(\Omega,\mathcal{F})$, $\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ be a family of probability measures on $(\Omega,\mathcal{F})$ and $\{\theta_s\}_{s\ge0}$ be shift operator. Then $X_t,(\Omega,\mathcal{F}),\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ is a strong Markov family if and only if the follow conditions hold.
 > 1. For $F\in\mathcal{F}$, $x\mapsto\mathbb{P}^x(F)$ is universally measurable
-> 2. For each $x_0\in \mathbb{R}^d$, $\mathbb{P}^x(\symbf{X}_0=x)=1$
+> 2. For each $x_0\in \mathbb{R}^d$, $\mathbb{P}^x(\mathbf{X}_0=x)=1$
 > 3. For every $F\in\mathcal{F}^X_\infty$ and $s\ge0$, 
 >    $$
->    \mathbb{P}^x[\theta^{-1}_S(F)|\mathcal{F}_{S+}]=\mathbb{P}^{X_S}(F),\mbox{ on }\{S<\infty\}
+>    \mathbb{P}^x[\theta^{-1}_S(F)|\mathcal{F}_{S+}]=\mathbb{P}^{X_S}(F),\text{ on }\{S<\infty\}
 >    $$
 
 # The Strong Markov Property for Brownian motion

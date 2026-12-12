@@ -13,17 +13,17 @@
 >[!thm] 主定理
 >现有以下基本假设，
 >1. $X\in L^2(\Omega,\mathscr{F}_1,\mathbb{P};\mathbb{R}^d)$，$f,g:\Omega\times\mathbb{R}^d\times\mathbb{R}^{d\times k}\to\mathbb{R}^d(\mathbb{R}^{d\times k})$关于$\mathscr{F}\otimes\mathscr{B}^d\otimes\mathscr{B}^{d\times k}/\mathscr{B}^{d}(\mathscr{B}^{d\times k})$可测，并且满足
->  $$
->  f(\cdot,0,0)\in M(0,1;\mathbb{R}^d),g(\cdot,0,0)\in M^2(0,1;\mathbb{R}^{d\times k}) 
->  $$
+>    $$
+>    f(\cdot,0,0)\in M(0,1;\mathbb{R}^d),g(\cdot,0,0)\in M^2(0,1;\mathbb{R}^{d\times k})
+>    $$
 >2. Lipschitz条件：
->   $$
->  |f(t,x_1,y_1)-f(t,x_2,y_2)|+|g(t,x_1,y_1)-g(t,x_2,y_2)|\le c(|x_1-x_2|+|y_1-y_2|) 
->  $$
+>    $$
+>    |f(t,x_1,y_1)-f(t,x_2,y_2)|+|g(t,x_1,y_1)-g(t,x_2,y_2)|\le c(|x_1-x_2|+|y_1-y_2|)
+>    $$
 > 3. $g$一致Lipschitz连续，
 >    $$
->   |g(t,x,y_1)-g(t,x,y_2)|\ge\alpha|y_1-y_2| 
->   $$
+>    |g(t,x,y_1)-g(t,x,y_2)|\ge\alpha|y_1-y_2|
+>    $$
 >  
 >则存在唯一解$(x,y)\in M_2(0,1;\mathbb{R}^d)\times M_2(0,1;\mathbb{R}^{d\times k})$。
 

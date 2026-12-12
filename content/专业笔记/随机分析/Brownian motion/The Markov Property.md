@@ -1,9 +1,9 @@
 # Brownian Motion in Several Dimensions
 
 > [!def] d-dimensional Brownian motion
-> Let $d\in\mathbb{N}_+$ and $\mu$ a probability measure on $(\mathbb{R}^d,\mathcal{B}(\mathbb{R}^d))$. Let $\symbf{B}_t$ be a continuous, adapted process with value in $\mathbb{R}^d$, defined on some probability space $(\Omega,\mathcal{F},\mathbb{P})$. The process is called **d-dimensional Brownian motion with initial distribution $\mu$** if
-> 1. $\mathbb{P} [\symbf{B}_0\in \Gamma]=\mu(\Gamma),\forall\Gamma\in \mathcal{B}(\mathbb{R}^d)$
-> 2. For $0\le s<t$, $\symbf{B}_t-\symbf{B}_s\sim N_d(\symbf{0},(t-s)I_{d})$ and independent of $\mathcal{F}_s$ where $I_d$ is $d\times d$ identity matrix.
+> Let $d\in\mathbb{N}_+$ and $\mu$ a probability measure on $(\mathbb{R}^d,\mathcal{B}(\mathbb{R}^d))$. Let $\mathbf{B}_t$ be a continuous, adapted process with value in $\mathbb{R}^d$, defined on some probability space $(\Omega,\mathcal{F},\mathbb{P})$. The process is called **d-dimensional Brownian motion with initial distribution $\mu$** if
+> 1. $\mathbb{P} [\mathbf{B}_0\in \Gamma]=\mu(\Gamma),\forall\Gamma\in \mathcal{B}(\mathbb{R}^d)$
+> 2. For $0\le s<t$, $\mathbf{B}_t-\mathbf{B}_s\sim N_d(\mathbf{0},(t-s)I_{d})$ and independent of $\mathcal{F}_s$ where $I_d$ is $d\times d$ identity matrix.
 
 > [!note] No.1 way to construct $d$-dimensional Brownian motion(Product Space)
 > Let $X(\omega_0)=\omega_0$ be the identity random variable on $(\mathbb{R}^d,\mathcal{B}(\mathbb{R}^d),\mu)$. For $i=1,\cdots,d$, $B^{(i)}_t$ is a standard, one-dimensional Brownian motion on some $(\Omega_i,\mathcal{F}_i,\mathbb{P}_i)$. On the product space
@@ -12,7 +12,7 @@
 > $$
 > We define
 > $$
-> \symbf{B}_t(\omega)=X(\omega_0)+(B^{(1)}_t(\omega_1),\cdots,B^{(d)}_t(\omega_d))
+> \mathbf{B}_t(\omega)=X(\omega_0)+(B^{(1)}_t(\omega_1),\cdots,B^{(d)}_t(\omega_d))
 > $$
 
 > [!note] No.2 way to construct $d$-dimensional Brownian motion(Markov family)
@@ -31,7 +31,7 @@
 ^de6b55
 
 > [!proposition]
-> Under $\mathbb{P}^x$, the coordinate mapping process $\symbf{B}_t=\omega(t)$ on $(C[0,\infty)^d,\mathcal{B}(C[0,\infty)^d),\mathbb{P}^\mu)$) is a d-dimensional Brownian motion with initial distribution $\mu$.
+> Under $\mathbb{P}^x$, the coordinate mapping process $\mathbf{B}_t=\omega(t)$ on $(C[0,\infty)^d,\mathcal{B}(C[0,\infty)^d),\mathbb{P}^\mu)$) is a d-dimensional Brownian motion with initial distribution $\mu$.
 
 **Proof**
 
@@ -42,32 +42,32 @@
 > The **universal $\sigma$-algebra** is $\mathscr{U}(S)\triangleq\bigcap_{\mu}\overline{\mathcal{B}(S)}_\mu$. A $\mathscr{U}(S)/\mathcal{B}(\mathbb{R})$-measurable, real-valued function is said to be **universally measurable**.
 
 > [!def] d-dimensional Brownian family
-> $\symbf{B}_t$ on a measurable space $(\Omega,\mathcal{F})$ and family of probability measure $\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ s.t.
+> $\mathbf{B}_t$ on a measurable space $(\Omega,\mathcal{F})$ and family of probability measure $\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ s.t.
 > 1. For $F\in\mathcal{F}$, $x\mapsto\mathbb{P}^x(F)$ is universally measurable
 > 2. For each $x\in\mathbb{R}^d$, $\mathbb{P}^x(B_0=x)=1$
-> 3. Under each $\mathbb{P}^x$, the process $\symbf{B}$ is d-dimensional Brownian motion starting at $x$
+> 3. Under each $\mathbb{P}^x$, the process $\mathbf{B}$ is d-dimensional Brownian motion starting at $x$
 
 # Markov Processes and Markov Families
 
 > [!def] Markov process
-> Let $d\in\mathbb{N}_+$ and $\mu$ a probability measure on $(\mathbb{R}^d,\mathcal{B}(\mathbb{R}^d))$. An adapted, d-dimensional process $\symbf{X}_t$ on some probability space $(\Omega,\mathcal{F},\mathbb{P}^\mu)$ is said to be a **Markov process** with initial distribution $\mu$ if
-> 1. $\mathbb{P}^\mu(\symbf{X}_0\in\Gamma)=\mu(\Gamma),\Gamma\in\mathcal{B}(\mathbb{R}^d)$
+> Let $d\in\mathbb{N}_+$ and $\mu$ a probability measure on $(\mathbb{R}^d,\mathcal{B}(\mathbb{R}^d))$. An adapted, d-dimensional process $\mathbf{X}_t$ on some probability space $(\Omega,\mathcal{F},\mathbb{P}^\mu)$ is said to be a **Markov process** with initial distribution $\mu$ if
+> 1. $\mathbb{P}^\mu(\mathbf{X}_0\in\Gamma)=\mu(\Gamma),\Gamma\in\mathcal{B}(\mathbb{R}^d)$
 > 2. For $s,t\ge0$ and $\Gamma\in\mathcal{B}(\mathbb{R}^d)$,
 >    $$
->    \mathbb{P}^\mu(\symbf{X}_{t+s}\in\Gamma|\mathcal{F}_s)=\mathbb{P}^\mu(\symbf{X}_{t+s}\in\Gamma|\symbf{X}_s)
+>    \mathbb{P}^\mu(\mathbf{X}_{t+s}\in\Gamma|\mathcal{F}_s)=\mathbb{P}^\mu(\mathbf{X}_{t+s}\in\Gamma|\mathbf{X}_s)
 >    $$ 
 
 > [!def] Markov family
-> Let $d\in\mathbb{N}_+$ and $\mu$ a probability measure on $(\mathbb{R}^d,\mathcal{B}(\mathbb{R}^d))$. An adapted, d-dimensional process $\symbf{X}_t$ on some $(\Omega,\mathcal{F})$ together with a family of probability measures $\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ on $(\Omega,\mathcal{F})$ s.t.
+> Let $d\in\mathbb{N}_+$ and $\mu$ a probability measure on $(\mathbb{R}^d,\mathcal{B}(\mathbb{R}^d))$. An adapted, d-dimensional process $\mathbf{X}_t$ on some $(\Omega,\mathcal{F})$ together with a family of probability measures $\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ on $(\Omega,\mathcal{F})$ s.t.
 > 1. For $F\in\mathcal{F}$, $x\mapsto\mathbb{P}^x(F)$ is universally measurable
-> 2. For each $x_0\in \mathbb{R}^d$, $\mathbb{P}^x(\symbf{X}_0=x)=1$
+> 2. For each $x_0\in \mathbb{R}^d$, $\mathbb{P}^x(\mathbf{X}_0=x)=1$
 > 3. For $x_0\in \mathbb{R}^d,s,t\ge0$ and $\Gamma\in\mathcal{B}(\mathbb{R}^d)$,
 >    $$
->    \mathbb{P}^x[\symbf{X}_{t+s}\in \Gamma|\mathcal{F}_s]=\mathbb{P}^x[\symbf{X}_{t+s}\in \Gamma|\symbf{X}_s]
+>    \mathbb{P}^x[\mathbf{X}_{t+s}\in \Gamma|\mathcal{F}_s]=\mathbb{P}^x[\mathbf{X}_{t+s}\in \Gamma|\mathbf{X}_s]
 >    $$
 > 4. For $x_0\in \mathbb{R}^d,s,t\ge0$ and $\Gamma\in\mathcal{B}(\mathbb{R}^d)$,
 >    $$
->    \mathbb{P}^x[\symbf{X}_{t+s}\in\Gamma|\symbf{X}_s=y]=\mathbb{P}^y[\symbf{X}_t\in\Gamma]
+>    \mathbb{P}^x[\mathbf{X}_{t+s}\in\Gamma|\mathbf{X}_s=y]=\mathbb{P}^y[\mathbf{X}_t\in\Gamma]
 >    $$
 
 ^7d7413
@@ -90,7 +90,7 @@
 # Equivalent Formulations of the Markov Property
 
 > [!def] Transfer semigroup operator
-> An adapted process $\symbf{X}_t$ and a family of probability measures $\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ s.t. condition1 of Markov family is satisfied. We define operators $\{U_t\}_{t\ge0}$ s.t. 
+> An adapted process $\mathbf{X}_t$ and a family of probability measures $\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ s.t. condition1 of Markov family is satisfied. We define operators $\{U_t\}_{t\ge0}$ s.t. 
 > $$
 > U_t:\mathcal{B}(\mathbb{R}^{[0,\infty)})\to\mathscr{U}(\mathbb{R}^{[0,\infty)}),(U_tf)(x)\triangleq\mathbb{E}^x(f(X_t))
 > $$
@@ -145,9 +145,9 @@ Since $\mathbb{P}^x[X_{s+t}\in\Gamma|\mathcal{F}_s]$ is a $\sigma(X_s)$-measurab
 ^ee3a2f
 
 **Proof**
-Let $\mathscr{D}=\{F\in\mathcal{B}(\mathbb{R}^d)^{[0,\infty)}:F\mbox{ holds condition 1 and 2}\}$ be a Dynkin system. For $\Gamma\in \mathcal{B}(\mathbb{R}^d)$ and $F=\{\omega\in(\mathbb{R}^d)^{[0,\infty)}:\omega(t)\in\Gamma\}$, we W.T.S $F$ has the follow form by [[Kolmogorov's Construction of Brownian Motion#^273f1e|Dynkin system theorem]], 
+Let $\mathscr{D}=\{F\in\mathcal{B}(\mathbb{R}^d)^{[0,\infty)}:F\text{ holds condition 1 and 2}\}$ be a Dynkin system. For $\Gamma\in \mathcal{B}(\mathbb{R}^d)$ and $F=\{\omega\in(\mathbb{R}^d)^{[0,\infty)}:\omega(t)\in\Gamma\}$, we W.T.S $F$ has the follow form by [[Kolmogorov's Construction of Brownian Motion#^273f1e|Dynkin system theorem]], 
 $$
-F=\{\omega:\omega(t_0)\in\Gamma_0,\cdots,\omega(t_n)\in\Gamma_n\},\Gamma_i\in\mathcal{B}(\mathbb{R}^d),\mathscr{C}=\{\mbox{such }F\}
+F=\{\omega:\omega(t_0)\in\Gamma_0,\cdots,\omega(t_n)\in\Gamma_n\},\Gamma_i\in\mathcal{B}(\mathbb{R}^d),\mathscr{C}=\{\text{such }F\}
 $$
 $\mathscr{C}$ is a $\pi$-system, then $\mathcal{B}(\mathbb{R}^d)^{[0,\infty)}=\sigma(\mathscr{C})\subseteq\mathscr{D}$. The condition 1 becomes 
 $$
@@ -203,14 +203,14 @@ $$
 > [!proposition]
 > Let $X_t$ be an adapted process on a measurable space $(\Omega,\mathcal{F})$, $\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ be a family of probability measures on $(\Omega,\mathcal{F})$ and $\{\theta_s\}_{s\ge0}$ be shift operator. Then $X_t,(\Omega,\mathcal{F}),\{\mathbb{P}^x\}_{x\in\mathbb{R}^d}$ is a Markov family if and only if the follow conditions hold.
 > 1. For $F\in\mathcal{F}$, $x\mapsto\mathbb{P}^x(F)$ is universally measurable
-> 2. For each $x_0\in \mathbb{R}^d$, $\mathbb{P}^x(\symbf{X}_0=x)=1$
+> 2. For each $x_0\in \mathbb{R}^d$, $\mathbb{P}^x(\mathbf{X}_0=x)=1$
 > 3. For every $F\in\mathcal{F}^X_\infty$ and $s\ge0$, 
 >    $$
 >    \mathbb{P}^x[\theta^{-1}_s(F)|\mathcal{F}_s]=\mathbb{P}^{X_s}(F)
 >    $$
 
 > [!def] d-dimensional Brownian motion with drift
-> Let $\symbf{B}_t,(\Omega,\mathcal{F}),\mathbb{P}^x$ be a d-dimensional Brownian family. If $\mu\in\mathbb{R}^d$ and $\sigma\in \mathcal{L}(\mathbb{R}^d,\mathbb{R}^d)$ the space of linear transformation from $\mathbb{R}^d$ to $\mathbb{R}^d$ are constant and $\sigma$ is nonsingular, let $\symbf{Y}_t\triangleq\mu t+\sigma\symbf{B}_t$
+> Let $\mathbf{B}_t,(\Omega,\mathcal{F}),\mathbb{P}^x$ be a d-dimensional Brownian family. If $\mu\in\mathbb{R}^d$ and $\sigma\in \mathcal{L}(\mathbb{R}^d,\mathbb{R}^d)$ the space of linear transformation from $\mathbb{R}^d$ to $\mathbb{R}^d$ are constant and $\sigma$ is nonsingular, let $\mathbf{Y}_t\triangleq\mu t+\sigma\mathbf{B}_t$
 
 > [!def] Poisson family
 > A Poisson family with intensity $\lambda > 0$ is a process $N_t$ on a measurable space $(\Omega,\mathcal{F})$ and a family of probability measures $\{\mathbb{P}^x\}_{x\in\mathbb{R}}$, such that
@@ -235,7 +235,8 @@ $$
 
 > [!question]
 > Suppose that $X$, $(\Omega, \mathscr{F})$, $\{P^x\}_{x \in \mathbb{R}^d}$ is a Markov family with shift-operators $\{\theta_s\}_{s \ge 0}$. Use (c'') to show that for every $x \in \mathbb{R}^d$, $s \ge 0$, $G \in \mathscr{F}_s$ and $F \in \mathscr{F}_\infty^x$, 
-> $$ P^x\bigl[ G \cap \theta_s^{-1} F \mid X_s \bigr] = P^x\bigl[ G \mid X_s \bigr] \, P^x\bigl[ \theta_s^{-1} F \mid X_s \bigr], \quad P^x\text{-a.s.} 
+> $$
+> P^x\bigl[ G \cap \theta_s^{-1} F \mid X_s \bigr] = P^x\bigl[ G \mid X_s \bigr] \, P^x\bigl[ \theta_s^{-1} F \mid X_s \bigr], \quad P^x\text{-a.s.}
 > $$ 
 > We may interpret this equation as saying that the 'past' $G$ and the 'future' $\theta_s^{-1}F$ are conditionally independent, given the 'present' $X_s$. Conversely, show that (c'') implies (c').
 

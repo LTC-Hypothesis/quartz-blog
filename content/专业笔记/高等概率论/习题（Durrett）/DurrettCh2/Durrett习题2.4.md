@@ -66,7 +66,7 @@
 
 
 > [!question] 2.4.3. **Investment problem.**(i)
->  We assume that at the beginning of each year you can buy bonds for $\$1$ that are worth $\$ a$ at the end of the year or stocks that are worth a random amount $V \geq 0$. If you always invest a fixed proportion $p$ of your wealth in bonds, then your wealth at the end of year $n+1$ is $W_{n+1} = (ap + (1 - p)V_n)W_n$. Suppose $V_1, V_2, \dots$ are i.i.d. with $\mathbb{E}V_n^2 < \infty$ and $\mathbb{E}(V_n^{-2}) < \infty$.
+>  We assume that at the beginning of each year you can buy bonds for &#36;1 that are worth &#36;$a$ at the end of the year or stocks that are worth a random amount $V \geq 0$. If you always invest a fixed proportion $p$ of your wealth in bonds, then your wealth at the end of year $n+1$ is $W_{n+1} = (ap + (1 - p)V_n)W_n$. Suppose $V_1, V_2, \dots$ are i.i.d. with $\mathbb{E}V_n^2 < \infty$ and $\mathbb{E}(V_n^{-2}) < \infty$.
 >   (i) Show that $n^{-1} \log W_n \to c(p)$ a.s.
 
 > [!done]

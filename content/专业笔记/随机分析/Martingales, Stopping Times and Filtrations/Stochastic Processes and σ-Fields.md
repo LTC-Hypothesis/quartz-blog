@@ -79,9 +79,13 @@ If $X$ and $Y$ have the same state space but are defined on different probabilit
 > $$
 
 > [!def] Measurable
-> The stochastic process $X$ is called measurable if, for every $A\in \mathcal{B}(\mathbb{R}^d)$, the set $\{(t,\omega)\ :\ X_t(\omega)\in A\}\in \mathcal{B}[0,\infty)\otimes \mathcal{F}$ i.e. the mapping $$
+> The stochastic process $X$ is called measurable if, for every $A\in \mathcal{B}(\mathbb{R}^d)$, the set $\{(t,\omega)\ :\ X_t(\omega)\in A\}\in \mathcal{B}[0,\infty)\otimes \mathcal{F}$ i.e. the mapping
+>
+> $$
 > (t,\omega)\mapsto X_t(\omega):([0,\infty)\times\Omega,\mathcal{B}[0,\infty)\otimes \mathcal{F})\to (\mathbb{R}^d,\mathcal{B}(\mathbb{R}^d))
-> $$is measurable.
+> $$
+>
+> is measurable.
 
 > [!warning]
 > By Fubini theorem, the sample path $t\mapsto X_t(\omega)$ is Borel measurable, then the same is true for $m(t)=\mathbb{E}(X_t)$. Moreover, if $X$ takes values in $\mathbb{R}$ and $I$ is a subinterval of $[0, \infty)$ such that $\int_{I}\mathbb{E}|X_t|{d}t<\infty$, then expectation and integral of path can exchange
@@ -161,10 +165,10 @@ Hence, $X^{(n)}_s$ is also progressive measurable. By right-continuous and limit
 > - Define the process
 >   $$
 >   X_t=\begin{cases}
-> 0,&\omega\in[0,1]\\
-> 0,&\omega\in(1,2),t\ne\omega\\
-> 1,&\omega\in(1,2),t=\omega
-> \end{cases}
+>   0,&\omega\in[0,1]\\\\
+>   0,&\omega\in(1,2),t\ne\omega\\\\
+>   1,&\omega\in(1,2),t=\omega
+>   \end{cases}
 >   $$
 >   It implies a jump on $t=\omega$.
 > 

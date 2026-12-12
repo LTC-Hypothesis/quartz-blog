@@ -3,7 +3,7 @@
 > [!def] $C[0,\infty)$ space 
 > Let 
 > $$
-> C[0,\infty)\triangleq\{\mbox{continuous real-value functions on }[0,\infty) \mbox{ with metric } \rho\}
+> C[0,\infty)\triangleq\{\text{continuous real-value functions on }[0,\infty) \text{ with metric } \rho\}
 > $$
 > where 
 > $$
@@ -43,7 +43,7 @@ Suppose $\{\mu\}_{k=1}^{\infty}$ are Cauchy sequence
 > [!def] Converge weakly
 > Let $(S, \rho)$ be a metric space with Borel $\sigma$-field $\mathcal{B}(S)$. Let $\{\mathbb{P}_n\}_{n=1}^{\infty}$ be a sequence of probability measures on $(S, \mathcal{B}(S))$, and let $\mathbb{P}$ be another measure on this space. We say that $\mathbb{P}_n$ converges weakly to $\mathbb{P}$ and write $\mathbb{P}_n\xrightarrow{w} \mathbb{P}$, if and only if
 > $$
-> \lim_{n\to\infty}\int_{S}f(s){d}\mathbb{P}_n=\int_{S}f(s){d}\mathbb{P},\forall f \mbox{ is on $S$ and }\mbox{ bounded}
+> \lim_{n\to\infty}\int_{S}f(s){d}\mathbb{P}_n=\int_{S}f(s){d}\mathbb{P},\forall f \text{ is on $S$ and }\text{ bounded}
 > $$
 
 > [!def] converge in distribution
@@ -134,8 +134,8 @@ Hence $\tilde{\mu}_n\rightrightarrows\mu$. It proves $\mu_n$ has convergent subs
 > [!thm]
 > A sequence $\{\mathbb{P}_n\}$ of probability measures on $(C[0,\infty),\mathcal{B}(C[0,\infty)))$ is **tight** iff 
 > 1. $$
-> \lim_{\lambda\uparrow\infty}\sup_{n\ge 1}\mathbb{P}_n[|\mu(0)|>\lambda]=0
-> $$
+>    \lim_{\lambda\uparrow\infty}\sup_{n\ge 1}\mathbb{P}_n[|\mu(0)|>\lambda]=0
+>    $$
 > 2. $$
 >    \lim_{\delta\downarrow0}\sup_{n\ge1}\mathbb{P}_n[m^T(\mu,\delta)>\varepsilon]=0,\forall T,\varepsilon>0
 >    $$
@@ -339,7 +339,7 @@ Let $\lambda=\frac{(\varepsilon-\sqrt{2\delta}))}{\sqrt{2\delta}}$, then
 $$
 \begin{align}
 \varlimsup_{n\to\infty}\mathbb{P}\left(\max_{1\le j\le[n\delta]+1}|S_j|>\varepsilon\sigma\sqrt{n}\right)&\le\frac{\delta\sqrt{\delta}}{(\varepsilon-\sqrt{2\delta})^3}\mathbb{E}|Z|^3\\
-\Longrightarrow\varlimsup_{n\to\infty}\frac{1}{\delta}\mathbb{P}\left(\max_{1\le j\le[n\delta]+1}|S_j|>\varepsilon\sigma\sqrt{n}\right)&\le\frac{\sqrt{\delta}}{(\varepsilon-\sqrt{2\delta})^3}\mathbb{E}|Z|^3\to0\mbox{ as $\delta\to0$}
+\Longrightarrow\varlimsup_{n\to\infty}\frac{1}{\delta}\mathbb{P}\left(\max_{1\le j\le[n\delta]+1}|S_j|>\varepsilon\sigma\sqrt{n}\right)&\le\frac{\sqrt{\delta}}{(\varepsilon-\sqrt{2\delta})^3}\mathbb{E}|Z|^3\to0\text{ as $\delta\to0$}
 \end{align}
 $$
 **QED**
@@ -354,7 +354,7 @@ $$
 **Proof**
 For $0<\delta<T$, there exists $m\ge2$ s.t. $\frac{T}{m}<\delta<\frac{T}{m-1}$. Note that 
 $$
-\lim_{n\to\infty}\frac{[nT]+1}{[n\delta]+1}=\frac{T}{\delta}<m\Longrightarrow [nT]+1\le([n\delta]+1)m\mbox{ for large $n$}
+\lim_{n\to\infty}\frac{[nT]+1}{[n\delta]+1}=\frac{T}{\delta}<m\Longrightarrow [nT]+1\le([n\delta]+1)m\text{ for large $n$}
 $$
 Suppose $|S_{j+k}-S_k|>\varepsilon\delta\sqrt{n}$ for some $k\in[0,[nT]+1]$ and some $j\in[0,[n\delta]+1]$. There exists unique integer $p\in [0,m-1]$ s.t. 
 $$
@@ -437,7 +437,7 @@ By [[#^e19cfb|lemma]], the convergence holds.
 > For condition 1, by Chebyshev's inequality, 
 > $$
 > \begin{align}
-> \sup_{m\ge1}\mathbb{P}_m[\mu:|\mu(0)|>\lambda]=\sup_{m\ge1}\mathbb{P}_m[|X^{(m)}_0|>\lambda]\le \frac{\sup_{m\ge1}\mathbb{E}|X^{(m)}_0|^\nu}{\lambda^\nu}\to0\mbox{ as }\lambda\to\infty
+> \sup_{m\ge1}\mathbb{P}_m[\mu:|\mu(0)|>\lambda]=\sup_{m\ge1}\mathbb{P}_m[|X^{(m)}_0|>\lambda]\le \frac{\sup_{m\ge1}\mathbb{E}|X^{(m)}_0|^\nu}{\lambda^\nu}\to0\text{ as }\lambda\to\infty
 > \end{align}
 > $$
 > For condition 2. 
@@ -471,12 +471,12 @@ By [[#^e19cfb|lemma]], the convergence holds.
 > For this $\eta_n$,
 > $$
 > \begin{align}
-> \sum_{n=N}^{\infty}\mathbb{P}(M_n\ge\eta_n)\le C_T''2^{-N\beta}\to0\mbox{ as }N\to\infty\tag{$\theta=\frac{\beta}{2\alpha}$}
+> \sum_{n=N}^{\infty}\mathbb{P}(M_n\ge\eta_n)\le C_T''2^{-N\beta}\to0\text{ as }N\to\infty\tag{$\theta=\frac{\beta}{2\alpha}$}
 > \end{align}
 > $$
 > When $N\to\infty$, $\delta\downarrow0$. Above all, we obtain
 > $$
-> \sup_{m\ge1}\mathbb{P}_m(m^T(\mu,\delta)>\varepsilon)\to0\mbox{ as }\delta\downarrow0
+> \sup_{m\ge1}\mathbb{P}_m(m^T(\mu,\delta)>\varepsilon)\to0\text{ as }\delta\downarrow0
 > $$
 > By [[#^2783b9|the theorem]], we obtain $\mathbb{P}_m$ is a tight sequence.
 
@@ -510,14 +510,14 @@ By [[#^e19cfb|lemma]], the convergence holds.
 > For the first item, 
 > $$
 > \begin{align}
-> \mbox{item1}&\le\int_{K}|f_n(\omega)-f(\omega)|{d}\mathbb{P}_n+\int_{K^c}|f_n(\omega)-f(\omega)|{d}\mathbb{P}_n\\
+> \text{item1}&\le\int_{K}|f_n(\omega)-f(\omega)|{d}\mathbb{P}_n+\int_{K^c}|f_n(\omega)-f(\omega)|{d}\mathbb{P}_n\\
 > &\le 2M+2M\mathbb{P}_n(K^c)\le (2M+1)\varepsilon
 > \end{align}
 > $$
 > For the second item, since $\mathbb{P}_n\xrightarrow{w}\mathbb{P}$ and $f$ is bounded, continuous, 
 > $$
 > \begin{align}
-> \mbox{item2}\to0\mbox{ as }n\to\infty
+> \text{item2}\to0\text{ as }n\to\infty
 > \end{align}
 > $$
 > Hence, 

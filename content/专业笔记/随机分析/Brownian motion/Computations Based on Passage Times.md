@@ -205,15 +205,15 @@ $$
 > 1. Note that $\{M_t\le b\}=\{T_b\ge t\}$, then 
 >    $$
 >    \begin{align}
-> \mathbb{P}^0(M_t\le b)=\mathbb{P}^0(T_b\ge t)=\int_{\frac{b}{\sqrt{t}}}^{\infty}\sqrt{\frac{2}{\pi}}e^{-\frac{x^2}{2}}{d}x\Longrightarrow\mathbb{P}^0(M_t\in db)=\frac{2}{\sqrt{2\pi t}} e^{-b^2/2t} db
-> \end{align}
+>    \mathbb{P}^0(M_t\le b)=\mathbb{P}^0(T_b\ge t)=\int_{\frac{b}{\sqrt{t}}}^{\infty}\sqrt{\frac{2}{\pi}}e^{-\frac{x^2}{2}}{d}x\Longrightarrow\mathbb{P}^0(M_t\in db)=\frac{2}{\sqrt{2\pi t}} e^{-b^2/2t} db
+>    \end{align}
 >    $$
 > 2. We can calculate the distribution directly.
 >    $$
 >    \begin{align}
-> \mathbb{P}^0(|W_t|\le b)&=\mathbb{P}^0(-b\le W_t\le b)=\mathbb{P}^0(W_t\le b)-\mathbb{P}^0(W_t<-b)\\
-> &=\frac{2}{\sqrt{2\pi t}}\int_{0}^{b}e^{-\frac{x^2}{2t}}{d}x
-> \end{align}
+>    \mathbb{P}^0(|W_t|\le b)&=\mathbb{P}^0(-b\le W_t\le b)=\mathbb{P}^0(W_t\le b)-\mathbb{P}^0(W_t<-b)\\
+>    &=\frac{2}{\sqrt{2\pi t}}\int_{0}^{b}e^{-\frac{x^2}{2t}}{d}x
+>    \end{align}
 >    $$
 >    Differentiation leads to
 >    $$
@@ -222,16 +222,16 @@ $$
 > 3. We denote $X=M_t,Y=W_t$, then 
 >    $$
 >    \begin{align}
-> \mathbb{P}^0(X-Y\le b)&=\mathbb{P}^0(X\le b+Y)\\
-> &=\int_{-\infty}^{\infty}\int_{-\infty}^{b+y}\frac{2(2x-y)}{\sqrt{2\pi t^3}}\exp\left(-\frac{(2x-y)^2}{2t}\right)dxdy
-> \end{align}
+>    \mathbb{P}^0(X-Y\le b)&=\mathbb{P}^0(X\le b+Y)\\
+>    &=\int_{-\infty}^{\infty}\int_{-\infty}^{b+y}\frac{2(2x-y)}{\sqrt{2\pi t^3}}\exp\left(-\frac{(2x-y)^2}{2t}\right)dxdy
+>    \end{align}
 >    $$
->    Differentiation of $b$ leads to 
+>    Differentiation of $b$ leads to
 >    $$
 >    \begin{align}
-> \mathbb{P}^0(X-Y\in db)&=\int_{-b}^{\infty}\frac{2(2b+y)}{\sqrt{2\pi t^3}}e^{-\frac{(2b+y)^2}{2t}}{d}y{d}b=\frac{2}{\sqrt{2\pi t}}\int_{\frac{b}{\sqrt{t}}}^{\infty}ue^{-\frac{u^2}{2}}{d}u{d}b\\
-> &=\frac{2}{\sqrt{2\pi t}} e^{-b^2/2t} db
-> \end{align}
+>    \mathbb{P}^0(X-Y\in db)&=\int_{-b}^{\infty}\frac{2(2b+y)}{\sqrt{2\pi t^3}}e^{-\frac{(2b+y)^2}{2t}}{d}y{d}b=\frac{2}{\sqrt{2\pi t}}\int_{\frac{b}{\sqrt{t}}}^{\infty}ue^{-\frac{u^2}{2}}{d}u{d}b\\
+>    &=\frac{2}{\sqrt{2\pi t}} e^{-b^2/2t} db
+>    \end{align}
 >    $$
 
 > [!question]

@@ -177,7 +177,7 @@ and $\langle B\rangle_s=s$. It remains to show the path of $B_s$ is continuous.
 **Step3: Continuity of path**
 We W.T.S. $\forall\omega\in\Omega^{*}\subseteq\Omega$ with $\mathbb{P}(\Omega^*)=1$, it holds 
 $$
-\langle M\rangle_{t_1}(\omega)=\langle M\rangle_t(\omega),\mbox{ for some }0\le t_1<t\Longrightarrow M_{t_1}(\omega)=M_{t}(\omega)\tag{$*$}
+\langle M\rangle_{t_1}(\omega)=\langle M\rangle_t(\omega),\text{ for some }0\le t_1<t\Longrightarrow M_{t_1}(\omega)=M_{t}(\omega)\tag{$*$}
 $$
 By [[#^05cfb3|Exercise 4.]], we can infer $B_s=M_{T(s)}$ is continuous. If $(*)$ holds for $t_1\in\mathbb{Q}_+$, then by the continuity of $M$ and $\langle M\rangle$, $(*)$ holds without any assumption. 
 For $t_1\in\mathbb{Q}_+$, we define
@@ -185,7 +185,7 @@ $$
 \sigma=\inf\{t\ge t_1:\langle M\rangle_t>\langle M\rangle_{t_1}\}
 $$
 $$
-N_s=M_{(t_1+s)\wedge \sigma}-M_{t_1}\in\mathcal{M}^{c,loc}\mbox{ with }\mathcal{F}_{t_1+s}
+N_s=M_{(t_1+s)\wedge \sigma}-M_{t_1}\in\mathcal{M}^{c,loc}\text{ with }\mathcal{F}_{t_1+s}
 $$
 Then we have $\langle N\rangle_s=\langle M\rangle_{(t_1+s)\wedge \sigma}-\langle M\rangle_{t_1}=0$. By [[Continuous, Square-Integrable Martingales#^7ac13a|Exercise]], we have $N_s=0$ on $\Omega(t_1)\subseteq\Omega$ with $\mathbb{P}(\Omega(t_1))=1$ i.e. $\forall\omega\in\Omega(t_1)$, $(*)$ holds. Then 
 $$

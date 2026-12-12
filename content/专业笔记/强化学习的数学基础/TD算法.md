@@ -42,7 +42,7 @@ TD算法的设计本质上是，对Bellman方程使用随机近似算法求解�
 >$$
 >\textcolor{red}{v_{t+1}(s_{t})}=\textcolor{blue}{v_t(s_t)}-\alpha_t(s_t)(\textcolor{green}{v_t(s_{t})-(r_{t+1}+\gamma v_t(s_{t+1})}))
 >$$
->$\textcolor{red}{更新状态值}$，$\textcolor{blue}{当前状态值}$，$\textcolor{green}{TD误差}$。我们记
+>$\textcolor{red}{\text{更新状态值}}$，$\textcolor{blue}{\text{当前状态值}}$，$\textcolor{green}{\text{TD误差}}$。我们记
 >$$
 >\bar{v}_t\triangleq r_{t+1}+\gamma v_t(s_{t+1})
 >$$
