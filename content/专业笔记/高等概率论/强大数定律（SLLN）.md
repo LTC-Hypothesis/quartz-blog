@@ -532,7 +532,7 @@ $$
 >$$
 >\sum_{\{n:k(n)\ge m\}}\frac1{k(n)^2}\le\frac{C_\alpha}{m^2},
 >$$
->从而能使用截断方差估计；随后令 $\alpha\downarrow1$ 消除夹逼两端的误差。不能只取 $\alpha=2$，就直接把两端都写成 $\mu$。
+>从而能使用截断方差估计；随后令 $\alpha\downarrow1$ 消除夹逼两端的误差。
 
 >[!def] 尾 $\sigma$ 代数
 >设 $X_1,X_2,\cdots$ 为实值随机变量，记
@@ -932,7 +932,7 @@ $$
 **QED**
 
 >[!note] 第二种证明：随机级数方法
->回到[[#^slln-integrable|Kolmogorov 强律]]。仍取
+>回到[[#^slln-integrable|Kolmogorov 强大数定律]]。仍取
 >$$
 >Y_k=X_k\mathbb{1}_{\{|X_k|\le k\}},\quad
 >T_n=\sum_{k=1}^{n}Y_k,\quad
