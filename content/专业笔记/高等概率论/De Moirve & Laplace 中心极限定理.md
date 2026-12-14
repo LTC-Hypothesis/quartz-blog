@@ -66,9 +66,7 @@ $$
 a_n\log(1+c_n)
 =a_nc_n\frac{\log(1+c_n)}{c_n}\longrightarrow\lambda.
 $$
-$c_n=0$ 时把后面的比值定义为 $1$ 即可。这里允许 $a_n$ 为负数；相关乘积形式见[[Durrett习题3.1#^170660|习题3.1]]。
-
-由 $k^2/n\to x^2/2$，
+$c_n=0$ 时把后面的比值定义为 $1$ 即可。由 $k^2/n\to x^2/2$，
 $$
 \begin{aligned}
 \left(1-\frac{k^2}{n^2}\right)^{-n-1/2}&\to e^{x^2/2},\\
