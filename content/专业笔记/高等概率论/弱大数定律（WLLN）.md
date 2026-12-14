@@ -533,7 +533,7 @@ $$
 &\le\sum_{k=1}^n\mathbb{P}(|X_{n,k}|>b_n)\to0
 \end{aligned}
 $$
-by $(\mathrm{T1})$。这里是事件包含，不是事件相等，因为被截去的项可能相互抵消。
+由 $(\mathrm{T1})$。这里是事件包含，不是事件相等，因为被截去的项可能相互抵消。
 
 对于第二项，由于 $\overline X_{n,k}$ 是 $X_{n,k}$ 的可测函数，截断后仍然行内独立。又 $\mathbb{E}\overline S_n=a_n$，故由 Chebyshev 不等式，
 $$
