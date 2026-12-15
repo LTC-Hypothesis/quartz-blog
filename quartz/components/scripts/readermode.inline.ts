@@ -8,7 +8,9 @@ const emitReaderModeChangeEvent = (mode: "on" | "off") => {
 }
 
 document.addEventListener("nav", () => {
+  if (!document.querySelector(".reading-tools")) isReaderMode = false
   const switchReaderMode = () => {
+    if (!document.querySelector(".reading-tools")) return
     isReaderMode = !isReaderMode
     const newMode = isReaderMode ? "on" : "off"
     document.documentElement.setAttribute("reader-mode", newMode)

@@ -1,5 +1,5 @@
 import { i18n } from "../i18n"
-import { FullSlug, getFileExtension, joinSegments, pathToRoot } from "../util/path"
+import { FullSlug, simplifySlug, getFileExtension, joinSegments, pathToRoot } from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
 import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
@@ -16,9 +16,13 @@ export default (() => {
     const title =
       (fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title) + titleSuffix
     const description =
-      fileData.frontmatter?.socialDescription ??
-      fileData.frontmatter?.description ??
-      unescapeHTML(fileData.description?.trim() ?? i18n(cfg.locale).propertyDefaults.description)
+      fileData.slug === "index"
+        ? "Stochastic.Liu 的知识库，收录数学笔记、论文阅读、影视剧院与随笔杂记。"
+        : (fileData.frontmatter?.socialDescription ??
+          fileData.frontmatter?.description ??
+          unescapeHTML(
+            fileData.description?.trim() ?? i18n(cfg.locale).propertyDefaults.description,
+          ))
 
     const { css, js, additionalHead } = externalResources
 
@@ -29,7 +33,9 @@ export default (() => {
 
     // Url of current page
     const socialUrl =
-      fileData.slug === "404" ? url.toString() : joinSegments(url.toString(), fileData.slug!)
+      fileData.slug === "404"
+        ? url.toString()
+        : new URL(encodeURI(simplifySlug(fileData.slug!)), url).href
 
     const usesCustomOgImage = ctx.cfg.plugins.emitters.some(
       (e) => e.name === CustomOgImagesEmitterName,
@@ -40,7 +46,10 @@ export default (() => {
       <head>
         <title>{title}</title>
         <meta charSet="utf-8" />
-        <meta name="google-site-verification" content="4LkbxApWl4BDq9evfwUoBuWS0osEJXv7EUgZE9QkLAI" />
+        <meta
+          name="google-site-verification"
+          content="4LkbxApWl4BDq9evfwUoBuWS0osEJXv7EUgZE9QkLAI"
+        />
         {cfg.theme.cdnCaching && cfg.theme.fontOrigin === "googleFonts" && (
           <>
             <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -51,6 +60,11 @@ export default (() => {
             )}
           </>
         )}
+        <link
+          rel="stylesheet"
+          media="screen,print"
+          href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&amp;display=swap"
+        />
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -78,6 +92,7 @@ export default (() => {
         {cfg.baseUrl && (
           <>
             <meta property="twitter:domain" content={cfg.baseUrl}></meta>
+            {fileData.slug !== "404" && <link rel="canonical" href={socialUrl} />}
             <meta property="og:url" content={socialUrl}></meta>
             <meta property="twitter:url" content={socialUrl}></meta>
           </>

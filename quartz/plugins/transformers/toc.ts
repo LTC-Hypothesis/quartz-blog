@@ -1,7 +1,7 @@
 import { QuartzTransformerPlugin } from "../types"
-import { Root } from "mdast"
+import { Root } from "hast"
 import { visit } from "unist-util-visit"
-import { toString } from "mdast-util-to-string"
+import { toString } from "hast-util-to-string"
 import Slugger from "github-slugger"
 
 export interface Options {
@@ -24,29 +24,44 @@ interface TocEntry {
   slug: string // this is just the anchor (#some-slug), not the canonical slug
 }
 
-const slugAnchor = new Slugger()
 export const TableOfContents: QuartzTransformerPlugin<Partial<Options>> = (userOpts) => {
   const opts = { ...defaultOptions, ...userOpts }
   return {
     name: "TableOfContents",
-    markdownPlugins() {
+    htmlPlugins() {
       return [
         () => {
           return async (tree: Root, file) => {
             const display = file.data.frontmatter?.enableToc ?? opts.showByDefault
-            if (display) {
-              slugAnchor.reset()
+            {
+              const slugAnchor = new Slugger()
+              const used = new Set<string>()
+              visit(tree, "element", (node) => {
+                if (node.properties.id) used.add(String(node.properties.id))
+              })
               const toc: TocEntry[] = []
               let highestDepth: number = opts.maxDepth
-              visit(tree, "heading", (node) => {
-                if (node.depth <= opts.maxDepth) {
-                  const text = toString(node)
-                  highestDepth = Math.min(highestDepth, node.depth)
-                  toc.push({
-                    depth: node.depth,
-                    text,
-                    slug: slugAnchor.slug(text),
+              visit(tree, "element", (node) => {
+                if (!/^h[1-6]$/.test(node.tagName)) return
+                const depth = Number(node.tagName[1])
+                const text = toString(node).trim()
+                if (!text) return
+                let slug = slugAnchor.slug(text) || slugAnchor.slug("section")
+                while (used.has(slug) && node.properties.id !== slug)
+                  slug = slugAnchor.slug(text || "section")
+                used.add(slug)
+                // Keep author-defined block references and the human-readable heading URL.
+                if (node.properties.id && node.properties.id !== slug) {
+                  node.children.unshift({
+                    type: "element",
+                    tagName: "span",
+                    properties: { id: slug, className: ["heading-alias"] },
+                    children: [],
                   })
+                } else node.properties.id = slug
+                if (display && depth <= opts.maxDepth) {
+                  highestDepth = Math.min(highestDepth, depth)
+                  toc.push({ depth, text, slug })
                 }
               })
 

@@ -556,6 +556,13 @@ export const ObsidianFlavoredMarkdown: QuartzTransformerPlugin<Partial<Options>>
                 if (nextChild && nextChild.tagName === "p") {
                   const text = nextChild.children.at(0) as Literal
                   if (text && text.value && text.type === "text") {
+                    const prefix = text.value.match(/^\^([-_A-Za-z0-9]+)(?=\n)/)
+                    if (prefix && !node.properties.id) {
+                      node.properties.id = prefix[1]
+                      file.data.blocks![prefix[1]] = node
+                      // The following paragraph can contain Proof or other authored text.
+                      text.value = text.value.slice(prefix[0].length)
+                    }
                     const matches = text.value.match(blockReferenceRegex)
                     if (matches && matches.length >= 1) {
                       parent!.children.splice(index! + 2, 1)

@@ -108,9 +108,9 @@ async function _navigate(url: URL, isBack: boolean = false) {
   if (!isBack) {
     if (url.hash) {
       const el = document.getElementById(decodeURIComponent(url.hash.substring(1)))
-      el?.scrollIntoView()
+      el?.scrollIntoView({ behavior: "instant" })
     } else {
-      window.scrollTo({ top: 0 })
+      window.scrollTo({ top: 0, behavior: "instant" })
     }
   }
 
@@ -150,11 +150,20 @@ function createRouter() {
     window.addEventListener("click", async (event) => {
       const { url } = getOpts(event) ?? {}
       // dont hijack behaviour, just let browser act normally
-      if (!url || event.ctrlKey || event.metaKey) return
+      if (
+        !url ||
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return
       event.preventDefault()
 
       if (isSamePage(url) && url.hash) {
         const el = document.getElementById(decodeURIComponent(url.hash.substring(1)))
+        el?.dispatchEvent(new Event("reveal-note", { bubbles: true }))
         el?.scrollIntoView()
         history.pushState({}, "", url)
         return

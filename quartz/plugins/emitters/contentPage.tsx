@@ -1,4 +1,6 @@
 import path from "path"
+import { defaultProcessedContent } from "../vfile"
+import { FullSlug } from "../../util/path"
 import { QuartzEmitterPlugin } from "../types"
 import { QuartzComponentProps } from "../../components/types"
 import HeaderConstructor from "../../components/Header"
@@ -88,6 +90,18 @@ export const ContentPage: QuartzEmitterPlugin<Partial<FullPageLayout>> = (userOp
         yield processContent(ctx, tree, file.data, allFiles, opts, resources)
       }
 
+      for (const [slug, title] of Object.entries({
+        "math-index": "数学索引",
+        archive: "全部笔记",
+        cinema: "影视剧院",
+      })) {
+        if (allFiles.some((f) => f.slug === slug)) throw new Error("Reserved page slug: " + slug)
+        const [tree, file] = defaultProcessedContent({
+          slug: slug as FullSlug,
+          frontmatter: { title, tags: [] },
+        })
+        yield processContent(ctx, tree, file.data, allFiles, opts, resources)
+      }
       if (!containsIndex) {
         console.log(
           styleText(

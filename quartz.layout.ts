@@ -1,3 +1,4 @@
+import { ShelfNav, ReadingTools, Neighbours } from "./quartz/components/Notebook"
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
@@ -5,11 +6,12 @@ import * as Component from "./quartz/components"
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [],
+  afterBody: [Neighbours],
   footer: Component.Footer({
     links: {
-      GitHub: "https://github.com/jackyzha0/quartz",
-      "Discord Community": "https://discord.gg/cRFFHYye7t",
+      GitHub: "https://github.com/LTC-Hypothesis",
+      RSS: "/index.xml",
+      站点地图: "/sitemap.xml",
     },
   }),
 }
@@ -18,15 +20,17 @@ export const sharedPageComponents: SharedLayout = {
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
-      component: Component.Breadcrumbs(),
+      component: Component.Breadcrumbs({ rootName: "首页" }),
       condition: (page) => page.fileData.slug !== "index",
     }),
     Component.ArticleTitle(),
     Component.ContentMeta(),
     Component.TagList(),
+    ReadingTools,
   ],
   left: [
     Component.PageTitle(),
+    ShelfNav,
     Component.MobileOnly(Component.Spacer()),
     Component.Flex({
       components: [
@@ -49,9 +53,14 @@ export const defaultContentPageLayout: PageLayout = {
 
 // components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
+  beforeBody: [
+    Component.Breadcrumbs({ rootName: "首页" }),
+    Component.ArticleTitle(),
+    Component.ContentMeta(),
+  ],
   left: [
     Component.PageTitle(),
+    ShelfNav,
     Component.MobileOnly(Component.Spacer()),
     Component.Flex({
       components: [

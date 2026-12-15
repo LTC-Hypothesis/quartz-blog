@@ -257,12 +257,13 @@ export function renderPage(
     </div>
   )
 
+  const isShelf = ["index", "math-index", "archive", "cinema"].includes(slug)
   const lang = componentData.fileData.frontmatter?.lang ?? cfg.locale?.split("-")[0] ?? "en"
   const direction = i18n(cfg.locale).direction ?? "ltr"
   const doc = (
     <html lang={lang} dir={direction}>
       <Head {...componentData} />
-      <body data-slug={slug}>
+      <body data-slug={slug} class={isShelf ? "shelf" : undefined}>
         <div id="quartz-root" class="page">
           <Body {...componentData}>
             {LeftComponent}
@@ -274,9 +275,8 @@ export function renderPage(
                   ))}
                 </Header>
                 <div class="popover-hint">
-                  {beforeBody.map((BodyComponent) => (
-                    <BodyComponent {...componentData} />
-                  ))}
+                  {!isShelf &&
+                    beforeBody.map((BodyComponent) => <BodyComponent {...componentData} />)}
                 </div>
               </div>
               <Content {...componentData} />
@@ -287,7 +287,7 @@ export function renderPage(
                 ))}
               </div>
             </div>
-            {RightComponent}
+            {isShelf ? <></> : RightComponent}
             <Footer {...componentData} />
           </Body>
         </div>

@@ -1,3 +1,6 @@
+import { publicationDates } from "./dates"
+import { verifySite } from "./verify"
+import { prepareNotebook } from "./notebook"
 import { PerfTimer } from "../util/perf"
 import { getStaticResourcesFromPlugins } from "../plugins"
 import { ProcessedContent } from "../plugins/vfile"
@@ -13,6 +16,8 @@ export async function emitContent(ctx: BuildCtx, content: ProcessedContent[]) {
 
   log.start(`Emitting files`)
 
+  await publicationDates(ctx, content)
+  prepareNotebook(ctx, content)
   let emittedFiles = 0
   const staticResources = getStaticResourcesFromPlugins(ctx)
   await Promise.all(
@@ -46,5 +51,7 @@ export async function emitContent(ctx: BuildCtx, content: ProcessedContent[]) {
     }),
   )
 
+  if (!argv.serve && cfg.configuration.baseUrl)
+    await verifySite(argv.output, cfg.configuration.baseUrl, content)
   log.end(`Emitted ${emittedFiles} files to \`${argv.output}\` in ${perf.timeSince()}`)
 }

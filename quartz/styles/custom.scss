@@ -1,5 +1,6 @@
 @use "./base.scss";
 @use "./variables.scss" as *;
+@use "./notebook.scss";
 
 html {
   inline-size: 100%;
@@ -140,12 +141,23 @@ html {
       --callout-icon: var(--callout-icon-tip);
     }
 
-    &:is([data-callout="prop"], [data-callout="proposition"], [data-callout="cor"], [data-callout="corollary"]) {
+    &:is(
+      [data-callout="prop"],
+      [data-callout="proposition"],
+      [data-callout="cor"],
+      [data-callout="corollary"]
+    ) {
       --callout-tone: var(--callout-indigo);
       --callout-icon: var(--callout-icon-example);
     }
 
-    &:is([data-callout="success"], [data-callout="tip"], [data-callout="abstract"], [data-callout="info"], [data-callout="todo"]) {
+    &:is(
+      [data-callout="success"],
+      [data-callout="tip"],
+      [data-callout="abstract"],
+      [data-callout="info"],
+      [data-callout="todo"]
+    ) {
       --callout-tone: var(--callout-teal);
     }
 
@@ -194,7 +206,11 @@ html {
     }
 
     &:not(:has(> [data-rehype-pretty-code-title]))
-      > pre[data-language]:not([data-language="text"], [data-language="plaintext"], [data-language="mermaid"]) {
+      > pre[data-language]:not(
+        [data-language="text"],
+        [data-language="plaintext"],
+        [data-language="mermaid"]
+      ) {
       &::before {
         content: attr(data-language);
         display: block;

@@ -1,0 +1,43 @@
+// Synonyms extend search only. Never substitute terms in article text.
+const vocabulary = [
+  ["鞅", "martingale"],
+  ["局部鞅", "local martingale"],
+  ["次鞅", "submartingale", "下鞅"],
+  ["上鞅", "supermartingale"],
+  ["停时", "stopping time"],
+  ["滤过", "filtration"],
+  ["布朗运动", "brownian motion", "wiener process", "维纳过程"],
+  ["伊藤", "itô", "ito"],
+  ["伊藤公式", "itô formula", "ito formula", "change of variable formula"],
+  ["随机积分", "stochastic integral", "stochastic integration"],
+  ["条件期望", "conditional expectation"],
+  ["随机微分方程", "stochastic differential equation", "sde"],
+  ["偏微分方程", "partial differential equation", "pde"],
+  ["强大数定律", "strong law of large numbers", "slln"],
+  ["中心极限定理", "central limit theorem", "clt"],
+  ["希尔伯特", "hilbert"],
+  ["巴拿赫", "banach"],
+  ["紧算子", "compact operator"],
+  ["谱定理", "spectral theorem"],
+  ["吉尔萨诺夫", "girsanov"],
+  ["马尔可夫", "markov"],
+  ["泊松过程", "poisson process"],
+  ["一致可积", "uniform integrability", "uniformly integrable"],
+  ["贝尔曼", "bellman"],
+  ["哈密顿", "hamilton"],
+  ["弱收敛", "weak convergence"],
+  ["索伯列夫", "sobolev"],
+  ["弱导数", "weak derivative"],
+  ["最大值原理", "maximum principle"],
+  ["动态规划", "dynamic programming"],
+  ["泛函分析", "functional analysis"],
+  ["定理", "theorem"],
+  ["定义", "definition"],
+  ["引理", "lemma"],
+  ["命题", "proposition"],
+  ["推论", "corollary"],
+]
+export function queries(value: string) {
+  const q = value.trim().toLowerCase()
+  return vocabulary.find((row) => row.includes(q)) ?? [q]
+}

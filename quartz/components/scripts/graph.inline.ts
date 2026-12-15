@@ -176,6 +176,14 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
 
   // precompute style prop strings as pixi doesn't support css variables
   const cssVars = [
+    "--callout-green",
+    "--callout-gold",
+    "--callout-indigo",
+    "--callout-teal",
+    "--callout-red",
+    "--callout-violet",
+    "--callout-blue",
+    "--callout-orange",
     "--secondary",
     "--tertiary",
     "--gray",
@@ -198,6 +206,30 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     const isCurrent = d.id === slug
     if (isCurrent) {
       return computedStyleMap["--secondary"]
+    } else if (d.id.startsWith("专业笔记/")) {
+      const subject = d.id.split("/")[1]
+      const hues = [
+        "--callout-teal",
+        "--callout-indigo",
+        "--callout-gold",
+        "--callout-violet",
+        "--callout-red",
+        "--callout-orange",
+        "--callout-blue",
+        "--callout-green",
+      ] as const
+      const main = [
+        "随机分析",
+        "高等概率论",
+        "泛函分析",
+        "现代偏微分方程",
+        "现代控制原理",
+        "强化学习",
+        "随机控制",
+        "简明拓扑学",
+      ]
+      const key = main.findIndex((title) => subject.startsWith(title))
+      return computedStyleMap[hues[key < 0 ? subject.charCodeAt(0) % hues.length : key]]
     } else if (visited.has(d.id) || d.id.startsWith("tags/")) {
       return computedStyleMap["--tertiary"]
     } else {
@@ -209,7 +241,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     const numLinks = graphData.links.filter(
       (l) => l.source.id === d.id || l.target.id === d.id,
     ).length
-    return 2 + Math.sqrt(numLinks)
+    return (d.id === slug ? 5 : 2) + Math.sqrt(numLinks)
   }
 
   let hoveredNodeId: string | null = null
@@ -415,7 +447,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
         }
       })
 
-    if (isTagNode) {
+    if (isTagNode || n.id === slug) {
       gfx.stroke({ width: 2, color: computedStyleMap["--tertiary"] })
     }
 

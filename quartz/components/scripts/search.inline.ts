@@ -1,3 +1,4 @@
+import { queries } from "./vocabulary"
 import FlexSearch, { DefaultDocumentSearchResults } from "flexsearch"
 import { ContentDetails } from "../../plugins/emitters/contentIndex"
 import { registerEscapeHandler, removeAllChildren } from "./util"
@@ -133,7 +134,10 @@ function highlight(searchTerm: string, text: string, trim?: boolean) {
       // see if this tok is prefixed by any search terms
       for (const searchTok of tokenizedTerms) {
         if (tok.toLowerCase().includes(searchTok.toLowerCase())) {
-          const regex = new RegExp(searchTok.toLowerCase(), "gi")
+          const regex = new RegExp(
+            searchTok.toLowerCase().replace(/[.*+?^$()|[\]\\]/g, "\\$&"),
+            "gi",
+          )
           return tok.replace(regex, `<span class="highlight">$&</span>`)
         }
       }
@@ -150,6 +154,8 @@ function highlightHTML(searchTerm: string, el: HTMLElement) {
   const p = new DOMParser()
   const tokenizedTerms = tokenizeTerm(searchTerm)
   const html = p.parseFromString(el.innerHTML, "text/html")
+  html.querySelectorAll(".reading-tools").forEach((n) => n.remove())
+  html.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"))
 
   const createHighlightSpan = (text: string) => {
     const span = document.createElement("span")
@@ -161,7 +167,7 @@ function highlightHTML(searchTerm: string, el: HTMLElement) {
   const highlightTextNodes = (node: Node, term: string) => {
     if (node.nodeType === Node.TEXT_NODE) {
       const nodeText = node.nodeValue ?? ""
-      const regex = new RegExp(term.toLowerCase(), "gi")
+      const regex = new RegExp(term.toLowerCase().replace(/[.*+?^$()|[\]\\]/g, "\\$&"), "gi")
       const matches = nodeText.match(regex)
       if (!matches || matches.length === 0) return
       const spanContainer = document.createElement("span")
@@ -175,7 +181,7 @@ function highlightHTML(searchTerm: string, el: HTMLElement) {
       spanContainer.appendChild(document.createTextNode(nodeText.slice(lastIndex)))
       node.parentNode?.replaceChild(spanContainer, node)
     } else if (node.nodeType === Node.ELEMENT_NODE) {
-      if ((node as HTMLElement).classList.contains("highlight")) return
+      if ((node as HTMLElement).matches(".highlight, .katex, .katex-display")) return
       Array.from(node.childNodes).forEach((child) => highlightTextNodes(child, term))
     }
   }
@@ -377,8 +383,8 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
     removeAllChildren(results)
     if (finalResults.length === 0) {
       results.innerHTML = `<a class="result-card no-match">
-          <h3>No results.</h3>
-          <p>Try another search term?</p>
+          <h3>没有找到笔记</h3>
+          <p>可以尝试其他关键词。</p>
       </a>`
     } else {
       results.append(...finalResults.map(resultToHTML))
@@ -418,7 +424,7 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
   }
 
   async function displayPreview(el: HTMLElement | null) {
-    if (!searchLayout || !enablePreview || !el || !preview) return
+    if (!searchLayout || !enablePreview || !el || !el.id || !preview) return
     const slug = el.id as FullSlug
     const innerDiv = await fetchContent(slug).then((contents) =>
       contents.flatMap((el) => [...highlightHTML(currentSearchTerm, el as HTMLElement).children]),
@@ -489,8 +495,34 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
       ...getByField("content"),
       ...getByField("tags"),
     ])
-    const finalResults = [...allIds].map((id) => formatForDisplay(currentSearchTerm, id))
+    const alternatives = queries(currentSearchTerm)
+    const direct: number[] = [],
+      body: number[] = []
+    if (searchType === "basic" && currentSearchTerm.trim())
+      idDataMap.forEach((key, i) => {
+        const item = data[key]
+        if (alternatives.some((q) => item.title?.toLowerCase().includes(q))) direct.push(i)
+        else if (
+          alternatives.length > 1 &&
+          alternatives.some((q) => item.content?.toLowerCase().includes(q))
+        )
+          body.push(i)
+      })
+    const finalResults = [...new Set([...direct, ...allIds, ...body])]
+      .slice(0, numSearchResults)
+      .map((id) => formatForDisplay(currentSearchTerm, id))
+    const requested = currentSearchTerm
     await displayResults(finalResults)
+    if (requested !== currentSearchTerm || !container.classList.contains("active")) return
+    results.querySelectorAll(".index-search").forEach((el) => el.remove())
+    if (searchType === "basic" && currentSearchTerm.trim()) {
+      const atlas = document.createElement("a")
+      atlas.className = "index-search"
+      atlas.href = "/math-index?q=" + encodeURIComponent(currentSearchTerm.trim())
+      atlas.textContent = "在定义、定理和引理中检索 ↗"
+      atlas.addEventListener("click", hideSearch)
+      results.prepend(atlas)
+    }
   }
 
   document.addEventListener("keydown", shortcutHandler)

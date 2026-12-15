@@ -22,8 +22,8 @@ const darkCodeTheme = {
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "我的个人网站",
-    pageTitleSuffix: "",
+    pageTitle: "Stochastic.Liu",
+    pageTitleSuffix: " · Stochastic.Liu",
     enableSPA: true,
     enablePopovers: true,
     analytics: {
@@ -31,8 +31,10 @@ const config: QuartzConfig = {
     },
     locale: "zh-CN",
     // @ts-ignore
-    head:[`<meta name="google-site-verification" content="4LkbxApWl4BDq9evfwUoBuWS0osEJXv7EUgZE9QkLAI" />`],
-    baseUrl: "https://quartz-blog-anv.pages.dev/",
+    head: [
+      `<meta name="google-site-verification" content="4LkbxApWl4BDq9evfwUoBuWS0osEJXv7EUgZE9QkLAI" />`,
+    ],
+    baseUrl: "quartz-blog-anv.pages.dev",
     ignorePatterns: ["private", "templates", ".obsidian"],
     defaultDateType: "modified",
     theme: {
@@ -72,7 +74,7 @@ const config: QuartzConfig = {
   plugins: {
     transformers: [
       Plugin.FrontMatter(),
-      Plugin.ObsidianFlavoredMarkdown({enableInHtmlEmbed: true}),
+      Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: true }),
       // Plugin.GitHubFlavoredMarkdown(),
       Plugin.CreatedModifiedDate({
         priority: ["frontmatter", "git", "filesystem"],
@@ -84,7 +86,7 @@ const config: QuartzConfig = {
         },
         keepBackground: false,
       }),
-      Plugin.TableOfContents(),
+      Plugin.TableOfContents({ minEntries: 0 }),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
       Plugin.Description(),
       Plugin.Latex({ renderEngine: "katex" }),

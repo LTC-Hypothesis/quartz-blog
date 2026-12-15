@@ -97,6 +97,20 @@ export default ((opts?: Partial<GraphOptions>) => {
         </div>
         <div class="global-graph-outer">
           <div class="global-graph-container" data-cfg={JSON.stringify(globalGraph)}></div>
+          <div class="graph-key">
+            {Object.entries({
+              随机分析: "teal",
+              高等概率论: "indigo",
+              泛函分析: "gold",
+              偏微分方程: "violet",
+              现代控制: "red",
+              强化学习: "orange",
+              随机控制: "blue",
+              拓扑学: "green",
+            }).map(([name, hue]) => (
+              <span style={{ "--dot": "var(--callout-" + hue + ")" }}>{name}</span>
+            ))}
+          </div>
         </div>
       </div>
     )
