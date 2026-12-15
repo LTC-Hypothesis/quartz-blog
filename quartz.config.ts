@@ -1,5 +1,19 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
+import { bundledThemes } from "shiki/themes"
+
+const {
+  default: { tokenColors, ...tokyoNight },
+} = await bundledThemes["tokyo-night"]()
+const darkCodeTheme = {
+  ...tokyoNight,
+  name: "tokyo-night-notes",
+  settings: (tokenColors ?? tokyoNight.settings ?? []).map((token) =>
+    ["#51597d", "#5a638c", "#646e9c"].includes(token.settings.foreground ?? "")
+      ? { ...token, settings: { ...token.settings, foreground: "#929fc7" } }
+      : token,
+  ),
+}
 
 /**
  * Quartz 4 Configuration
@@ -31,26 +45,26 @@ const config: QuartzConfig = {
       },
       colors: {
         lightMode: {
-          light: "#faf8f8",
-          lightgray: "#e5e5e5",
-          gray: "#b8b8b8",
-          darkgray: "#4e4e4e",
-          dark: "#2b2b2b",
-          secondary: "#284b63",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#fff23688",
+          light: "#f8f9fc",
+          lightgray: "#dce2ec",
+          gray: "#667288",
+          darkgray: "#3c485d",
+          dark: "#202d43",
+          secondary: "#2b517a",
+          tertiary: "#514083",
+          highlight: "rgba(75, 104, 162, 0.13)",
+          textHighlight: "#f9dd8188",
         },
         darkMode: {
-          light: "#161618",
-          lightgray: "#393639",
-          gray: "#646464",
-          darkgray: "#d4d4d4",
-          dark: "#ebebec",
-          secondary: "#7b97aa",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#b3aa0288",
+          light: "#161b26",
+          lightgray: "#354156",
+          gray: "#a2adc1",
+          darkgray: "#d1daeb",
+          dark: "#edf2fb",
+          secondary: "#aac5f8",
+          tertiary: "#c7b6fa",
+          highlight: "rgba(139, 167, 233, 0.16)",
+          textHighlight: "#b28a4480",
         },
       },
     },
@@ -65,8 +79,8 @@ const config: QuartzConfig = {
       }),
       Plugin.SyntaxHighlighting({
         theme: {
-          light: "github-light",
-          dark: "github-dark",
+          light: "github-light-high-contrast",
+          dark: darkCodeTheme,
         },
         keepBackground: false,
       }),

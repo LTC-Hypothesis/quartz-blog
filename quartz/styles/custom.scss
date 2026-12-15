@@ -1,3 +1,294 @@
 @use "./base.scss";
+@use "./variables.scss" as *;
 
-// put your custom CSS here!
+html {
+  inline-size: 100%;
+}
+
+:root {
+  --reading-panel: #fff;
+  --code-surface: #f3f4fa;
+  --code-header: #e9edf6;
+  --inline-code: #513b79;
+  --callout-blue: #2d5b86;
+  --callout-green: #2f6a35;
+  --callout-red: #a1273e;
+  --callout-gold: #775900;
+  --callout-indigo: #354cb0;
+  --callout-teal: #19656a;
+  --callout-orange: #8f471d;
+  --callout-violet: #6a448d;
+  --callout-muted: #54647b;
+  --reading-top: clamp(2.75rem, 4.2vw, 4rem);
+}
+
+:root[saved-theme="dark"] {
+  --reading-panel: #1d2534;
+  --code-surface: #1a1b26;
+  --code-header: #252b3d;
+  --inline-code: #d0baf9;
+  --callout-blue: #9bc5fa;
+  --callout-green: #a7d995;
+  --callout-red: #ff9cae;
+  --callout-gold: #efcf83;
+  --callout-indigo: #adbbff;
+  --callout-teal: #83d9d0;
+  --callout-orange: #ffba91;
+  --callout-violet: #d9b7f6;
+  --callout-muted: #b0bed5;
+}
+
+.page > #quartz-body {
+  .center {
+    min-inline-size: 0;
+    inline-size: 100%;
+  }
+
+  .article-title {
+    margin-block: 0.55rem 0.65rem;
+    font-size: clamp(1.85rem, 1.28rem + 1.7vw, 2.65rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  @media all and not ($mobile) {
+    .sidebar.left,
+    .page-header {
+      padding-block-start: var(--reading-top);
+    }
+
+    .page-header {
+      margin-block-start: 0;
+    }
+  }
+
+  @media all and ($desktop) {
+    .sidebar.right {
+      padding-block-start: var(--reading-top);
+    }
+  }
+
+  @media all and ($mobile) {
+    grid-template-columns: minmax(0, 1fr);
+
+    .sidebar.left {
+      padding-block-start: 1.15rem;
+      column-gap: 0.4rem;
+
+      .page-title {
+        font-size: clamp(1rem, 5vw, 1.45rem);
+        line-height: 1.2;
+      }
+    }
+  }
+}
+
+.page article {
+  > h1 {
+    font-size: clamp(1.45rem, 1.25rem + 0.7vw, 1.95rem);
+    padding-block-end: 0.4rem;
+    border-block-end: 1px solid var(--lightgray);
+  }
+
+  :is(h1, h2, h3, h4, h5, h6):focus-within > a[role="anchor"] {
+    opacity: 1;
+  }
+
+  :is(li, p) {
+    line-height: 1.65;
+  }
+
+  .katex-display {
+    display: block;
+    max-inline-size: 100%;
+    padding-block: 0.18rem 0.4rem;
+    scrollbar-width: thin;
+
+    > .katex {
+      min-inline-size: max-content;
+    }
+  }
+
+  .callout[data-callout] {
+    --callout-tone: var(--callout-blue);
+    --color: var(--callout-tone);
+    --border: color-mix(in srgb, var(--callout-tone) 23%, var(--reading-panel));
+    --bg: color-mix(in srgb, var(--callout-tone) 8%, var(--reading-panel));
+    border-inline-start: 3px solid var(--callout-tone);
+    border-radius: 10px;
+    margin-block: 1.15rem;
+    padding-inline: clamp(0.8rem, 2vw, 1.15rem);
+
+    > .callout-title {
+      gap: 0.55rem;
+      padding-block: 0.8rem 0.65rem;
+    }
+
+    // Keep the mathematical callout hues from the author's Obsidian snippet.
+    &:is([data-callout="def"], [data-callout="definition"]) {
+      --callout-tone: var(--callout-green);
+      --callout-icon: var(--callout-icon-info);
+    }
+
+    &:is([data-callout="thm"], [data-callout="theorem"]) {
+      --callout-tone: var(--callout-red);
+      --callout-icon: var(--callout-icon-abstract);
+    }
+
+    &:is([data-callout="lem"], [data-callout="lemma"]) {
+      --callout-tone: var(--callout-gold);
+      --callout-icon: var(--callout-icon-tip);
+    }
+
+    &:is([data-callout="prop"], [data-callout="proposition"], [data-callout="cor"], [data-callout="corollary"]) {
+      --callout-tone: var(--callout-indigo);
+      --callout-icon: var(--callout-icon-example);
+    }
+
+    &:is([data-callout="success"], [data-callout="tip"], [data-callout="abstract"], [data-callout="info"], [data-callout="todo"]) {
+      --callout-tone: var(--callout-teal);
+    }
+
+    &:is([data-callout="question"], [data-callout="warning"]) {
+      --callout-tone: var(--callout-orange);
+    }
+
+    &:is([data-callout="danger"], [data-callout="failure"], [data-callout="bug"]) {
+      --callout-tone: var(--callout-red);
+    }
+
+    &[data-callout="example"] {
+      --callout-tone: var(--callout-violet);
+    }
+
+    &:is([data-callout="remark"], [data-callout="proof"], [data-callout="quote"]) {
+      --callout-tone: var(--callout-muted);
+    }
+  }
+
+  :not(pre) > code:not([data-theme]) {
+    color: var(--inline-code);
+    background-color: var(--code-header);
+    padding: 0.1em 0.32em;
+  }
+
+  figure[data-rehype-pretty-code-figure] {
+    margin-block: 1.15rem;
+
+    > [data-rehype-pretty-code-title] {
+      inline-size: auto;
+      margin: 0;
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px 10px 0 0;
+      background: var(--code-header);
+    }
+
+    > pre {
+      margin: 0;
+    }
+
+    &:has(> [data-rehype-pretty-code-title]) > pre {
+      border-block-start: 0;
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+
+    &:not(:has(> [data-rehype-pretty-code-title]))
+      > pre[data-language]:not([data-language="text"], [data-language="plaintext"], [data-language="mermaid"]) {
+      &::before {
+        content: attr(data-language);
+        display: block;
+        padding: 0.5rem 3rem 0.5rem 0.85rem;
+        background: var(--code-header);
+        border-block-end: 1px solid var(--lightgray);
+        color: var(--darkgray);
+        font-size: 0.78rem;
+        line-height: 1.2rem;
+      }
+
+      > .clipboard-button {
+        opacity: 1;
+      }
+    }
+  }
+
+  pre:not(:has(> code.mermaid), [data-language="mermaid"]) {
+    overflow: hidden;
+    border-radius: 10px;
+    padding: 0;
+    background: var(--code-surface);
+
+    > code {
+      padding: 0.7rem 0.8rem;
+      line-height: 1.6;
+      scrollbar-width: thin;
+    }
+  }
+
+  pre > .clipboard-button {
+    inset-block-start: 0.24rem;
+    inset-inline-end: 0.35rem;
+    margin: 0;
+    border-color: var(--lightgray);
+    border-radius: 6px;
+    color: var(--darkgray);
+    background: var(--reading-panel);
+
+    > svg {
+      fill: currentColor;
+      filter: none;
+    }
+
+    &:focus-visible {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      opacity: 1;
+    }
+  }
+}
+
+.sidebar {
+  .search > .search-button,
+  .graph > .graph-outer {
+    border-radius: 10px;
+    background-color: var(--reading-panel);
+  }
+
+  .explorer-content li > a,
+  .toc-content.overflow > li > a {
+    display: block;
+    padding: 0.16rem 0.4rem;
+    color: var(--darkgray);
+    opacity: 1;
+    border-radius: 6px;
+    line-height: 1.4;
+
+    &:hover {
+      color: var(--tertiary);
+      background-color: var(--highlight);
+    }
+
+    &:is(.active, .in-view) {
+      color: var(--secondary);
+      opacity: 1;
+      background-color: var(--highlight);
+    }
+  }
+
+  .toc-content.overflow.gradient-active {
+    mask-image: none;
+  }
+}
+
+#quartz-body :is(a, button):focus-visible {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
