@@ -1,3 +1,4 @@
+import { cinemaSections } from "../../util/cinema"
 import { QuartzEmitterPlugin } from "../types"
 import { QuartzComponentProps } from "../../components/types"
 import HeaderConstructor from "../../components/Header"
@@ -66,12 +67,15 @@ function computeFolderInfo(
 ): Record<SimpleSlug, ProcessedContent> {
   // Create default folder descriptions
   const folderInfo: Record<SimpleSlug, ProcessedContent> = Object.fromEntries(
-    [...folders].map((folder) => [
+    [...folders].map((folder: string) => [
       folder,
       defaultProcessedContent({
         slug: joinSegments(folder, "index") as FullSlug,
         frontmatter: {
-          title: folder.split("/").at(-1)!.replaceAll("-", " "),
+          title:
+            folder === "movie" || folder === "teleplay"
+              ? cinemaSections[folder] + " · 影视剧院"
+              : folder.split("/").at(-1)!.replaceAll("-", " "),
           tags: [],
         },
       }),

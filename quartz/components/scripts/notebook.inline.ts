@@ -1,3 +1,4 @@
+import { browseFilms } from "./cinema"
 import { queries } from "./vocabulary"
 
 function browseIndex(root: HTMLElement, signal: AbortSignal) {
@@ -548,6 +549,8 @@ document.addEventListener("nav", () => {
   const controller = new AbortController()
   const root = document.getElementById("term-browser")
   if (root) browseIndex(root, controller.signal)
+  const cinema = document.getElementById("film-browser")
+  if (cinema) browseFilms(cinema, controller.signal)
   const article = document.querySelector<HTMLElement>(".center > article")
   const tools = document.querySelector<HTMLElement>(".reading-tools")
   if (article && tools) connectReading(article, tools, controller.signal)

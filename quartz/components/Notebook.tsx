@@ -1,4 +1,5 @@
 import type { QuartzComponent, QuartzComponentProps as Props } from "./types"
+import { isFilm } from "../util/cinema"
 import { byTitle, isNote, subjectOf } from "./Library"
 // @ts-ignore
 import script from "./scripts/notebook.inline"
@@ -32,6 +33,7 @@ export const Neighbours: QuartzComponent = ({ allFiles, fileData }: Props) => {
     .sort(byTitle)
   const i = notes.findIndex((f) => f.slug === fileData.slug)
   if (i < 0) return null
+  const unit = isFilm(fileData.slug!) ? "部" : "篇"
   const related = allFiles
     .filter((f) => isNote(f) && fileData.links?.some((slug) => String(slug) === f.slug))
     .slice(0, 5)
@@ -49,7 +51,7 @@ export const Neighbours: QuartzComponent = ({ allFiles, fileData }: Props) => {
         {[notes[i - 1], notes[i + 1]].map((f, j) =>
           f ? (
             <a href={"/" + f.slug}>
-              <small>{j ? "下一篇 →" : "← 上一篇"}</small>
+              <small>{j ? "下一" + unit + " →" : "← 上一" + unit}</small>
               {f.frontmatter!.title}
             </a>
           ) : (

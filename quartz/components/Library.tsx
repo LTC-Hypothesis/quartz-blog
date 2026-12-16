@@ -214,7 +214,9 @@ export function Home({ allFiles, tree, fileData }: Props) {
                 <path d={path} />
               </svg>
               <span>{name}</span>
-              <small>{count} 篇</small>
+              <small>
+                {count} {key === "cinema" ? "部" : "篇"}
+              </small>
             </>
           )
           return count ? <a href={href}>{card}</a> : <div>{card}</div>
@@ -321,16 +323,13 @@ function snippet(text: string, limit: number) {
 
 export function Library({ allFiles, fileData }: Props) {
   const slug = fileData.slug!
-  let notes = ordered(allFiles)
-  if (slug === "cinema") notes = notes.filter((n) => category(n) === "cinema")
+  const notes = ordered(allFiles)
   const math = slug === "math-index"
   const subjects = [...new Set(notes.filter((n) => n.terms?.length).map(subjectOf))].sort()
   const terms = notes.flatMap((note) => (note.terms ?? []).map((term) => ({ ...term, note })))
   return (
     <main class="library">
-      <div class="eyebrow">
-        {math ? "Mathematical index" : slug === "cinema" ? "Film & Television" : "Archive"}
-      </div>
+      <div class="eyebrow">{math ? "Mathematical index" : "Archive"}</div>
       <h1>{fileData.frontmatter!.title}</h1>
       {math ? (
         <section id="term-browser">
@@ -380,14 +379,7 @@ export function Library({ allFiles, fileData }: Props) {
         </section>
       ) : (
         <>
-          <p>
-            {notes.length} 篇
-            {slug === "cinema" && (
-              <span>
-                　<a href="/movie/">电影</a>　<a href="/teleplay/">电视剧</a>
-              </span>
-            )}
-          </p>
+          <p>{notes.length} 篇</p>
           <Rows files={notes} />
         </>
       )}

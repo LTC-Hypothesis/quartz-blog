@@ -1,3 +1,5 @@
+import { Cinema, FilmPage } from "../Cinema"
+import { isFilm } from "../../util/cinema"
 import { Library, Home } from "../Library"
 import { ComponentChildren } from "preact"
 import { htmlToJsx } from "../../util/jsx"
@@ -5,7 +7,9 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 
 const Content: QuartzComponent = (props: QuartzComponentProps) => {
   const { fileData, tree } = props
-  if (["archive", "cinema", "math-index"].includes(fileData.slug!)) return <Library {...props} />
+  if (fileData.slug === "cinema") return <Cinema {...props} />
+  if (isFilm(fileData.slug!)) return <FilmPage {...props} />
+  if (["archive", "math-index"].includes(fileData.slug!)) return <Library {...props} />
   if (fileData.slug === "index") return <Home {...props} />
   const content = htmlToJsx(fileData.filePath!, tree) as ComponentChildren
   const classes: string[] = fileData.frontmatter?.cssclasses ?? []

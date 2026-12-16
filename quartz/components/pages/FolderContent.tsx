@@ -1,3 +1,5 @@
+import { Cinema } from "../Cinema"
+import { isCinemaFolder } from "../../util/cinema"
 import { Subject } from "../Library"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
 
@@ -31,6 +33,7 @@ export default ((opts?: Partial<FolderContentOptions>) => {
   const FolderContent: QuartzComponent = (props: QuartzComponentProps) => {
     const { tree, fileData, allFiles, cfg } = props
 
+    if (isCinemaFolder(fileData.slug!)) return <Cinema {...props} />
     const trie = (props.ctx.trie ??= trieFromAllFiles(allFiles))
     const folder = trie.findNode(fileData.slug!.split("/"))
     if (!folder) {

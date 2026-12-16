@@ -1,3 +1,4 @@
+import { isCinemaFolder, isFilm } from "../util/cinema"
 import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import HeaderConstructor from "./Header"
@@ -257,7 +258,10 @@ export function renderPage(
     </div>
   )
 
-  const isShelf = ["index", "math-index", "archive", "cinema"].includes(slug)
+  const isShelf =
+    ["index", "math-index", "archive", "cinema"].includes(slug) ||
+    isCinemaFolder(slug) ||
+    isFilm(slug)
   const lang = componentData.fileData.frontmatter?.lang ?? cfg.locale?.split("-")[0] ?? "en"
   const direction = i18n(cfg.locale).direction ?? "ltr"
   const doc = (

@@ -1,6 +1,7 @@
 import { Root as HTMLRoot } from "hast"
 import { toString } from "hast-util-to-string"
 import { QuartzTransformerPlugin } from "../types"
+import { filmInfo, isFilm } from "../../util/cinema"
 import { escapeHTML } from "../../util/escape"
 
 export interface Options {
@@ -30,6 +31,13 @@ export const Description: QuartzTransformerPlugin<Partial<Options>> = (userOpts)
           return async (tree: HTMLRoot, file) => {
             let frontMatterDescription = file.data.frontmatter?.description
             let text = escapeHTML(toString(tree))
+            if (file.data.slug && isFilm(file.data.slug)) {
+              const film = filmInfo(file.data)
+              frontMatterDescription ||= film.synopsis
+                ? escapeHTML(film.synopsis.slice(0, opts.maxDescriptionLength))
+                : undefined
+              text = escapeHTML(film.keywords + " " + film.synopsis) + " " + text
+            }
 
             if (opts.replaceExternalLinks) {
               frontMatterDescription = frontMatterDescription?.replace(
