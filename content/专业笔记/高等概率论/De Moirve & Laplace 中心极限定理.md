@@ -55,7 +55,7 @@ $$
 \left(1-\frac kn\right)^k.
 \end{aligned}
 $$
-这里 $k$ 随 $n$ 变化，并且始终取整数。不能对任意实数 $x$ 直接令 $k=x\sqrt{n/2}$。
+这里 $k$ 随 $n$ 变化，并且始终取整数。
 
 回顾一个常用极限：若 $c_n\to0$，$a_nc_n\to\lambda$，则
 $$
