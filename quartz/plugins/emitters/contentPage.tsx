@@ -94,11 +94,18 @@ export const ContentPage: QuartzEmitterPlugin<Partial<FullPageLayout>> = (userOp
         "math-index": "数学索引",
         archive: "全部笔记",
         cinema: "影视剧院",
+        materials: "课程资料",
       })) {
         if (allFiles.some((f) => f.slug === slug)) throw new Error("Reserved page slug: " + slug)
         const [tree, file] = defaultProcessedContent({
           slug: slug as FullSlug,
-          frontmatter: { title, tags: [] },
+          frontmatter: {
+            title,
+            tags: [],
+            ...(slug === "materials" && {
+              description: "个人资源站的课程资料，按科目整理习题解答与复习大纲。",
+            }),
+          },
         })
         yield processContent(ctx, tree, file.data, allFiles, opts, resources)
       }

@@ -1,3 +1,4 @@
+import { CourseMaterials } from "../CourseMaterials"
 import { Cinema, FilmPage } from "../Cinema"
 import { isFilm } from "../../util/cinema"
 import { Library, Home } from "../Library"
@@ -7,6 +8,7 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 
 const Content: QuartzComponent = (props: QuartzComponentProps) => {
   const { fileData, tree } = props
+  if (fileData.slug === "materials") return <CourseMaterials />
   if (fileData.slug === "cinema") return <Cinema {...props} />
   if (isFilm(fileData.slug!)) return <FilmPage {...props} />
   if (["archive", "math-index"].includes(fileData.slug!)) return <Library {...props} />

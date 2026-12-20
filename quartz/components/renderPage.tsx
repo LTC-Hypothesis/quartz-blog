@@ -259,7 +259,7 @@ export function renderPage(
   )
 
   const isShelf =
-    ["index", "math-index", "archive", "cinema"].includes(slug) ||
+    ["index", "math-index", "archive", "cinema", "materials"].includes(slug) ||
     isCinemaFolder(slug) ||
     isFilm(slug)
   const lang = componentData.fileData.frontmatter?.lang ?? cfg.locale?.split("-")[0] ?? "en"

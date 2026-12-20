@@ -16,6 +16,11 @@ export const ShelfNav: QuartzComponent = ({ fileData }: Props) => {
       <a href="/archive" aria-current={slug === "archive" ? "page" : undefined}>
         全部笔记
       </a>
+      {(home || slug === "materials") && (
+        <a href="/materials" aria-current={slug === "materials" ? "page" : undefined}>
+          课程资料
+        </a>
+      )}
       {home && (
         <a class="profile" href="https://github.com/LTC-Hypothesis">
           GitHub ↗

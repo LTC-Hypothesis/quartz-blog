@@ -551,6 +551,21 @@ document.addEventListener("nav", () => {
   if (root) browseIndex(root, controller.signal)
   const cinema = document.getElementById("film-browser")
   if (cinema) browseFilms(cinema, controller.signal)
+  const materials = document.querySelector(".course-materials")
+  if (materials) {
+    for (const item of materials.querySelectorAll(".material-item")) {
+      const preview = item.querySelector("dialog")!
+      const trigger = item.querySelector<HTMLButtonElement>("[aria-haspopup=dialog]")!
+      trigger.addEventListener("click", () => preview.showModal(), { signal: controller.signal })
+      preview.addEventListener(
+        "click",
+        (e) => {
+          if (e.target === preview) preview.close()
+        },
+        { signal: controller.signal },
+      )
+    }
+  }
   const article = document.querySelector<HTMLElement>(".center > article")
   const tools = document.querySelector<HTMLElement>(".reading-tools")
   if (article && tools) connectReading(article, tools, controller.signal)
