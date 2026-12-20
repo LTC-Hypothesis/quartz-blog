@@ -208,9 +208,9 @@ $T^{-1}$线性。由开映射定理，存在$C>0$使得
 $$
 B_Y(0,1)\subseteq T(B_X(0,C))
 $$
-任取$y\in Y$，因为$y/\|y\|\in B_Y(0,1)$且原像唯一，
+任取$y\in Y$，因为$y/2\|y\|\in B_Y(0,1)$且原像唯一，
 $$
-\left\|T^{-1}\left(\frac {y}{\|y\|}\right)\right\|<C
+\left\|T^{-1}\left(\frac {y}{2\|y\|}\right)\right\|<C
 \Longrightarrow\|T^{-1}y\|<C\|y\|
 $$
 所以$T^{-1}$有界。
