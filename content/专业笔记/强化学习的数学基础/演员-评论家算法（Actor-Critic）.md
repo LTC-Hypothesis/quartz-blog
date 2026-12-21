@@ -91,4 +91,9 @@ $$
 >$$
 >q_\pi(s_t, a_t) - v_\pi(s_t) = \mathbb{E}\left[ R_{t+1} + \gamma v_\pi(S_{t+1}) - v_\pi(S_t) \mid S_t = s_t, A_t = a_t \right]
 >$$
->c
+>因此
+>$$
+>\delta_t(s_t,a_t)\approx r_{t+1}+\gamma v_t(s_{t+1})-v_t(s_t)
+>$$
+>![[Pasted image 20261221154122.png]]
+
