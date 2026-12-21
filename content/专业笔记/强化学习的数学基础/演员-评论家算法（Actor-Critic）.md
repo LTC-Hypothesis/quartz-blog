@@ -38,7 +38,7 @@ $$
 >[!proposition] 最优基准函数
 >在蒙特卡洛策略梯度和QAC算法中，我们选取的基准函数为$b=0$，但这不是一个最好的，针对策略梯度算法，最优的基准函数为
 >$$
->b^*(s)\triangleq\frac{\mathbb{E}_{A\sim\pi}\left[\|\nabla_\pi\ln\pi(A|S,\theta_t)\|^2q_\pi(S,A)\right]}{\mathbb{E}_{A\sim\pi}[\|\nabla_\pi\ln\pi(A|S,\theta_t)\|^2]},\forall s\in\mathcal{S} 
+>b^*(s)\triangleq\frac{\mathbb{E}_{A\sim\pi}\left[\|\nabla_\pi\ln\pi(A|S,\theta_t)\|^2q_\pi(s,A)\right]}{\mathbb{E}_{A\sim\pi}[\|\nabla_\pi\ln\pi(A|S,\theta_t)\|^2]},\forall s\in\mathcal{S} 
 >$$
 
 **Proof**
@@ -47,8 +47,48 @@ $$
 $$
 \begin{aligned}
 \text{tr}[\text{Var}(X)]=&\text{tr}\mathbb{E}[(X-\bar{x})(X-\bar{x})^\top]\\
-=&
+=&\mathbb{E}[X^\top X]-\bar{x}^\top \bar{x}
 \end{aligned}
+$$
+将$X$代入上式得到
+$$
+\mathbb{E}[X^\top X]=\mathbb{E}\left[\|\nabla_\theta\ln\pi(A|S,\theta_t)\|^2(q_\pi(S,A)-b(S))^2\right]
+$$
+目标函数达到最优的必要条件为$\nabla_b\mathbb{E}[X^\top X]=0$，于是得到
+$$
+\nabla_b\mathbb{E}[X^\top X]=-2\mathbb{E}\left[\|\nabla_\theta\ln\pi(A|S,\theta_t)\|^2(q_\pi(S,A)-b(S))\right]=0
+$$
+展开计算得到
+$$
+b^*(s)=\frac{\mathbb{E}_{A\sim\pi}\left[\|\nabla_\pi\ln\pi(A|S,\theta_t)\|^2q_\pi(s,A)\right]}{\mathbb{E}_{A\sim\pi}[\|\nabla_\pi\ln\pi(A|S,\theta_t)\|^2]}
 $$
 
 **QED**
+
+>[!warning] 
+>虽然基准函数$b^*$是最优的，但是过于复杂无法直接使用，一般使用相对次优的函数，考虑将权重项$\mathbb{E}_{A\sim\pi}[\|\nabla_\pi\ln\pi(A|S,\theta_t)\|^2]$去掉，从而得到
+>$$
+>b^\dagger(s)=\mathbb{E}_{A\sim\pi}[q_\pi(s,A)]=v_\pi(s) 
+>$$
+>这正好就是状态值。
+
+>[!note] 优势演员-评论家算法
+>该算法在QAC上的基础上加上了基准函数，并且使用TD算法来估计动作值和状态值。取基准函数为$b(s)=v_\pi(s)$，策略梯度算法变为
+>$$
+>\begin{aligned}
+>\theta_{t+1}&=\theta_t+\alpha\mathbb{E}\left[\nabla_\theta\ln\pi(A|S,\theta_t)(q_\pi(S,A)-v_\pi(S))\right]\\
+>&:=\theta_t+\alpha\mathbb{E}\left[\nabla_\theta\ln\pi(A|S,\theta_t)\delta_\pi(S,A)\right]
+>\end{aligned}
+>$$
+>我们称$\delta_\pi(S,A)$为优势函数。将上式换成随机梯度，
+>$$
+>\begin{aligned}
+>\theta_{t+1}&=\theta_t+\alpha\mathbb{E}\left[\nabla_\theta\ln\pi(a_t|s_t,\theta_t)(q_\pi(s_t,a_t)-v_t(s_t))\right]\\
+>&:=\theta_t+\alpha\mathbb{E}\left[\nabla_\theta\ln\pi(a_t|s_t,\theta_t)\delta_\pi(s_t,a_t)\right]
+>\end{aligned}
+>$$
+>我们使用TD算法来近似$\delta_t(s_t,a_t)$，由于
+>$$
+>q_\pi(s_t, a_t) - v_\pi(s_t) = \mathbb{E}\left[ R_{t+1} + \gamma v_\pi(S_{t+1}) - v_\pi(S_t) \mid S_t = s_t, A_t = a_t \right]
+>$$
+>c
