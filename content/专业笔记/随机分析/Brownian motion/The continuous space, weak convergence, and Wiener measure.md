@@ -60,7 +60,7 @@ Suppose $\{\mu\}_{k=1}^{\infty}$ are Cauchy sequence
 > [!def] Relatively compact/Tightness for stochastic process
 > If $\{X_\alpha\}_{\alpha\in\Lambda}$ is a family of random variables, each one defined on a probability space $(\Omega_\alpha,\mathcal{F}_\alpha,\mathbb{P}_\alpha)$ and taking values in $S$, we say that this family is relatively compact or tight if the family of induced measures $\{\mathbb{P}_\alpha X^{-1}_\alpha\}$ has the appropriate property.
 
-> [!thm] Prohorov
+> [!thm] Prokhorov
 > Let $\mathscr{P}$ be a family of probability measures on a complete, separable metric space $S$. This family is relatively compact if and only if it is tight.
 
 ^07a931
