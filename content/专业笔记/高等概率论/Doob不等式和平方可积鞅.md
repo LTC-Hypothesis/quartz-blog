@@ -270,11 +270,14 @@ $$
 &=A_k-A_{k-1}\ge0.
 \end{aligned}
 $$
-故 $\{X_n^2\}$ 是下鞅。将 $A_k-A_{k-1}$ 移到左边，得 $M_k=X_k^2-A_k$ 满足 $\mathbb{E}[M_k\mid\mathscr{F}_{k-1}]=M_{k-1}$。又 $A_k$ 关于 $\mathscr{F}_{k-1}$ 可测，故 $\{A_k\}$ 可料。这就是[[The Doob-Meyer Decomposition|离散时间的 Doob 分解]]。
-
-特别地，$\mathbb{E}X_n^2=\mathbb{E}A_n$。在[[离散鞅|简单对称随机游走]]中，$(S_k-S_{k-1})^2=1$，故 $A_n=n$，所得的鞅正是 $S_n^2-n$。
+故 $\{X_n^2\}$ 是下鞅。将 $A_k-A_{k-1}$ 移到左边，得 $M_k=X_k^2-A_k$ 满足 $\mathbb{E}[M_k\mid\mathscr{F}_{k-1}]=M_{k-1}$。又 $A_k$ 关于 $\mathscr{F}_{k-1}$ 可测，故 $\{A_k\}$ 可料。这就是[[The Doob-Meyer Decomposition|离散时间的 Doob 分解]]。特别地，$\mathbb{E}X_n^2=\mathbb{E}A_n$。
 
 **QED**
+
+>[!warning] 
+>在[[离散鞅|简单对称随机游走]]中，$(S_k-S_{k-1})^2=1$，故 $A_n=n$，所得的鞅正是 $S_n^2-n$。
+>
+>在[[Continuous-Time Martingales#^1dd541|泊松过程]]中 $N_t-\lambda t$ 为鞅。
 
 >[!thm] 平方可积鞅的极大值估计
 >仍设 $X_0=0$，$X_n^2=M_n+A_n$ 如上。令 $A_\infty=\lim_{n\to\infty}A_n$，则
