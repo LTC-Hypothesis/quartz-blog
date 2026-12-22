@@ -36,23 +36,12 @@ $$
 $$
 N=\inf\{m\ge1:X_m\ge\lambda\}\wedge n,\qquad A=\{\overline X_n\ge\lambda\}.
 $$
-在 $A$ 上，$X_N\ge\lambda$。注意到 $X_n$ 可以小于 $\lambda$。
-
-![[Doob极大不等式的首次到达.png]]
-
-对 $1\le k\le n$，
-$$
-A\cap\{N=k\}
-=\{X_1<\lambda,\ldots,X_{k-1}<\lambda,X_k\ge\lambda\}\in\mathscr{F}_k.
-$$
-这里 $k=n$ 时也要与 $A$ 取交，因为前 $n$ 步一次也没有到达 $\lambda$ 时，同样有 $N=n$。由下鞅的性质，$\mathbb{E}[X_n\mid\mathscr{F}_k]\ge X_k$，于是
+在 $A$ 上，$X_N\ge\lambda$，且$N\le n$。由[[#^bounded-submartingale-stop|下鞅的有界停时估计]]，于是
 $$
 \begin{aligned}
 \lambda\mathbb{P}(A)
 &\le\mathbb{E}[X_N\mathbb{1}_A]
-=\sum_{k=1}^n\mathbb{E}[X_k\mathbb{1}_{A\cap\{N=k\}}]\\
-&\le\sum_{k=1}^n\mathbb{E}[X_n\mathbb{1}_{A\cap\{N=k\}}]
-=\mathbb{E}[X_n\mathbb{1}_A]\le\mathbb{E}X_n^+.
+\le\mathbb{E}[X_n\mathbb{1}_A]\le\mathbb{E}X_n^+.
 \end{aligned}
 $$
 
@@ -96,7 +85,7 @@ $$
 \lambda\mathbb{P}(\overline X_n\wedge M\ge\lambda)
 \le\mathbb{E}\!\left[X_n^+\mathbb{1}_{\{\overline X_n\wedge M\ge\lambda\}}\right].
 $$
-注意这里只对 $\overline X_n$ 作截断，右边仍是 $X_n^+$。由[[Fubini定理及其应用#^f5a22d|$p$ 阶矩的尾积分公式]]及 Fubini 定理，
+注意这里只对 $\overline X_n$ 作截断，右边仍是 $X_n^+$。由[[Fubini定理及其应用#^f5a22d|p-阶矩的尾积分公式]]及 Fubini 定理，
 $$
 \begin{aligned}
 \mathbb{E}[(\overline X_n\wedge M)^p]
@@ -115,7 +104,7 @@ $$
 \left(\mathbb{E}[(\overline X_n\wedge M)^p]\right)^{(p-1)/p}.
 \end{aligned}
 $$
-由于 $\overline X_n\wedge M\le M$，左边有限。若左边为 $0$ 则显然，否则两边同除以 $\left(\mathbb{E}[(\overline X_n\wedge M)^p]\right)^{(p-1)/p}$，得
+由于 $\overline X_n\wedge M\le M$，左边有限。两边同除以 $\left(\mathbb{E}[(\overline X_n\wedge M)^p]\right)^{(p-1)/p}$，得
 $$
 \left(\mathbb{E}[(\overline X_n\wedge M)^p]\right)^{1/p}
 \le\frac{p}{p-1}\left(\mathbb{E}(X_n^+)^p\right)^{1/p}.
@@ -139,11 +128,11 @@ $$
 \mathbb{E}[|Y_{n+1}|\mid\mathscr{F}_n]\ge
 \left|\mathbb{E}[Y_{n+1}\mid\mathscr{F}_n]\right|=|Y_n|.
 $$
-故 $\{|Y_n|\}$ 是非负下鞅，在上面的不等式中取 $X_n=|Y_n|$ 即可。若从 $0$ 开始编号，把最大值也从 $0$ 取起，结论同样成立。
+故 $\{|Y_n|\}$ 是非负下鞅，在上面的不等式中取 $X_n=|Y_n|$ 即可。
 
 **QED**
 
->[!example] 为什么 $p=1$ 时不成立
+>[!example] 为什么 $p=1$ 时不存在Doob不等式
 >取 $\xi_1,\xi_2,\ldots$ 独立同分布，$\mathbb{P}(\xi_i=1)=\mathbb{P}(\xi_i=-1)=1/2$。从 $1$ 出发，走到 $0$ 时停下，即
 >$$
 >\begin{gathered}
@@ -160,7 +149,7 @@ $$
 由[[离散鞅#^stopped-martingale|停止定理]]知 $\{X_n\}$ 是非负鞅，故 $\mathbb{E}|X_n|=\mathbb{E}X_n=\mathbb{E}S_0=1$。对整数 $k\ge2$，将起点 $1$ 平移到原点，两堵吸收壁就变为 $-1$ 和 $k-1$。在[[鞅的例子#^two-barriers|双吸收壁]]中取 $a=1,b=k-1$，得
 $$
 \mathbb{P}\!\left(\max_{0\le m\le n}X_m\ge k\right)
-\uparrow\mathbb{P}\!\left(\sup_{m\ge0}X_m\ge k\right)=\frac1k.
+\uparrow\mathbb{P}\!\left(\sup_{m\ge0}X_m\ge k\right)=\frac1k,\text{ as }n\to\infty.
 $$
 这里 $1/k$ 是在到达 $0$ 以前先到达 $k$ 的概率。$k=1$ 时由 $X_0=1$ 直接得到。于是
 $$
@@ -217,7 +206,7 @@ $$
 \bigvee_0^tF=F_1(t)+F_2(t),\qquad F(t)=F_2(t)-F_1(t).
 $$
 
->[!thm] 具有有限变差轨道的连续平方可积鞅
+>[!thm] 具有有限变差轨道的连续平方可积鞅$\heartsuit$
 >设 $\{M_t\}_{t\ge0}$ 是连续平方可积鞅，即 $M_t$ 适应于 $\{\mathscr{F}_t\}_{t\ge0}$，轨道几乎处处连续，$\mathbb{E}M_t^2<\infty$，且 $s<t$ 时 $\mathbb{E}[M_t\mid\mathscr{F}_s]=M_s$。若其轨道几乎处处为有限变差函数，则
 >$$
 >\mathbb{P}(M_t=M_0,\ \forall t\ge0)=1.
@@ -367,7 +356,7 @@ $$
 
 **QED**
 
->[!note] 鞅的中心极限定理
+>[!note] 鞅的中心极限定理$\heartsuit$
 >在[[中心极限定理的推广#^lindeberg-feller|Lindeberg–Feller 中心极限定理]]中，$\xi_1,\xi_2,\ldots$ 相互独立，$\mathbb{E}\xi_i=0$，$B_n=\sum_{i=1}^n\mathbb{E}\xi_i^2\to\infty$。Lindeberg 条件为对任意 $\varepsilon>0$，
 >$$
 >\frac1{B_n}\sum_{i=1}^n
