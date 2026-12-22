@@ -19,13 +19,22 @@ export async function verifySite(output: string, base: string, content?: Process
     const slug = file.data.slug!
     if (!names.has(slug + ".html") && !names.has(slug + "/index.html"))
       issues.add(slug + " missing output")
-    visit(tree, (node) => {
+    visit(tree, (node, _index, parent) => {
       if (
         node.type === "element" &&
         (node.properties.dataTex || ["pre", "code", "script", "style"].includes(node.tagName))
       )
         return SKIP
       if (node.type !== "text") return
+      // A rendered formula can separate the opening and closing wiki brackets.
+      // Only join siblings, never the contents of code, math or other blocks.
+      if (parent && node.value.includes("[[")) {
+        const line = parent.children
+          .map((child) => (child.type === "text" ? child.value : " "))
+          .join("")
+        if (/\[\[[^\[\]\n|]+\|[^\[\]\n]*\]\]/.test(line))
+          issues.add(slug + " unrendered wiki alias")
+      }
       if (
         /\$\$|\\(?:begin|end|frac|dfrac|tfrac|sqrt|left|right|text|mbox|mathbb|mathbf|mathrm|operatorname|sum|int|lim|implies|quad|leq?|geq?|omega|lambda|alpha|beta|infty)\b/.test(
           node.value,

@@ -71,6 +71,27 @@ function scan([tree, file]: ProcessedContent) {
   return ids
 }
 
+// Some copied prose contains U+0002 in the middle of words. Clean the output
+// after scan() has derived stable term IDs from the original text.
+function cleanCopiedText([tree, file]: ProcessedContent) {
+  if (!file.data.text?.includes("\u0002")) return
+  const clean = (value: string) => value.replaceAll("\u0002", "")
+  file.data.text = clean(file.data.text)
+  if (file.data.description) file.data.description = clean(file.data.description)
+  for (const term of file.data.terms ?? []) {
+    term.title = clean(term.title)
+    term.text = clean(term.text)
+  }
+  visit(tree, (node) => {
+    if (
+      node.type === "element" &&
+      (node.properties.dataTex || ["pre", "code", "script", "style"].includes(node.tagName))
+    )
+      return SKIP
+    if (node.type === "text") node.value = clean(node.value)
+  })
+}
+
 // Only resolve published targets. Do not expose draft text, invent files, or rewrite Markdown.
 export function prepareNotebook(ctx: BuildCtx, content: ProcessedContent[]) {
   const anchors = new Map<string, Set<string>>()
@@ -79,6 +100,7 @@ export function prepareNotebook(ctx: BuildCtx, content: ProcessedContent[]) {
   const unavailable = new Set<string>()
   for (const pair of content) {
     anchors.set(pair[1].data.slug!, scan(pair))
+    cleanCopiedText(pair)
     for (const alias of pair[1].data.aliases ?? []) aliases.add(alias)
   }
   const published = [...anchors.keys()]
