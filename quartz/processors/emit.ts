@@ -1,5 +1,6 @@
 import { publicationDates } from "./dates"
 import { verifySite } from "./verify"
+import { publishStats } from "./stats"
 import { prepareNotebook } from "./notebook"
 import { PerfTimer } from "../util/perf"
 import { getStaticResourcesFromPlugins } from "../plugins"
@@ -51,6 +52,7 @@ export async function emitContent(ctx: BuildCtx, content: ProcessedContent[]) {
     }),
   )
 
+  await publishStats(argv.output, content)
   if (!argv.serve && cfg.configuration.baseUrl)
     await verifySite(argv.output, cfg.configuration.baseUrl, content)
   log.end(`Emitted ${emittedFiles} files to \`${argv.output}\` in ${perf.timeSince()}`)

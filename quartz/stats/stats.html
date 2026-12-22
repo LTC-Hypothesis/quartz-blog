@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="color-scheme" content="light dark" />
+    <title>访问统计 · Stochastic.Liu</title>
+    <link rel="icon" href="/static/icon.png" />
+    <link rel="stylesheet" href="/static/stats.css" />
+    <script defer src="/static/stats.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="站长工具">
+        <a class="brand" href="/"><span>∫</span> Stochastic.Liu</a>
+        <a class="home" href="/">返回首页</a>
+        <button id="logout" hidden>退出登录</button>
+      </nav>
+    </header>
+    <main>
+      <noscript>请在浏览器中启用 JavaScript 后查看统计。</noscript>
+      <div id="notice" role="status">正在验证登录状态…</div>
+      <section class="gate" id="gate" hidden>
+        <div class="login panel">
+          <svg class="art" aria-hidden="true" viewBox="0 0 440 103" preserveAspectRatio="none">
+            <defs>
+              <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+                <path d="M0 22 V0 H22" fill="none" stroke="currentColor" opacity=".16" />
+              </pattern>
+            </defs>
+            <rect width="440" height="103" fill="url(#grid)" />
+            <g fill="none" stroke-width="1.6" stroke-linejoin="round">
+              <path
+                stroke="#7b72be"
+                opacity=".6"
+                d="M0 66 L17 61 34 64 48 50 58 52 73 55 84 39 95 42 110 30 118 34 135 27 146 34 169 25 181 41 194 36 208 48 228 51 242 43 253 50 264 35 271 42 289 43 307 56 321 47 340 64 361 56 380 70 390 67 405 75 418 56 440 62"
+              />
+              <path
+                stroke="#38a695"
+                opacity=".8"
+                d="M0 66 L13 69 29 61 47 68 63 57 76 67 85 65 102 79 116 77 133 82 151 65 167 69 181 58 193 68 213 62 227 75 240 70 258 84 274 68 293 79 313 64 329 68 344 52 356 57 377 43 392 53 416 36 426 41 440 31"
+              />
+              <path
+                stroke="#4272bc"
+                stroke-width="2.4"
+                d="M0 66 L16 62 29 67 51 55 63 62 79 55 93 60 106 45 116 57 128 53 141 64 163 58 182 67 199 55 211 61 227 51 242 55 263 38 275 46 288 34 298 41 312 31 323 35 337 23 352 32 366 25 383 41 400 26 417 33 440 16"
+              />
+            </g>
+            <circle cx="337" cy="23" r="4.5" fill="#4272bc" />
+          </svg>
+          <div class="credentials">
+            <div class="eyebrow">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="2"
+              >
+                <rect x="5" y="10" width="14" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>
+              站长专属
+            </div>
+            <h1>访问统计</h1>
+            <p>登录查看全站趋势和文章阅读量。</p>
+            <form id="login" method="post" action="/api/stats/login">
+              <label for="code">站长访问码</label>
+              <div class="secret">
+                <input
+                  required
+                  id="code"
+                  name="code"
+                  type="password"
+                  autocomplete="current-password"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  maxlength="64"
+                  placeholder="请输入访问码"
+                /><button type="button" id="reveal">显示</button>
+              </div>
+              <p class="error" role="alert" id="error"></p>
+              <button class="submit" type="submit">
+                进入统计面板 <span aria-hidden="true">→</span>
+              </button>
+            </form>
+            <small>请使用可信设备，登录有效期为 7 天。</small>
+          </div>
+        </div>
+      </section>
+      <section id="board" hidden>
+        <div class="top">
+          <div>
+            <div class="eyebrow">STOCHASTIC.LIU &nbsp; / &nbsp; 站长专属</div>
+            <h1>访问统计</h1>
+            <p id="range"></p>
+          </div>
+          <div class="tools">
+            <div class="switch" id="period" role="group" aria-label="统计时段">
+              <button data-days="7" aria-pressed="true">近 7 天</button>
+              <button data-days="30" aria-pressed="false">近 30 天</button>
+              <button data-days="90" aria-pressed="false">近 90 天</button>
+            </div>
+            <button id="refresh" aria-label="刷新统计" title="刷新统计">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <path d="M20 10a8 8 0 1 0-1.4 6.4M20 4v6h-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="panel cards">
+          <div>
+            <span>今日浏览量</span><strong id="today"></strong><small>北京时间零点起</small>
+          </div>
+          <div>
+            <span id="period-label">时段浏览量</span><strong id="period-sum"></strong
+            ><small>含首页、目录等页面</small>
+          </div>
+          <div>
+            <span>时段文章阅读量</span><strong id="reads"></strong><small id="covered"></small>
+          </div>
+          <div>
+            <span>全站累计浏览量</span><strong id="all"></strong><small>自启用统计起</small>
+          </div>
+        </div>
+        <section class="panel trend">
+          <div class="row">
+            <h2>每日浏览趋势</h2>
+            <output id="chosen"></output>
+          </div>
+          <div
+            class="chart"
+            id="chart"
+            role="slider"
+            aria-label="按日查看浏览量"
+            tabindex="0"
+            aria-valuemin="1"
+          ></div>
+        </section>
+        <section class="panel list">
+          <div class="row">
+            <h2 id="rank-heading" tabindex="-1">阅读排行</h2>
+            <div class="tools">
+              <div class="switch" id="kind" role="group" aria-label="页面类型">
+                <button data-kind="notes" aria-pressed="true">仅文章</button>
+                <button data-kind="all" aria-pressed="false">全部页面</button>
+              </div>
+              <input
+                id="query"
+                type="search"
+                placeholder="搜索标题或科目"
+                aria-label="搜索标题或科目"
+              />
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">标题</th>
+                <th scope="col"><button data-sort="today">今日</button></th>
+                <th scope="col"><button data-sort="period">时段</button></th>
+                <th scope="col"><button data-sort="total">累计</button></th>
+              </tr>
+            </thead>
+            <tbody id="ranking"></tbody>
+          </table>
+          <div class="row pager">
+            <span id="count"></span>
+            <div class="tools">
+              <button id="prev">上一页</button><span id="position"></span
+              ><button id="next">下一页</button>
+            </div>
+          </div>
+        </section>
+        <p class="help">
+          浏览量按页面打开次数统计，同一人重新打开会再次计数。站长登录期间的浏览、链接预览和页内跳转不计入。数据按北京时间汇总。
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -545,7 +545,32 @@ function connectReading(article: HTMLElement, tools: HTMLElement, signal: AbortS
   )
 }
 
+// Only count a visible page after Quartz has finished navigating. Link previews,
+// fragment changes and repeated nav events on the same page are not new views.
+let lastViewed: string | undefined
+function countPage() {
+  const slug = document.body.dataset.slug
+  if (
+    !slug ||
+    slug === "404" ||
+    document.visibilityState !== "visible" ||
+    slug === lastViewed ||
+    navigator.webdriver ||
+    !["quartz-blog-anv.pages.dev", "localhost", "127.0.0.1"].includes(location.hostname)
+  )
+    return
+  lastViewed = slug
+  void fetch("/api/stats/view", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ slug }),
+    keepalive: true,
+    referrerPolicy: "origin",
+  }).catch(() => {})
+}
+document.addEventListener("visibilitychange", countPage)
 document.addEventListener("nav", () => {
+  countPage()
   const controller = new AbortController()
   const root = document.getElementById("term-browser")
   if (root) browseIndex(root, controller.signal)

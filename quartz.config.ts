@@ -26,9 +26,8 @@ const config: QuartzConfig = {
     pageTitleSuffix: " · Stochastic.Liu",
     enableSPA: true,
     enablePopovers: true,
-    analytics: {
-      provider: "plausible",
-    },
+    // First-party page counts are recorded by the notebook's navigation listener.
+    analytics: null,
     locale: "zh-CN",
     // @ts-ignore
     head: [

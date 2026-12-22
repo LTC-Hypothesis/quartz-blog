@@ -12,6 +12,7 @@ export const sharedPageComponents: SharedLayout = {
       GitHub: "https://github.com/LTC-Hypothesis",
       RSS: "/index.xml",
       站点地图: "/sitemap.xml",
+      站长入口: "/stats",
     },
   }),
 }
