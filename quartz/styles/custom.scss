@@ -101,6 +101,58 @@ html {
     line-height: 1.65;
   }
 
+  .table-container {
+    --table-tone: var(--callout-tone, var(--secondary));
+    --table-line: color-mix(in srgb, var(--table-tone) 19%, var(--reading-panel));
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin-block: 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--table-line);
+    border-radius: 8px;
+    background: var(--reading-panel);
+    scrollbar-width: thin;
+
+    > table {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    :is(th, td) {
+      min-width: 3rem;
+      padding: 0.6rem clamp(0.5rem, 1.1vw, 0.95rem);
+      line-height: 1.6;
+      vertical-align: middle;
+
+      & + :is(th, td) {
+        border-inline-start: 1px solid var(--table-line);
+      }
+
+      &[align="center"] {
+        text-align: center;
+      }
+
+      &[align="right"] {
+        text-align: right;
+      }
+    }
+
+    th {
+      background: color-mix(in srgb, var(--table-tone) 9%, var(--reading-panel));
+      color: var(--table-tone);
+      border-bottom: 1px solid var(--table-line);
+    }
+
+    tr {
+      border-color: var(--table-line);
+    }
+
+    .katex {
+      white-space: nowrap;
+    }
+  }
+
   .katex-display {
     display: block;
     max-inline-size: 100%;

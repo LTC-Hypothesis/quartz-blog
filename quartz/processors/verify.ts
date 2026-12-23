@@ -26,6 +26,8 @@ export async function verifySite(output: string, base: string, content?: Process
       )
         return SKIP
       if (node.type !== "text") return
+      if (/^[ \t]*\|(?:[ \t]*:?-+:?[ \t]*\|){2,}[ \t]*$/m.test(node.value))
+        issues.add(slug + " unrendered Markdown table")
       // A rendered formula can separate the opening and closing wiki brackets.
       // Only join siblings, never the contents of code, math or other blocks.
       if (parent && node.value.includes("[[")) {

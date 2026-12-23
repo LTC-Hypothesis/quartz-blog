@@ -74,7 +74,7 @@ const config: QuartzConfig = {
     transformers: [
       Plugin.FrontMatter(),
       Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: true }),
-      // Plugin.GitHubFlavoredMarkdown(),
+      Plugin.MarkdownTables(),
       Plugin.CreatedModifiedDate({
         priority: ["frontmatter", "git", "filesystem"],
       }),
