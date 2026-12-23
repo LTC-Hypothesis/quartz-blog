@@ -16,17 +16,17 @@ $\Longrightarrow$: 由[[随机变量与分布函数|分布]]相同及[[积分与
 
 $\Longleftarrow$：固定 $x\in\mathbb{R}$，令
 $$
-g_\varepsilon(y)=
+f_\varepsilon(y)=
 \begin{cases}
 1,&y\le x,\\
 1-(y-x)/\varepsilon,&x<y<x+\varepsilon,\\
 0,&y\ge x+\varepsilon.
 \end{cases}
 $$
-则 $g_\varepsilon\in C_b(\mathbb{R})$，并且
+则 $f_\varepsilon\in C_b(\mathbb{R})$，并且
 $$
 \mathbb{1}_{(-\infty,x]}
-\le g_\varepsilon
+\le f_\varepsilon
 \le\mathbb{1}_{(-\infty,x+\varepsilon]}.
 $$
 因此
