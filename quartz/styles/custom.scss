@@ -139,6 +139,8 @@ html {
     }
 
     th {
+      word-break: keep-all;
+      overflow-wrap: normal;
       background: color-mix(in srgb, var(--table-tone) 9%, var(--reading-panel));
       color: var(--table-tone);
       border-bottom: 1px solid var(--table-line);
