@@ -275,9 +275,9 @@ $$
 **QED**
 
 >[!warning] 
->在[[离散鞅|简单对称随机游走]]中，$(S_k-S_{k-1})^2=1$，故 $A_n=n$，所得的鞅正是 $S_n^2-n$。
+>- 在[[离散鞅|简单对称随机游走]]中，$(S_k-S_{k-1})^2=1$，故 $A_n=n$，所得的鞅正是 $S_n^2-n$。
 >
->在[[Continuous-Time Martingales#^1dd541|泊松过程]]中 $N_t-\lambda t$ 为鞅。
+>- 在[[Continuous-Time Martingales#^1dd541|泊松过程]]中 $N_t-\lambda t$ 为鞅。
 
 >[!thm] 平方可积鞅的极大值估计
 >仍设 $X_0=0$，$X_n^2=M_n+A_n$ 如上。令 $A_\infty=\lim_{n\to\infty}A_n$，则
