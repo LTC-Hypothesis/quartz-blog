@@ -209,6 +209,8 @@ Q-Learning算法是强化学习最经典的算法之一，前面的Sarsa只能�
 >
 >off-policy的优势在于可以使用其他策略来生成经验样本，比如$\varepsilon$-Greedy策略。
 
+^dc6189
+
 >[!warning] 如何判断一个策略是on-policy还是off-policy
 >从定义来看，如果能使用其他策略来生成经验样本，那么这个策略就是off-policy的。
 >
