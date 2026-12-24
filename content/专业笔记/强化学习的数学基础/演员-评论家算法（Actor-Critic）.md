@@ -15,6 +15,8 @@ Actor-Critic指的是一种算法结构，融合了策略和值的两类方法�
 >$$
 >这表明策略梯度算法，动作值添加或者减去一个关于$S$的标量函数都不会影响梯度。
 
+^5a5b0b
+
 **Proof**
 
 只需要证明$\mathbb{E}_{S\sim\eta,A\sim\pi}\left[\nabla_\theta\ln\pi(A|S,\theta_t)b(S)\right]=0$，直接计算可以得到
@@ -140,10 +142,43 @@ $$
 
 **Proof**
 
+我们直接计算
 $$
 \begin{aligned}
-\nabla_\theta J(\theta)=
+\nabla_\theta J(\theta)=&\sum_{s\in\mathcal{S}}d_\beta(s)\nabla_\theta v_\pi(s)=\sum_{s\in\mathcal{S}}d_\beta(s)\sum_{s'\in\mathcal{S}}\mathbb{P}_\pi(s'|s)\sum_{a\in\mathcal{A}}\nabla_\theta\pi(a|s',\theta)q_\pi(s',a)\\
+=&\sum_{s'\in\mathcal{S}}\sum_{s\in\mathcal{S}}\left(d_\beta(s)\mathbb{P}_\pi(s'|s)\right)\sum_{a\in\mathcal{A}}\nabla_\theta\pi(a|s',\theta)q_\pi(s',a)\\
+=&\sum_{s'\in\mathcal{S}}\rho(s')\sum_{a\in\mathcal{A}}\nabla_\theta\pi(a|s',\theta)q_\pi(s',a)=\mathbb{E}_{S\sim\rho}\left[\sum_{a\in\mathcal{A}}\nabla_\theta\pi(a|S,\theta)q_\pi(S,a)\right]\\
+\overset{\text{重要性采样}}{=}&\mathbb{E}_{S\sim\rho}\left[\sum_{a\in\mathcal{A}}\beta(a|S)\frac{\pi(a|S,\theta)}{\beta(a|S)}\nabla_\theta\ln\pi(a|S,\theta)q_\pi(S,a)\right]\\
+=&\mathbb{E}_{S\sim\rho,A\sim\beta}\left[\frac{\pi(A|S,\theta)}{\beta(A|S)}\nabla_\theta\ln\pi(A|S,\theta)q_\pi(S,A)\right]
 \end{aligned}
 $$
 
 **QED**
+
+>[!note] 算法描述：基准不变
+>对于额外的基准函数$b(s)$，和[[#^5a5b0b|基准不变性质]]证明相同，可以说明
+>$$
+>\mathbb{E}\left[\frac{\pi(A|S,\theta)}{\beta(A|S)}\nabla_\theta\ln\pi(A|S,\theta)b(S)\right]=0
+>$$
+
+>[!note] 算法描述：选取状态值作为基准函数，降低估计方差
+>策略梯度为
+>$$
+>\nabla_\theta J(\theta)=\mathbb{E}_{S\sim\rho,A\sim\beta}\left[\frac{\pi(A|S,\theta)}{\beta(A|S)}\nabla_\theta\ln\pi(A|S,\theta)(q_\pi(S,A)-b(S))\right]
+>$$
+
+>[!note] 算法描述：随机梯度算法
+>对应的迭代公式为
+>$$
+>\theta_{t+1}=\theta_{t}+\alpha_\theta\frac{\pi(a_t|s_t,\theta_t)}{\beta(a_t|s_t)}\nabla_\theta\ln\pi(a_t|s_t,\theta_t)(q_t(s_t,a_t)-v(s_t))
+>$$
+>优势函数部分可以由TD算法近似，即
+>$$
+>q_t(s_t,a_t)-v(s_t)\approx r_{t+1}+\gamma v_t(s_{t+1})-v_t(s_t):=\delta_t(s_t,a_t)
+>$$
+>此时算法变为
+>$$
+>\theta_{t+1}=\theta_{t}+\alpha_\theta\frac{\pi(a_t|s_t,\theta_t)}{\beta(a_t|s_t)}\nabla_\theta\ln\pi(a_t|s_t,\theta_t)\delta_t(s_t,a_t)
+>$$
+>![[Pasted image 20261224153446.png]]
+
