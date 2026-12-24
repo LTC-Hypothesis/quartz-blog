@@ -109,4 +109,41 @@ $$
 >
 >假设：考虑随机变量$X$，一个概率分布为$p_0(X)$，我们的目标是估计$\mathbb{E}_{X\sim p_0}[X]$。假设具有独立同分布样本$\{x_i\}_{i=1}^{n}$。
 >1. 样本$\{x_i\}_{i=1}^{n}$是由分布$p_0$产生的，那么平均值$\bar{x}$可以用来近似$\mathbb{E}[X]$。
->2. 若样本$\{x_i\}_{i=1}^{n}$由另一个分布$p_1$产生
+>2. 若样本$\{x_i\}_{i=1}^{n}$由另一个分布$p_1$产生，那是否能仍然使用这些样本来估计$\mathbb{E}_{X\sim p_0}[X]$？这就需要重要性采样技术。
+>
+>通过计算注意到
+>$$
+>\mathbb{E}_{X\sim p_0}[X]=\sum_{x\in\mathcal{X}}p_0(x)x=\sum_{x\in\mathcal{X}}p_1(x)\textcolor{blue}{\frac{p_0(x)}{p_1(x)}x}=\sum_{x\in\mathcal{X}}p_1(x)\textcolor{blue}{f(x)}=\mathbb{E}_{X\sim p_1}[f(X)]
+>$$
+>从而可以使用平均值$\bar{f}$来近似
+>$$
+>\mathbb{E}_{X\sim p_1}[f(X)]\approx\bar{f}:=\frac{1}{n}\sum_{i=1}^{n}f(x_i)=\frac{1}{n}\sum_{i=1}^{n}\frac{p_0(x_i)}{p_1(x_i)}x_i
+>$$
+>我们将$\frac{p_0(x_i)}{p_1(x_i)}$称为重要性权重，若重要性权重大于1，则意味着样本$x_i$在分布$p_0$下更频繁地被采样到，在分布$p_1$下更少地被采样到。
+
+>[!question] 为什么不直接使用分布$p_0$计算期望
+>直接计算需要$p_0(x)$表达式或者赋值，但是当$p_0$为神经网络时，我们难以获得$p_0$的解析表达式或者赋值。
+
+>[!thm] 异策略策略梯度定理
+>我们现在使用$\beta$作为行为策略来产生经验样本，我们的目标是最大化目标函数
+>$$
+>J(\theta)=\sum_{s\in\mathcal{S}}d_\beta(s)v_\pi(s)=\mathbb{E}_{S\sim d_\beta}[v_\pi(S)]
+>$$
+>若$\gamma\in(0,1)$，则$J(\theta)$的策略梯度为
+>$$
+>\nabla_\theta J(\theta)=\mathbb{E}_{S\sim\rho,A\sim\beta}\left[\frac{\pi(A|S,\theta)}{\beta(A|S)}\nabla_\theta\ln\pi(A|S,\theta)q_\pi(S,A)\right]
+>$$
+>其中$\rho$分布为
+>$$
+>\rho(s)=\sum_{s'\in\mathcal{S}}d_\beta(s')\mathbb{P}_\pi(s|s'), \ \mathbb{P}_\pi(s|s')=\sum_{k=0}^{\infty}\gamma^k[P_\pi^k]_{s's}=[(I-\gamma P_\pi)^{-1}]_{s's}
+>$$
+
+**Proof**
+
+$$
+\begin{aligned}
+\nabla_\theta J(\theta)=
+\end{aligned}
+$$
+
+**QED**
