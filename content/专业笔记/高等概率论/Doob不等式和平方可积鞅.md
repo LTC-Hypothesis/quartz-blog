@@ -270,7 +270,7 @@ $$
 &=A_k-A_{k-1}\ge0.
 \end{aligned}
 $$
-故 $\{X_n^2\}$ 是下鞅。将 $A_k-A_{k-1}$ 移到左边，得 $M_k=X_k^2-A_k$ 满足 $\mathbb{E}[M_k\mid\mathscr{F}_{k-1}]=M_{k-1}$。又 $A_k$ 关于 $\mathscr{F}_{k-1}$ 可测，故 $\{A_k\}$ 可料。这就是[[The Doob-Meyer Decomposition|离散时间的 Doob 分解]]。特别地，$\mathbb{E}X_n^2=\mathbb{E}A_n$。
+故 $\{X_n^2\}$ 是下鞅。将 $A_k-A_{k-1}$ 移到左边，得 $M_k=X_k^2-A_k$ 满足 $\mathbb{E}[M_k\mid\mathscr{F}_{k-1}]=M_{k-1}$。又 $A_k$ 关于 $\mathscr{F}_{k-1}$ 可测，故 $\{A_k\}$ 可料。这就是[[The Doob-Meyer Decomposition#^0802ac|离散时间的 Doob 分解]]。特别地，$\mathbb{E}X_n^2=\mathbb{E}A_n$。
 
 **QED**
 

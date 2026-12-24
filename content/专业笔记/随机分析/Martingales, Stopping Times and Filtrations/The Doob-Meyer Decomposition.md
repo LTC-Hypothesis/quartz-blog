@@ -24,6 +24,8 @@ We recall the discrete version of Doob decomposition.
 > A_{n+1}=\sum_{k=0}^{n}\left(\mathbb{E}[X_{k+1}|\mathcal{F}_k]-X_k\right)
 > $$
 
+^0802ac
+
 > [!def] Natural
 > An increasing sequence $A_n$ is called natural if for every bounded martingale $M_n$ we have 
 > $$\mathbb{E}(M_nA_n)=\mathbb{E}\left[\sum_{k=1}^{n}M_{k-1}(A_k-A_{k-1})\right]$$
