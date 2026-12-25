@@ -67,7 +67,7 @@ $$
 **QED**
 
 >[!example] $p-$矩计算方法
->若$\mathbb{E}|X|<\infty,p>0$,成立
+>若$\mathbb{E}|X|^p<\infty,p>0$,成立
 >$$
 >\mathbb{E}|X|^p=\int_{0}^{\infty}pt^{p-1}\mathbb{P}(|X|>t){d}t
 >$$
