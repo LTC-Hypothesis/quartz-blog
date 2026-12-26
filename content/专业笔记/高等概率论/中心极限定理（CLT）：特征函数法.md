@@ -34,7 +34,7 @@ $$
 \begin{aligned}
 \mathbb{P}(\xi\le x)=\int_{-\infty}^{x}f_\varepsilon(t)F_\xi(t)\le&\int_{-\infty}^{\infty}f_\varepsilon(t)F_\xi(dt)\\
 =&\int_{-\infty}^{\infty}f_\varepsilon(t)F_\eta(dt)\\
-=&\int_{-\infty}^{x+\varepsilon}f_\varepsilon(t)F_\eta(dt)=\mathbb{P}(\eta\le x+\varepsilon)
+=&\int_{-\infty}^{x+\varepsilon}f_\varepsilon(t)F_\eta(dt)\le\mathbb{P}(\eta\le x+\varepsilon)
 \end{aligned}
 $$
 令 $\varepsilon\downarrow0$，由分布函数右连续性，$F_\xi(x)\le F_\eta(x)$。交换 $\xi,\eta$ 即得 $F_\xi=F_\eta$。
