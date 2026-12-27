@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="color-scheme" content="light dark" />
-    <title>访问统计 · Stochastic.Liu</title>
+    <title>站长后台 · Stochastic.Liu</title>
     <link rel="icon" href="/static/icon.png" />
     <link rel="stylesheet" href="/static/stats.css" />
-    <script defer src="/static/stats.js"></script>
+    <script type="module" src="/static/stats.js"></script>
   </head>
   <body>
     <header>
@@ -64,8 +64,8 @@
               </svg>
               站长专属
             </div>
-            <h1>访问统计</h1>
-            <p>登录查看全站趋势和文章阅读量。</p>
+            <h1>站长后台</h1>
+            <p>登录查看访问统计、读者勘误与网站健康报告。</p>
             <form id="login" method="post" action="/api/stats/login">
               <label for="code">站长访问码</label>
               <div class="secret">
@@ -94,7 +94,7 @@
         <div class="top">
           <div>
             <div class="eyebrow">STOCHASTIC.LIU &nbsp; / &nbsp; 站长专属</div>
-            <h1>访问统计</h1>
+            <h1>站长后台</h1>
             <p id="range"></p>
           </div>
           <div class="tools">
@@ -118,73 +118,123 @@
             </button>
           </div>
         </div>
-        <div class="panel cards">
-          <div>
-            <span>今日浏览量</span><strong id="today"></strong><small>北京时间零点起</small>
+        <nav id="owner-tabs" aria-label="后台栏目">
+          <button data-panel="overview" aria-pressed="true">访问统计</button>
+          <button data-panel="errata" aria-pressed="false">
+            读者勘误 <span id="pending-count"></span>
+          </button>
+          <button data-panel="health" aria-pressed="false">网站健康</button>
+        </nav>
+        <div id="overview">
+          <div class="panel cards">
+            <div>
+              <span>今日浏览量</span><strong id="today"></strong><small>北京时间零点起</small>
+            </div>
+            <div>
+              <span id="period-label">时段浏览量</span><strong id="period-sum"></strong
+              ><small>含首页、目录等页面</small>
+            </div>
+            <div>
+              <span>时段文章阅读量</span><strong id="reads"></strong><small id="covered"></small>
+            </div>
+            <div>
+              <span>全站累计浏览量</span><strong id="all"></strong><small>自启用统计起</small>
+            </div>
           </div>
-          <div>
-            <span id="period-label">时段浏览量</span><strong id="period-sum"></strong
-            ><small>含首页、目录等页面</small>
-          </div>
-          <div>
-            <span>时段文章阅读量</span><strong id="reads"></strong><small id="covered"></small>
-          </div>
-          <div>
-            <span>全站累计浏览量</span><strong id="all"></strong><small>自启用统计起</small>
-          </div>
-        </div>
-        <section class="panel trend">
-          <div class="row">
-            <h2>每日浏览趋势</h2>
-            <output id="chosen"></output>
-          </div>
-          <div
-            class="chart"
-            id="chart"
-            role="slider"
-            aria-label="按日查看浏览量"
-            tabindex="0"
-            aria-valuemin="1"
-          ></div>
-        </section>
-        <section class="panel list">
-          <div class="row">
-            <h2 id="rank-heading" tabindex="-1">阅读排行</h2>
-            <div class="tools">
-              <div class="switch" id="kind" role="group" aria-label="页面类型">
-                <button data-kind="notes" aria-pressed="true">仅文章</button>
-                <button data-kind="all" aria-pressed="false">全部页面</button>
+          <section class="panel trend">
+            <div class="row">
+              <h2>每日浏览趋势</h2>
+              <output id="chosen"></output>
+            </div>
+            <div
+              class="chart"
+              id="chart"
+              role="slider"
+              aria-label="按日查看浏览量"
+              tabindex="0"
+              aria-valuemin="1"
+            ></div>
+          </section>
+          <section class="panel subjects">
+            <div class="row">
+              <h2>学科热度</h2>
+              <small>专业笔记 · 按时段阅读量排序</small>
+            </div>
+            <div id="subject-list"></div>
+            <p id="comparison"></p>
+          </section>
+          <section class="panel list">
+            <div class="row">
+              <h2 id="rank-heading" tabindex="-1">阅读排行</h2>
+              <div class="tools">
+                <div class="switch" id="kind" role="group" aria-label="页面类型">
+                  <button data-kind="notes" aria-pressed="true">仅文章</button>
+                  <button data-kind="all" aria-pressed="false">全部页面</button>
+                </div>
+                <input
+                  id="query"
+                  type="search"
+                  placeholder="搜索标题或科目"
+                  aria-label="搜索标题或科目"
+                />
               </div>
-              <input
-                id="query"
-                type="search"
-                placeholder="搜索标题或科目"
-                aria-label="搜索标题或科目"
-              />
             </div>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">标题与时段排名</th>
+                  <th scope="col"><button data-sort="today">今日</button></th>
+                  <th scope="col"><button data-sort="period">时段</button></th>
+                  <th scope="col"><button data-sort="total">累计</button></th>
+                </tr>
+              </thead>
+              <tbody id="ranking"></tbody>
+            </table>
+            <div class="row pager">
+              <span id="count"></span>
+              <div class="tools">
+                <button id="prev">上一页</button><span id="position"></span
+                ><button id="next">下一页</button>
+              </div>
+            </div>
+          </section>
+          <p class="help">
+            浏览量按页面打开次数统计，同一人重新打开会再次计数。站长登录期间的浏览、链接预览和页内跳转不计入。数据按北京时间汇总。
+          </p>
+        </div>
+        <section class="panel owner-pane" id="errata" hidden>
+          <div class="row">
+            <h2>读者勘误</h2>
+            <select id="feedback-filter" aria-label="按处理状态筛选">
+              <option value="pending">待确认</option>
+              <option value="seen">已查看</option>
+              <option value="resolved">已处理</option>
+              <option value="dismissed">已忽略</option>
+              <option value="all">全部</option>
+            </select>
           </div>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">标题</th>
-                <th scope="col"><button data-sort="today">今日</button></th>
-                <th scope="col"><button data-sort="period">时段</button></th>
-                <th scope="col"><button data-sort="total">累计</button></th>
-              </tr>
-            </thead>
-            <tbody id="ranking"></tbody>
-          </table>
-          <div class="row pager">
-            <span id="count"></span>
+          <p>仅站长可见。变更处理状态不会修改笔记或通知读者。</p>
+          <p id="feedback-state" role="status"></p>
+          <div id="feedback-list"></div>
+          <div id="feedback-pager" class="row pager" hidden>
+            <span id="feedback-page"></span>
             <div class="tools">
-              <button id="prev">上一页</button><span id="position"></span
-              ><button id="next">下一页</button>
+              <button id="feedback-prev">上一页</button><button id="feedback-next">下一页</button>
             </div>
           </div>
         </section>
-        <p class="help">
-          浏览量按页面打开次数统计，同一人重新打开会再次计数。站长登录期间的浏览、链接预览和页内跳转不计入。数据按北京时间汇总。
-        </p>
+        <section class="panel owner-pane" id="health" hidden>
+          <div class="row">
+            <h2>网站健康</h2>
+            <span id="checked" role="status"></span>
+          </div>
+          <p>
+            当前线上版本的构建结果。检查范围包括公式、表格、编码、站内链接、锚点和本地附件。严重错误会中断发布，报告仍显示上次成功的版本。
+          </p>
+          <div id="health-metrics"></div>
+          <h3 id="health-heading"></h3>
+          <div id="health-list"></div>
+        </section>
       </section>
     </main>
   </body>

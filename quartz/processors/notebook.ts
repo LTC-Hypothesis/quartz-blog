@@ -9,6 +9,7 @@ export type Term = { kind: string; title: string; text: string; id: string }
 declare module "vfile" {
   interface DataMap {
     terms?: Term[]
+    cleanedCharacters?: number
   }
 }
 
@@ -45,6 +46,7 @@ function scan([tree, file]: ProcessedContent) {
     if (node.tagName !== "blockquote") return
     const kind = kinds[String(node.properties["data-callout"] ?? node.properties.dataCallout)]
     if (typeof kind !== "string") return
+    node.properties.dataTermKind = kind
     const titleNode = node.children.find(
       (ch) => ch.type === "element" && hasClass(ch, "callout-title"),
     )
@@ -68,6 +70,32 @@ function scan([tree, file]: ProcessedContent) {
     terms.push({ kind, title, text, id: String(node.properties.id) })
   })
   file.data.terms = terms
+  // Stable targets for the reader's own bookmarks and errata. Never replace an
+  // authored block, heading or display-equation ID. No visible numbering.
+  const occurrences = new Map<string, number>()
+  visit(tree, "element", (node) => {
+    const tex = node.properties.dataTex
+    if (node.properties.id) return tex ? SKIP : undefined
+    if (!tex && !["p", "li", "tr", "pre", "blockquote"].includes(node.tagName)) return
+    const value = (tex ? String(tex) : plain(node)).trim()
+    if (!value) return
+    const key =
+      (tex ? "inline-" : "para-") +
+      createHash("sha256")
+        .update(node.tagName + "\n" + value)
+        .digest("hex")
+        .slice(0, 12)
+    let count = occurrences.get(key) ?? 0
+    let id: string
+    do {
+      count++
+      id = count === 1 ? key : key + "-" + count
+    } while (ids.has(id))
+    occurrences.set(key, count)
+    node.properties.id = id
+    ids.add(id)
+    if (tex) return SKIP
+  })
   return ids
 }
 
@@ -75,6 +103,7 @@ function scan([tree, file]: ProcessedContent) {
 // after scan() has derived stable term IDs from the original text.
 function cleanCopiedText([tree, file]: ProcessedContent) {
   if (!file.data.text?.includes("\u0002")) return
+  file.data.cleanedCharacters = file.data.text.split("\u0002").length - 1
   const clean = (value: string) => value.replaceAll("\u0002", "")
   file.data.text = clean(file.data.text)
   if (file.data.description) file.data.description = clean(file.data.description)

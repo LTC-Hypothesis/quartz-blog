@@ -1,4 +1,5 @@
 "use strict"
+import { createDashboard, rankChanges, showSubjects } from "./dashboard.js"
 
 const el = (id) => document.getElementById(id)
 const fmt = (v) => Number(v).toLocaleString("zh-CN")
@@ -34,6 +35,7 @@ try {
 
 function lock(message = "") {
   current++
+  dashboard.reset()
   rows = []
   series = []
   for (const id of [
@@ -104,6 +106,7 @@ async function load(n = days) {
         total: record?.total ?? 0,
         today: record?.today ?? 0,
         period: record?.period ?? 0,
+        previous: record?.previous ?? 0,
       }
     })
     if (days !== n) page = 0
@@ -114,6 +117,10 @@ async function load(n = days) {
     })
     const sum = (field, items = rows) => items.reduce((a, b) => a + b[field], 0)
     const notes = rows.filter((row) => row.note)
+    const comparable = !!data.firstDay && data.firstDay <= data.previousStart
+    showSubjects(notes, comparable, data.previousStart, dateAt(today, -n))
+    rankChanges(notes, comparable)
+    dashboard.refresh(pages, data.pending)
     el("range").textContent =
       series[0].date.replaceAll("-", ".") + " – " + today.replaceAll("-", ".") + " · 北京时间"
     el("today").textContent = fmt(sum("today"))
@@ -256,6 +263,12 @@ function render() {
     }
     const sub = document.createElement("small")
     sub.textContent = row.label
+    if (row.rankLabel) {
+      const change = document.createElement("span")
+      change.className = "rank-label " + row.rankTone
+      change.textContent = row.rankLabel
+      sub.append(change)
+    }
     cell.append(a, sub)
     for (const f of Object.keys(labels)) {
       const td = tr.insertCell()
@@ -375,6 +388,7 @@ function draw() {
   select(index)
 }
 new ResizeObserver(draw).observe(chart)
+const dashboard = createDashboard({ el, xhr, lock, draw })
 window.addEventListener("pagehide", () => lock())
 window.addEventListener("pageshow", (e) => {
   if (e.persisted) void load()

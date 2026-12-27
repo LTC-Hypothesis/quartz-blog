@@ -1,4 +1,5 @@
 import { browseFilms } from "./cinema"
+import { browseShelf, connectShelf } from "./bookshelf"
 import { queries } from "./vocabulary"
 
 function browseIndex(root: HTMLElement, signal: AbortSignal) {
@@ -129,20 +130,20 @@ function connectReading(article: HTMLElement, tools: HTMLElement, signal: AbortS
   width.value = remember(width.id) ?? "840"
   applyType()
   settings.addEventListener("input", applyType, { signal })
+  function progress() {
+    const rect = article.getBoundingClientRect()
+    if (rect.bottom <= innerHeight + 1) return 1
+    return Math.max(0, -rect.top / Math.max(1, rect.height - innerHeight))
+  }
   function update() {
     frame = 0
-    const available = article.offsetHeight - innerHeight * 0.7
-    const ratio =
-      available > 0
-        ? Math.min(
-            1,
-            Math.max(0, (-article.getBoundingClientRect().top + innerHeight * 0.15) / available),
-          )
-        : 0
+    const ratio = progress()
     bar.style.transform = "scaleX(" + ratio + ")"
   }
   function save() {
     if (!ready) return
+    const ratio = progress()
+    shelf?.record(ratio === 1 ? 100 : Math.floor(ratio * 100))
     const top = -article.getBoundingClientRect().top
     // Record the nearest authored block as well as progress for resized or edited notes.
     let nearest: HTMLElement | undefined
@@ -155,12 +156,7 @@ function connectReading(article: HTMLElement, tools: HTMLElement, signal: AbortS
       }
     }
     remember(markerKey, nearest ? JSON.stringify([nearest.id, offset, article.clientWidth]) : "")
-    remember(
-      key,
-      String(
-        top > 120 && top + innerHeight < article.offsetHeight - 40 ? top / article.offsetHeight : 0,
-      ),
-    )
+    remember(key, String(top > 0 && ratio < 1 ? top / article.offsetHeight : 0))
   }
   function onScroll() {
     if (!frame) frame = requestAnimationFrame(update)
@@ -240,6 +236,7 @@ function connectReading(article: HTMLElement, tools: HTMLElement, signal: AbortS
     onScroll()
   }
   for (const p of proofs) p.addEventListener("toggle", updateProof, { signal })
+  const shelf = connectShelf(article, tools, signal)
   function reveal(el: Element) {
     for (let ancestor: Element | null = el; ancestor; ancestor = ancestor.parentElement) {
       if (ancestor instanceof HTMLDetailsElement) ancestor.open = true
@@ -349,6 +346,7 @@ function connectReading(article: HTMLElement, tools: HTMLElement, signal: AbortS
   }
   function showFormula(el: HTMLElement) {
     target = el
+    shelf?.showFormula(el)
     hover.hidden = true
     const copy = el.cloneNode(true) as HTMLElement
     copy.removeAttribute("id")
@@ -553,6 +551,7 @@ function countPage() {
   if (
     !slug ||
     slug === "404" ||
+    slug === "bookshelf" ||
     document.visibilityState !== "visible" ||
     slug === lastViewed ||
     navigator.webdriver ||
@@ -573,6 +572,8 @@ document.addEventListener("nav", () => {
   countPage()
   const controller = new AbortController()
   const root = document.getElementById("term-browser")
+  const shelf = document.getElementById("bookshelf")
+  if (shelf) browseShelf(shelf, controller.signal)
   if (root) browseIndex(root, controller.signal)
   const cinema = document.getElementById("film-browser")
   if (cinema) browseFilms(cinema, controller.signal)

@@ -92,6 +92,7 @@ export const ContentPage: QuartzEmitterPlugin<Partial<FullPageLayout>> = (userOp
 
       for (const [slug, title] of Object.entries({
         "math-index": "数学索引",
+        bookshelf: "我的书架",
         archive: "全部笔记",
         cinema: "影视剧院",
         materials: "课程资料",

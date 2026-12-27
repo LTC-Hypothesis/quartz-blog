@@ -16,6 +16,14 @@ export const ShelfNav: QuartzComponent = ({ fileData }: Props) => {
       <a href="/archive" aria-current={slug === "archive" ? "page" : undefined}>
         全部笔记
       </a>
+      <a
+        class="my-shelf"
+        href="/bookshelf"
+        data-no-popover
+        aria-current={slug === "bookshelf" ? "page" : undefined}
+      >
+        我的书架
+      </a>
       {(home || slug === "materials") && (
         <a href="/materials" aria-current={slug === "materials" ? "page" : undefined}>
           课程资料
@@ -70,8 +78,9 @@ export const Neighbours: QuartzComponent = ({ allFiles, fileData }: Props) => {
 
 export const ReadingTools: QuartzComponent = ({ fileData }: Props) => {
   if (!isNote(fileData) || !fileData.filePath) return null
+  const personal = !isFilm(fileData.slug!)
   return (
-    <div class="reading-tools">
+    <div class="reading-tools" data-note-title={personal ? fileData.frontmatter?.title : undefined}>
       <div id="reading-progress" aria-hidden="true" />
       <div class="reading-bar">
         <button
@@ -92,6 +101,16 @@ export const ReadingTools: QuartzComponent = ({ fileData }: Props) => {
         <button type="button" data-action="print" title="打印或另存为 PDF">
           导出 PDF
         </button>
+        {personal && (
+          <>
+            <button type="button" data-save="note" aria-pressed="false">
+              收藏笔记
+            </button>
+            <button type="button" data-save="later" aria-pressed="false">
+              稍后再读
+            </button>
+          </>
+        )}
         {fileData.terms?.length ? (
           <a href={"/math-index?subject=" + encodeURIComponent(subjectOf(fileData))}>数学索引 ↗</a>
         ) : null}
@@ -112,6 +131,16 @@ export const ReadingTools: QuartzComponent = ({ fileData }: Props) => {
         </button>
       </div>
       <div class="reader-dock">
+        {personal && (
+          <>
+            <a class="mobile-shelf" aria-label="我的书架" data-no-popover href="/bookshelf">
+              书架
+            </a>
+            <button class="report-pick" type="button" aria-pressed="false">
+              勘误
+            </button>
+          </>
+        )}
         <button class="readermode focus-exit" type="button">
           退出专注
         </button>
@@ -166,9 +195,51 @@ export const ReadingTools: QuartzComponent = ({ fileData }: Props) => {
           <button type="button" data-action="link">
             复制链接
           </button>
+          {personal && (
+            <>
+              <button type="button" data-save="formula" aria-pressed="false">
+                收藏公式
+              </button>
+              <button type="button" data-report="formula">
+                公式勘误
+              </button>
+            </>
+          )}
         </div>
         <textarea aria-label="LaTeX 源码" readOnly rows={3} />
       </dialog>
+      {personal && (
+        <>
+          <div class="reading-notice" role="status" hidden />
+          <dialog id="report-sheet" aria-labelledby="report-heading">
+            <form>
+              <div class="sheet-head">
+                <strong id="report-heading">提交勘误</strong>
+                <button type="button" data-action="close">
+                  关闭
+                </button>
+              </div>
+              <p class="report-place" />
+              <pre class="report-excerpt" />
+              <label for="report-text">哪里有疑问？</label>
+              <textarea
+                id="report-text"
+                required
+                maxLength={800}
+                rows={4}
+                placeholder="请说明问题，也可以写下建议或 LaTeX 公式。"
+              />
+              <p class="report-hint">
+                仅站长可见。将发送上方的原文、位置和你的说明，请勿填写个人信息。
+              </p>
+              <div class="report-bottom">
+                <span role="status" aria-live="polite" />
+                <button type="submit">发送勘误</button>
+              </div>
+            </form>
+          </dialog>
+        </>
+      )}
     </div>
   )
 }
