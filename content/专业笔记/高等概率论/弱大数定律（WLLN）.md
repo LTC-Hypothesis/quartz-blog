@@ -150,15 +150,15 @@ $$
 $$
 这个 $\delta$ 不依赖 $p$。设
 $$
-A_{n,p}=\left\{\left|\frac{S_n}{n}-p\right|<\delta\right\}.
+A_{n,\delta}=\left\{\left|\frac{S_n}{n}-p\right|<\delta\right\}.
 $$
-在 $A_{n,p}$ 上函数值之差至多 $\eta$；在补集上至多 $2M$。因此
+在 $A_{n,\delta}$ 上函数值之差至多 $\eta$；在补集上至多 $2M$。因此
 $$
 \begin{aligned}
 |f_n(p)-f(p)|
 &=\left|\mathbb E\left[f(S_n/n)-f(p)\right]\right|\\
 &\le\mathbb E\left|f(S_n/n)-f(p)\right|\\
-&\le\eta\,\mathbb P(A_{n,p})+2M\,\mathbb P(A_{n,p}^c)\\
+&\le\eta\,\mathbb P(A_{n,\delta})+2M\,\mathbb P(A_{n,\delta}^c)\\
 &\le\eta+\frac{M}{2n\delta^2}.
 \end{aligned}
 $$
@@ -277,19 +277,7 @@ $$
 
 **第二步：各阶段的等待时间相互独立**
 
-实际上只需要说明对固定的$k$，$X_{n,k}$和$X_{n,1},\cdots,X_{n,k-1}$独立即可。记忆抽中奖券集合为$D$，对于$t,r\in\mathbb{N}$，设$X_{n,k}=r,\tau^{n}_{k-1}=t$，记$\sigma(\xi_1,\cdots,\xi_t)$表示以抽中奖券的信息。考虑对任意的$A\in\sigma(\xi_1,\cdots,\xi_t)$，
-$$
-\begin{aligned}
-\mathbb{P}\left\{X_{n,k}=r\right\}=&\mathbb{P}\left(\xi_{t+1}\in D,\cdots,\xi_{t+r-1}\in D,\xi_{t+r}\notin D|A\right)\\
-\overset{\text{每次独立抽取}}{=}&\mathbb{P}\left(\xi_{t+1}\in D,\cdots,\xi_{t+r-1}\in D,\xi_{t+r}\notin D\right)\\
-=&(1-p_{n,k})^{r-1}p_{n,k}
-\end{aligned}
-$$
-现在取$H=\left\{X_{n,1}=r_1,\cdots,X_{n,k-1}=r_{k-1}\right\}$，显然$H\in\sigma(\xi_1,\cdots,\xi_t)$，因此满足
-$$
-\mathbb{P}(H\cap\{X_{n,k}=r\})=\mathbb{P}(H)\mathbb{P}\{X_{n,k}=r\}
-$$
-遍历每个$1\le k\le n$，都成立上述等式，因此满足$X_{n,k}$和前面$k-1$项等待时间独立，从而等待时间相互独立。
+只需说明对于任意的 $1\le k\le n$ ，$X_{n,k}$ 和 $X_{n,1},\cdot,X_{n,k-1}$
 
 **第三步：计算几何分布的矩。**
 
