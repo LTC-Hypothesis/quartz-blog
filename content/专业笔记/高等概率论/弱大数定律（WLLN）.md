@@ -525,7 +525,7 @@ $$
 
 **Proof**
 
-令 $\overline S_n=\sum_{k=1}^n\overline X_{n,k}$。任取 $\varepsilon>0$，按 $S_n$ 是否等于 $\overline S_n$ 分解事件，得到
+令 $\overline S_n=\sum_{k=1}^n\overline X_{n,k}$。任取 $\varepsilon>0$，按 $\{S_n\ne\overline S_n\}$ 分解事件，得到
 $$
 \begin{aligned}
 \mathbb{P}\left(\left|\frac{S_n-a_n}{b_n}\right|>\varepsilon\right)
