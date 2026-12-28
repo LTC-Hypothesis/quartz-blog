@@ -240,4 +240,28 @@ $$
 >$$
 
 >[!thm] 无折扣下的平均奖励值策略梯度定理
->
+>无折扣的情况下，$J(\theta)$的梯度为
+>$$
+>\begin{aligned}
+>\nabla_\theta J(\theta)&=\sum_{s\in\mathcal{S}}d_\mu(s)\nabla_\theta\mu(s)(\nabla_a q_\mu(s,a))|_{a=\mu(s)}\\
+>&=\mathbb{E}_{S\sim d_\mu}[\nabla_\theta\mu(s)(\nabla_a q_\mu(S,a))|_{a=\mu(S)}]
+>\end{aligned}
+>$$
+>其中$d_\mu$为策略$\mu$下的平稳分布。
+
+>[!note] 算法描述
+>我们使用梯度上升算法来研究目标函数$J(\theta)$，
+>$$
+>\theta_{t+1}=\theta_t+\alpha_\theta\mathbb{E}_{S\sim\eta}[\nabla_\theta\mu(S)(\nabla_a q_\mu(S,a))|_{a=\mu(S)}]
+>$$
+>对应的梯度上升算法为
+>$$
+>\theta_{t+1}=\theta_t+\alpha_\theta\mathbb{E}_{S\sim\eta}[\nabla_\theta\mu(s_t)(\nabla_a q_\mu(s_t,a))|_{a=\mu(s_t)}]
+>$$
+>![[Pasted image 20261228094759.png]]
+
+>[!warning] 
+>(1)该算法是异策略的，行为策略为$\beta$和目标策略$\mu$不同
+>(2)函数$q(s,a,w)$通常选择神经网络来表示。
+>(3)行为策略$\beta$可以是任何探索性的策略。
+
