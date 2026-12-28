@@ -196,5 +196,48 @@ $$
 >[!def] 目标函数1：平均状态值
 >平均状态值：
 >$$
->J(\theta)=\mathbb{E}[v_\mu(s)]=\sum_{}
+>J(\theta)=\mathbb{E}[v_\mu(s)]=\sum_{s\in\mathcal{S}}d_0(s)v_\mu(s)
 >$$
+>$d_0$是状态的分布，一般我们假设$d_0$和$\mu(s)$独立。$d_0$可以选择$d_0(s_0)=1,d(s\ne s_0)=0$，也可以选择给定行为策略的分布。
+
+>[!lemma] 平均状态值$v_\mu(s)$的梯度
+>当$\gamma\in(0,1)$，对于任意的$s\in\mathcal{S}$有
+>$$
+>\nabla_\theta v_\mu(s)=\sum_{s'\in\mathcal{S}}\mathbb{P}_\mu(s'|s)\nabla_\theta\mu(s')(\nabla_a q_\mu(s',a))|_{a=\mu(s)}
+>$$
+>其中
+>$$
+>\mathbb{P}_\pi(s'|s)=\sum_{k=0}^{\infty}\gamma^k[P_\mu^k]_{ss'}=[(I-\gamma P_\pi)^{-1}]_{ss'}
+>$$
+>这是在策略$\mu$下从状态$s$转移到$s'$的折扣总概率。
+
+>[!thm] 有折扣下的确定性策略梯度定理
+>当$\gamma\in(0,1)$，则$J(\theta)$的梯度为
+>$$
+>\begin{aligned}
+>\nabla_\theta J(\theta)&=\sum_{s\in\mathcal{S}}\rho_\mu(s)\nabla_\theta\mu(s)(\nabla_a q_\mu(s,a))|_{a=\mu(s)}\\
+>&=\mathbb{E}_{S\sim\rho_\mu}\left[\nabla_\theta\mu(s)(\nabla_a q_\mu(S,a))|_{a=\mu(S)}\right]
+>\end{aligned}
+>$$
+>这里状态分布$\rho_\mu$是
+>$$
+>\rho_\mu(s)=\sum_{s'\in\mathcal{S}}d_0(s')\mathbb{P}_\mu(s|s')
+>$$
+>其中
+>$$
+>\mathbb{P}_\mu(s|s')=\sum_{k=0}^{\infty}\gamma^k[P_\mu^k]_{s's}=[(I-\gamma P_\mu)^{-1}]_{s's}
+>$$
+>是在策略$\mu$下从$s'$转移到$s$。
+
+>[!def] 目标函数2：平均奖励值
+>平均奖励值：
+>$$
+>J(\theta)=\bar{r}_\mu=\sum_{s\in\mathcal{S}}d_\mu(s)r_\mu(s)=\mathbb{E}_{S\sim d_\mu}[r_\mu(S)]
+>$$
+>其中
+>$$
+>r_\mu(s)=\mathbb{E}[R|s,a=\mu(s)]=\sum_{r}rp(r|s,a=\mu(s))
+>$$
+
+>[!thm] 无折扣下的平均奖励值策略梯度定理
+>
