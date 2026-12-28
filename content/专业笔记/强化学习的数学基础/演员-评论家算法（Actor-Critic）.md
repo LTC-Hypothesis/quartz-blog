@@ -182,3 +182,19 @@ $$
 >$$
 >![[Pasted image 20261224153446.png]]
 
+>[!thm] 确定性策略梯度定理
+>前面所有的策略梯度算法都是随机性的，即$\pi(a|s,\theta)>0$。现在我们使用$a=\mu(s,\theta)$表示一个确定性的策略，其中$\mu:\mathcal{S}\to\mathcal{A}$，注意这里和$\pi$的区别：映射$\mu$是给定状态之后输出动作，而$\pi$是输出概率值，我们将$\mu(s,\theta)$简写为$\mu(s)$。
+>
+>此时$J(\theta)$梯度为
+>$$
+>\begin{aligned}
+>\nabla_\theta J(\theta)&=\sum_{s\in\mathcal{S}}\eta(s)\nabla_\theta\mu(\theta)(\nabla_aq_\mu(s,a))|_{a=\mu(s)}\\
+>&=\mathbb{E}_{S\sim\eta}[\nabla_\theta\mu(s)(\nabla_aq_\mu(S,a))|_{a=\mu(S)}]
+>\end{aligned}
+>$$
+
+>[!def] 目标函数1：平均状态值
+>平均状态值：
+>$$
+>J(\theta)=\mathbb{E}[v_\mu(s)]=\sum_{}
+>$$
