@@ -266,7 +266,6 @@ $$
 >\eta\stackrel d=\xi,\qquad
 >\eta_n\xrightarrow{a.s.}\eta.
 >$$
->这是通过[[概率耦合方法|耦合]]实现的 Skorokhod 表示定理。
 
 ^skorokhod-representation
 
