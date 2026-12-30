@@ -246,6 +246,33 @@ describe("link strategies", () => {
       allSlugs,
     }
 
+    test("resolve an attachment in a subfolder beside the note", () => {
+      const cur = "专业笔记/现代控制原理/书稿/现代控制原理" as FullSlug
+      const asset = "专业笔记/现代控制原理/书稿/插图/图1.1-状态空间表示.png" as FullSlug
+      const local = { ...opts, allSlugs: [asset, "其他/插图/图1.1-状态空间表示.png" as FullSlug] }
+      assert.strictEqual(
+        path.transformLink(cur, "插图/图1.1-状态空间表示.png", local),
+        "../../../" + asset,
+      )
+    })
+
+    test("keep a valid vault path and never substitute an unrelated asset", () => {
+      const cur = "math/book" as FullSlug
+      const local = {
+        ...opts,
+        allSlugs: [
+          "img/a.png",
+          "math/img/a.png",
+          "other/img/b.png",
+          "math/img/c.png",
+        ] as FullSlug[],
+      }
+      assert.strictEqual(path.transformLink(cur, "img/a.png", local), "../img/a.png")
+      assert.strictEqual(path.transformLink(cur, "img/b.png", local), "../img/b.png")
+      assert.strictEqual(path.transformLink(cur, "/img/c.png", local), "../img/c.png")
+      assert.strictEqual(path.transformLink(cur, "img/c.png#fig", local), "../math/img/c.png#fig")
+    })
+
     test("from a/b/c", () => {
       const cur = "a/b/c" as FullSlug
       assert.strictEqual(path.transformLink(cur, "d", opts), "../../a/b/d")

@@ -237,6 +237,20 @@ export function transformLink(src: FullSlug, target: string, opts: TransformOpti
     let [targetCanonical, targetAnchor] = splitAnchor(canonicalSlug)
 
     if (opts.strategy === "shortest") {
+      // Obsidian embeds can name a subfolder next to the note, e.g. 插图/图1.png.
+      // Preserve valid vault paths and only use the exact local file as a fallback.
+      if (
+        targetCanonical.includes("/") &&
+        !target.startsWith("/") &&
+        !opts.allSlugs.includes(targetCanonical as FullSlug) &&
+        isFilePath(targetCanonical)
+      ) {
+        const local = (src.slice(0, src.lastIndexOf("/") + 1) + targetCanonical) as FullSlug
+        if (opts.allSlugs.includes(local)) {
+          return (resolveRelative(src, local) + targetAnchor) as RelativeURL
+        }
+      }
+
       // if the file name is unique, then it's just the filename
       const matchingFileNames = opts.allSlugs.filter((slug) => {
         const parts = slug.split("/")
